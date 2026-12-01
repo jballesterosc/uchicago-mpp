@@ -1,0 +1,364 @@
+---
+title: "Problem Set 6 concept guide: fixed income, forwards and futures"
+subtitle: "BUS 35000 Investments, Autumn 2026"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    html-math-method: mathjax
+---
+
+# Where each question comes from
+
+Everything on this problem set is covered in three slide decks: Week 7 (Fixed Income), Week 8 part 1 (Fixed Income Continued: duration and immunization) and Week 8 part 2 (Forwards and Futures). The Week 9 deck opens with a one-slide recap of all of it, and TA Session 5 has a compact summary of duration and immunization on its slides 18 to 20.
+
+| Question | What it tests | Where to look |
+|---|---|---|
+| Q1 | YTM of a par bond, duration, the duration price approximation | Week 7 slide 21; Week 8 pt 1 slides 11 to 18 |
+| Q2 | Discount vs premium, duration, immunization with a zero | Week 8 pt 1 slides 20 to 23 (Q2 is this example with new numbers) |
+| Q3 | Duration of liabilities, duration matching, limits of duration | Week 8 pt 1 slides 19 to 25; TA 5 slide 20 |
+| Q4 | Backing spot rates out of futures prices, forward rates, forward-rate arbitrage | Week 8 pt 2 slides 13 to 14; Week 7 slides 28 to 33 |
+| Q5 | Cost of carry with storage, cash-and-carry arbitrage, convenience yield | Week 8 pt 2 slides 15 to 22 |
+
+Sections 2 to 5 below cover the bond questions (Q1 to Q3) and sections 6 to 8 cover the futures questions (Q4 and Q5). Each section gives the concept, the formula in the course's notation, the lecture's own worked example, and then what changes when you apply it to the problem set.
+
+# Bond prices and yield to maturity
+
+## The pricing equation
+
+A default-free bond is worth its cash flows discounted at the spot rate for each date (Week 7, slide 12):
+
+$$
+P_0 = \frac{D_1}{1+r_1} + \frac{D_2}{(1+r_2)^2} + \cdots + \frac{D_T}{(1+r_T)^T}
+$$
+
+The yield to maturity $y$ is the single rate that, applied to every cash flow, gives back the same price (slide 18):
+
+$$
+P = \frac{C}{1+y} + \frac{C}{(1+y)^2} + \cdots + \frac{C + FV}{(1+y)^T}
+$$
+
+Every question in this set says the yield curve is flat, which means $r_1 = r_2 = \cdots = y$. With a flat curve the spot rate, the YTM of every bond, and the discount rate you use for any cash flow are all the same number. That is why Q2 and Q3 can price everything with one rate.
+
+## The par, discount and premium rule
+
+Week 7 slide 21 and TA 5 slide 17 give a rule you can use without calculating anything:
+
+| Coupon rate $c$ vs yield $y$ | Price vs face value | Name |
+|---|---|---|
+| $c = y$ | $P = FV$ | par bond |
+| $c < y$ | $P < FV$ | discount bond |
+| $c > y$ | $P > FV$ | premium bond |
+
+It runs both ways. If you are told a bond trades at par, its YTM equals its coupon rate (slide 21's example: a 7.25% bond at par yields 7.25%). That is all Q1(a) needs.
+
+For Q2(a), the question asks you to explain the reasoning, so it helps to know why the rule holds. A buyer today demands a return of $y$ per year. If the coupon only pays $c < y$ as a fraction of face value, the coupons alone fall short of what the buyer requires. The rest of the return has to come from a capital gain, which happens only if the buyer pays less than $FV$ today and collects the full $FV$ at maturity. A coupon above the yield works the other way: the buyer pays a premium today and takes a capital loss that offsets the generous coupons.
+
+# Duration
+
+## Definition and computation
+
+Duration is the average time until you receive the bond's cash flows, where each date is weighted by the share of the bond's price that comes from that cash flow (Week 8 pt 1, slide 11). The steps are:
+
+1. Find the bond's yield to maturity $y$.
+2. Discount each cash flow at $y$ to get $PV(CF_t)$.
+3. Divide each $PV(CF_t)$ by the price $P$ to get a weight. The weights sum to 1.
+4. Multiply each weight by its date $t$ and add up.
+
+$$
+\text{Dur} = \frac{PV(CF_1)}{P}\times 1 + \frac{PV(CF_2)}{P}\times 2 + \cdots + \frac{PV(CF_T)}{P}\times T
+$$
+
+Step 2 is where people slip: the slides mark it "(important)" because you must discount at the YTM, even when you were given a set of spot rates to price the bond. With a flat curve this distinction disappears, which makes this problem set easier than the slide 15 example.
+
+Duration is measured in years. For a coupon bond it is always less than the maturity, since some of the value arrives before the final date.
+
+## Lecture example to copy (Week 8 pt 1, slides 15 to 18)
+
+A 3-year note with a 2% annual coupon and $1,000 face value has a price of $1,014.74 and a YTM of 1.4939%.
+
+| | Year 1 | Year 2 | Year 3 |
+|---|---|---|---|
+| Cash flow | $20 | $20 | $1,020 |
+| PV at $y$ | $19.80 | $19.49 | $975.44 |
+| Weight | 1.95% | 1.92% | 96.13% |
+
+$$
+\text{Dur} = 0.0195(1) + 0.0192(2) + 0.9613(3) = 2.942 \text{ years}
+$$
+
+Q1(b) has the same layout: three annual cash flows on a $100 face value. Build the same table. Since the bond is at par, the price you divide by is $100.
+
+## Properties you can use as checks
+
+Week 8 pt 1 slide 19 and TA 5 slide 18 list these:
+
+- A zero-coupon bond's duration equals its maturity, because all of its value sits on one date. You need this in Q2(c) (the 8-year zero has a duration of 8) and in Q3(b) and Q3(d).
+- Duration falls as the coupon rate rises, because more of the value arrives early.
+- Duration falls as the yield rises, because higher discounting shrinks the far-off cash flows more than the near ones.
+- The duration of a portfolio is the value-weighted average of the durations of its pieces.
+
+The second property gives a quick check on Q1: a 12% coupon is large, so the duration of the 3-year bond should come out noticeably below 3. The lecture's 2% bond had a duration of 2.94; yours should be lower.
+
+## Duration of a set of liabilities (Q3a)
+
+Nothing in the duration formula requires the cash flows to come from a bond. A pension fund's liabilities are a stream of known future payments, so you can treat them as a bond the fund has sold. In Q3 there are two cash flows ($15M at year 5 and $25M at year 15). Discount each at 5% to get the PV of the liabilities, then weight the two dates by their shares of that PV. There is no YTM to solve for, since the curve is flat at 5%.
+
+You can check your PV against the problem itself. Q3(b) says to invest $23.7783 million, and that figure was chosen because it equals the PV of the liabilities. If your Q3(a) PV does not match, recheck the discounting.
+
+The duration of the liabilities will land between 5 and 15. Which end it sits closer to depends on which payment has the larger present value. The $25M payment is bigger in face terms but is discounted for 15 years, so compute both PVs before guessing.
+
+# The duration price approximation (Q1c)
+
+## The formula
+
+Differentiating the price with respect to the yield gives (Week 8 pt 1, slides 13 and 14):
+
+$$
+\Delta P \approx -\frac{1}{1+y}\times \text{Dur}\times P\times \Delta y
+$$
+
+The term $\text{Dur}/(1+y)$ is sometimes called modified duration in other textbooks; this course keeps the two pieces separate, so write it the way the slides do.
+
+The formula approximates the price as a straight line through the current price, so it is accurate for small yield changes and gets worse for larger ones.
+
+## How to plug in correctly
+
+$P$ is the current price of the bond (or the market value of the position, if you want the dollar change for a whole portfolio). $y$ is the current yield before the shift. $\Delta y$ goes in as a decimal with its sign.
+
+In Q1(c), "the yield to maturity drops by 1.5%" means the yield moves from 12% to 10.5%, so $\Delta y = -0.015$. A drop of 1.5% of 12% (which would be 0.18 percentage points) is the wrong reading; fixed income changes are quoted in percentage points or basis points (1.5% = 150 bp).
+
+Since $\Delta y$ is negative and there is a minus sign in front, $\Delta P$ comes out positive. Yields fall, prices rise. If you get a negative number, a sign is off.
+
+## An optional check
+
+You can reprice the bond exactly at 10.5% and compare. The exact change will be slightly larger than the duration estimate. The gap comes from the curvature of the price-yield relationship (bond prices rise by more than the straight line predicts when yields fall, and fall by less when yields rise). The lecture does not name this effect, but slide 23 notes that the hedge "is still imperfect because it relies on the duration-based approximation", and this is what that remark refers to. Doing the exact repricing in Excel or Python is a two-minute check and makes good material for Q3(c) as well.
+
+# Immunization (Q2 and Q3)
+
+## The idea
+
+You hold a position whose value moves when rates move. Immunization means adding a second position whose value moves by the same amount in the opposite direction, so the total does not change for small parallel shifts in the yield curve (Week 8 pt 1, slide 20; TA 5 slide 20).
+
+Using the price approximation for both positions and setting the total change to zero:
+
+$$
+-\frac{1}{1+y}\,\text{Dur}_{old}\,P_{old}\,\Delta y \;-\; \frac{1}{1+y}\,\text{Dur}_{new}\,P_{new}\,\Delta y = 0
+$$
+
+Because the curve is flat, both positions share the same $y$ and the same $\Delta y$, and they cancel (slide 22):
+
+$$
+\text{Dur}_{old}\times P_{old} + \text{Dur}_{new}\times P_{new} = 0 \quad\Longrightarrow\quad P_{new} = -P_{old}\times\frac{\text{Dur}_{old}}{\text{Dur}_{new}}
+$$
+
+Here $P_{old}$ and $P_{new}$ are market values of whole positions (price per bond times number of bonds), not prices of single bonds. Duration times market value is the position's "dollar exposure", and immunization sets the dollar exposures equal and opposite.
+
+## The sign tells you buy or sell
+
+If you own the old position ($P_{old} > 0$), the formula gives $P_{new} < 0$, which means you sell (short) the new bond. In the lecture you hold coupon bonds and short zeros.
+
+If the old position is a liability ($P_{old} < 0$, because you owe the payments), the formula gives $P_{new} > 0$: you buy bonds. That is the Q3 situation. A pension fund is short its pension promises, so it hedges by going long bonds.
+
+## Lecture example (Week 8 pt 1, slides 20 to 23)
+
+The lecture uses a flat 6% curve, 100 bonds with $1,000 face, 4% annual coupons, 5 years, hedged with 10-year zeros.
+
+| Step | Lecture numbers |
+|---|---|
+| Price of one coupon bond | $915.75 |
+| Duration of coupon bond | 4.611 years |
+| Market value of position, $P_{old}$ | $100 \times 915.75 = \$91{,}575$ |
+| Duration of the zero | 10 years |
+| Hedge value, $P_{new}$ | $-91{,}575 \times 4.611/10 = -\$42{,}222$ |
+| Price of one zero | $1{,}000/1.06^{10} = \$558.39$ |
+| Number of zeros | $42{,}222/558.39 = 75.6$, sold |
+
+Q2 is this example with an 8% curve, a 6% coupon, a 4-year maturity and an 8-year zero. Every step in the table carries over. Q2(c) asks for the hedge's market value (the $P_{new}$ row) and Q2(d) asks for the number of bonds (the last row). Price the 8-year zero at the 8% flat rate, the same rate you used for the coupon bond.
+
+## Checking the hedge (Q2e)
+
+Slide 23 checks the hedge by assuming rates rise by 1% and computing the approximate change in each position separately:
+
+$$
+\Delta P_{old} \approx -\frac{1}{1.06}(4.611)(91{,}575)(0.01) = -\$3{,}983.18
+\qquad
+\Delta P_{new} \approx -\frac{1}{1.06}(10)(-42{,}222)(0.01) = +\$3{,}983.18
+$$
+
+The two changes cancel. Do the same for Q2 with your numbers and $y = 0.08$. Because $P_{new}$ is negative, its change has the opposite sign from $\Delta P_{old}$; the short zero position gains when rates rise.
+
+The two changes cancel exactly by construction, since you built the hedge from the same approximation you are checking with. For a stronger check, reprice both positions exactly at 9% (and maybe 7%) and look at the total. It will be close to zero but not exactly zero. You do not need this for the problem set, but it shows you what "immunized for small shifts" means in practice.
+
+# Duration matching for a pension fund (Q3b to Q3d)
+
+## Matching with a zero of the right maturity (Q3b)
+
+If you invest an amount equal to the PV of the liabilities, $P_{assets} = P_{liabilities}$, then the immunization condition $\text{Dur}_{assets}\,P_{assets} = \text{Dur}_{liabilities}\,P_{liabilities}$ reduces to
+
+$$
+\text{Dur}_{assets} = \text{Dur}_{liabilities}
+$$
+
+A zero-coupon bond's duration equals its maturity, so the zero you need is one whose maturity equals the duration you found in Q3(a). The problem allows a non-integer maturity for this reason. Once you have Q3(a), Q3(b) takes one line.
+
+This strategy matches two things at once. The asset value equals the liability value today, so the fund is fully funded. The durations are equal, so small parallel shifts move assets and liabilities by the same dollar amount.
+
+## What duration measures, and what it misses (Q3c)
+
+The question refers to "the strategy in 3c"; it means the strategy from 3(b).
+
+Duration measures sensitivity of value to a small, parallel shift in the yield curve: all rates move up or down by the same amount. That is interest rate risk in the sense used throughout Week 8 pt 1. Once assets and liabilities have the same value and duration, the fund has no first-order exposure to such a shift.
+
+For the second half of the question, think about what the hedge assumes. The TA slides (TA 5, slide 20) give two limits: immunization holds only at a point in time, and only for parallel shifts. Some angles worth working through:
+
+- Large shifts. The duration formula is a linear approximation (section 4). The liabilities are spread over two dates, 5 and 15 years, while the asset is a single payment at one date in between. Spread-out cash flows respond more to large rate moves than a single cash flow with the same duration. Repricing both sides at, say, 3% and 7% in a spreadsheet shows which side gains more, in both directions.
+- Non-parallel shifts. If the 5-year rate moves and the 15-year rate does not (the yield curve twists), a single zero in the middle cannot track both liability payments.
+- The passage of time. As years pass and rates change, the durations of the asset and the liabilities drift apart, so the fund has to rebalance to stay hedged.
+
+## Matching with the wrong maturity (Q3d)
+
+Now the only zero available matures in 8 years, so its duration (8) does not equal the duration of the liabilities. You can no longer match both value and duration with this one bond. Go back to the general condition from section 5.1, with the liabilities as the old position:
+
+$$
+\text{Dur}_{new}\times P_{new} = \text{Dur}_{liabilities}\times P_{liabilities}
+$$
+
+Solve for the market value $P_{new}$ of 8-year zeros, then divide by the price of one zero (face value $100, discounted at 5% for 8 years) to get the number of bonds. Watch the units: the liabilities are in millions and each bond has a $100 face value, so the bond count will be a large number.
+
+Compare the $P_{new}$ you find with $23.7783M. Because the 8-year zero has a shorter duration than the liabilities, you need more dollars of it to produce the same dollar exposure, so the bond position is worth more than the liabilities. It is worth a sentence in your answer on what that means for the fund: the hedge equalizes how much assets and liabilities move, and leaves their levels unequal.
+
+# Forward rates and no-arbitrage (needed for Q4)
+
+## Forward rates from spot rates
+
+A forward rate $f_{1,2}$ is a rate you lock in today for borrowing or lending from year 1 to year 2. No-arbitrage ties it to spot rates (Week 7, slides 29 to 31): investing for two years at the 2-year spot rate must give the same result as investing for one year and rolling over at the locked-in forward rate.
+
+$$
+(1+r_2)^2 = (1+r_1)(1+f_{1,2}) \quad\Longrightarrow\quad f_{1,2} = \frac{(1+r_2)^2}{1+r_1} - 1
+$$
+
+The lecture example: $r_1 = 5\%$ and $r_2 = 6\%$ give $f_{1,2} = 1.06^2/1.05 - 1 = 7.01\%$.
+
+## Exploiting a mispriced forward rate (Week 7, slides 32 and 33)
+
+The lecture's example has a fair forward rate of 8.5% from year 3 to 4 while a bank quotes 8.0%. The trade:
+
+1. Borrow forward from the bank at the cheap quoted rate: receive $100M at year 3, owe $108M at year 4.
+2. Buy 4-year zeros that pay $108M at year 4. This covers the bank debt.
+3. Short 3-year zeros with $100M face. The $100M from the bank at year 3 covers them.
+4. The 3-year zeros you sold bring in more today than the 4-year zeros cost. The difference ($0.39M) is profit, with every future cash flow netted to zero.
+
+The logic in one line: borrow at whichever rate is lower and lend at whichever is higher. Steps 2 and 3 together create a synthetic forward loan from year 3 to year 4 at the fair rate. Q4(b) asks for the same reasoning in words. First decide whether the bank's 4% is above or below the forward rate implied by part (a). That tells you whether to borrow or lend with the bank, and the zero-bond legs go the other way.
+
+# Pricing futures by no arbitrage
+
+## The basic cost-of-carry formula (Week 8 pt 2, slides 12 to 14)
+
+When you enter a futures contract no money changes hands, and the futures price is set so that this holds. Compare two ways of owning the asset at date $T$, each costing nothing today:
+
+- Go long a future: pay $F_0$ at $T$, receive the asset, worth $S_T$.
+- Borrow $S_0$ and buy the asset today: at $T$ you own the asset and repay $S_0(1+r)^T$.
+
+Both strategies deliver $S_T$, so their costs at $T$ must match:
+
+$$
+F_0 = S_0(1+r)^T
+$$
+
+## Running it backwards to get interest rates (Q4a)
+
+Q4 gives you $S_0$ and $F_0$ and assumes no dividends, so the unknown is $r$. Solve the formula for it:
+
+$$
+r_T = \left(\frac{F_{0,T}}{S_0}\right)^{1/T} - 1
+$$
+
+Use $T=1$ with the one-year futures price and $T=2$ with the two-year price. The $r$ in the formula is the rate for borrowing from today until $T$ with annual compounding, which is the $T$-year spot rate (the zero-coupon yield). That is why the question calls these "implied zero-coupon yields".
+
+Once you have $r_1$ and $r_2$, the forward rate from section 6.1 follows. There is also a shortcut you can use as a check: since $F_{0,1} = S_0(1+r_1)$ and $F_{0,2} = S_0(1+r_2)^2$, dividing gives
+
+$$
+\frac{F_{0,2}}{F_{0,1}} = \frac{(1+r_2)^2}{1+r_1} = 1 + f_{1,2}
+$$
+
+The ratio of the two futures prices is one plus the forward rate, and you never need $S_0$. Both routes should give the same answer.
+
+## Adding costs and benefits (Week 8 pt 2, slides 17 to 19)
+
+Holding the physical asset can cost more than financing (storage, transport) and can also pay something back (dividends, convenience yield). The general formula:
+
+$$
+F_0 = S_0(1+r)^T + FV(\text{other costs}) - FV(\text{other benefits})
+$$
+
+Costs raise the futures price and benefits lower it. Each cost or benefit is carried forward to date $T$ at the interest rate, from the date it is paid. The Week 9 recap slide writes "PV (benefit)" in this formula; Week 8 pt 2 slide 19 uses FV for both, which is correct since everything in the equation is measured at date $T$.
+
+For stock indexes with a dividend yield $d$, slide 23 gives $F_0 = S_0(1+r-d)$ for one period. Q4 says no dividends, so $d = 0$ there.
+
+# Oil futures with storage (Q5)
+
+## The fair futures price (Q5a)
+
+The lecture's oil example (Week 8 pt 2, slides 20 to 22) uses a 1% monthly rate and $3 storage every three months over 9 months, so each storage payment has to be compounded forward:
+
+$$
+F_0 = 60(1.01)^9 + 3(1.01)^6 + 3(1.01)^3 + 3 = \$74.90
+$$
+
+The last $3 has no compounding because it is paid on the delivery date. Q5 is simpler: one year, one storage payment of $1.30 paid at the end of the year. Paid at $T$, it is already a future value. Plug $S_0 = 60$, $r = 3\%$, $T = 1$ and the storage cost into the formula in section 7.3. The answer is "your" futures price because it uses your borrowing rate and storage cost; another trader with different costs would get a different number.
+
+## Cash and carry when the future is too expensive (Q5b)
+
+If the market futures price is above your fair price, the future is overpriced relative to holding the oil. Sell the expensive one (the future) and buy the cheap one (oil financed by borrowing). The template is slide 15, which uses gold and has no storage. Add a storage line for Q5:
+
+| | Today | At maturity |
+|---|---|---|
+| Borrow | $+S_0$ | repay $-S_0(1+r)$ |
+| Buy oil | $-S_0$ | deliver oil into the future |
+| Pay storage | 0 | $-1.30$ |
+| Short the future | 0 | receive $F_0^{market}$ for the oil |
+| Net | 0 | $F_0^{market} - [S_0(1+r) + 1.30]$ |
+
+You end up with no cash today, no oil and no debt, and the net at maturity is positive. Check that both conditions for arbitrage hold: zero cost at the start and a riskless profit at the end. Your net profit per barrel should equal the gap between $65 and your answer to Q5(a).
+
+## When the future is too cheap (Q5c)
+
+If the futures price is below your fair price, the mirror trade would be: buy the cheap future, short oil today, and lend the proceeds. That reverse trade has a practical problem. Shorting physical oil means borrowing oil from someone who owns it and selling it, and the people who own oil hold it for a reason.
+
+The question tells you to assume there is no arbitrage, so something your formula leaves out must be pushing the price down. Slide 18 names it. The convenience yield is a benefit of physically holding oil: a refinery or airline that has oil on hand is protected if supply runs short and it can keep operating. That benefit enters the pricing formula as a minus term, so a large enough convenience yield justifies a futures price below $S_0(1+r)+\text{storage}$. You can back out how large the convenience yield would have to be (in dollars per barrel at year end) to make $58 the no-arbitrage price, which turns a qualitative answer into a concrete one.
+
+Your answer should explain why the holders of oil will not do the reverse trade. Lending their oil out for a year to collect a small arbitrage gap means giving up the convenience they hold it for. A low futures price relative to spot tends to show up when the market expects shortages in the near term (the definition quoted on slide 18).
+
+# Common mistakes
+
+| Mistake | Fix |
+|---|---|
+| Discounting cash flows at spot rates when computing duration weights | Discount at the YTM. With a flat curve these coincide, so this set is safe, but the habit matters for exams. |
+| Reading "drops by 1.5%" as a relative change | It is 150 basis points: $\Delta y = -0.015$. |
+| Dropping the sign on $\Delta y$ | Falling yields give $\Delta P > 0$. Check the sign of every answer against intuition. |
+| Using the price of one bond as $P_{old}$ in the hedge formula | Use the market value of the whole position (price times number of bonds). |
+| Mixing market value and face value when counting bonds | Number of bonds = hedge market value / price of one bond. Use the price, not the face value. |
+| Forgetting that a zero's duration is its maturity | No table needed for the zeros in Q2 and Q3. |
+| Unit slips in Q3 | Liabilities are in $ millions; bonds have $100 face. Keep track of which you are dividing by which. |
+| Compounding the Q5 storage cost | It is paid at year end, so add it as is. |
+| Mixing rounded and unrounded intermediate values | Carry full precision through duration and hedge ratios and round only the final answer. Small rounding in a duration multiplies into the bond count. |
+
+# Optional cross-check code
+
+A short Python function computes price and duration for any list of annual cash flows at a flat yield. It works for Q1, Q2 and the Q3 liabilities (pass zeros for the years with no payment).
+
+```python
+def price_and_duration(cash_flows, y):
+    """cash_flows[0] is paid at t=1, cash_flows[1] at t=2, and so on."""
+    pvs = [cf / (1 + y) ** t for t, cf in enumerate(cash_flows, start=1)]
+    price = sum(pvs)
+    duration = sum(t * pv for t, pv in enumerate(pvs, start=1)) / price
+    return price, duration
+
+# Lecture check (Week 8 pt 1, slide 21): should print about 915.75 and 4.611
+print(price_and_duration([40, 40, 40, 40, 1040], 0.06))
+```
+
+In Excel, put the dates in one column and the cash flows in the next, compute each PV with `=CF/(1+y)^t`, and get the duration with `=SUMPRODUCT(t_range, pv_range)/SUM(pv_range)`. Excel's built-in `DURATION()` function needs settlement and maturity dates and returns the same Macaulay duration, but the `SUMPRODUCT` version follows the lecture's steps directly.
