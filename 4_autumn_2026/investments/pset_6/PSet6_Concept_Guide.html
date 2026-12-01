@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Problem Set 6 concept guide: fixed income, forwards and futures</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="PSet6_Concept_Guide_files/libs/clipboard/clipboard.min.js"></script>
+<script src="PSet6_Concept_Guide_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="PSet6_Concept_Guide_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="PSet6_Concept_Guide_files/libs/quarto-html/popper.min.js"></script>
+<script src="PSet6_Concept_Guide_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="PSet6_Concept_Guide_files/libs/quarto-html/anchor.min.js"></script>
+<link href="PSet6_Concept_Guide_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="PSet6_Concept_Guide_files/libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="PSet6_Concept_Guide_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="PSet6_Concept_Guide_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="PSet6_Concept_Guide_files/libs/bootstrap/bootstrap-917079515d91bccb85b543faf8aa8bb6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#where-each-question-comes-from" id="toc-where-each-question-comes-from" class="nav-link active" data-scroll-target="#where-each-question-comes-from"><span class="header-section-number">1</span> Where each question comes from</a></li>
+  <li><a href="#bond-prices-and-yield-to-maturity" id="toc-bond-prices-and-yield-to-maturity" class="nav-link" data-scroll-target="#bond-prices-and-yield-to-maturity"><span class="header-section-number">2</span> Bond prices and yield to maturity</a>
+  <ul class="collapse">
+  <li><a href="#the-pricing-equation" id="toc-the-pricing-equation" class="nav-link" data-scroll-target="#the-pricing-equation"><span class="header-section-number">2.1</span> The pricing equation</a></li>
+  <li><a href="#the-par-discount-and-premium-rule" id="toc-the-par-discount-and-premium-rule" class="nav-link" data-scroll-target="#the-par-discount-and-premium-rule"><span class="header-section-number">2.2</span> The par, discount and premium rule</a></li>
+  </ul></li>
+  <li><a href="#duration" id="toc-duration" class="nav-link" data-scroll-target="#duration"><span class="header-section-number">3</span> Duration</a>
+  <ul class="collapse">
+  <li><a href="#definition-and-computation" id="toc-definition-and-computation" class="nav-link" data-scroll-target="#definition-and-computation"><span class="header-section-number">3.1</span> Definition and computation</a></li>
+  <li><a href="#lecture-example-to-copy-week-8-pt-1-slides-15-to-18" id="toc-lecture-example-to-copy-week-8-pt-1-slides-15-to-18" class="nav-link" data-scroll-target="#lecture-example-to-copy-week-8-pt-1-slides-15-to-18"><span class="header-section-number">3.2</span> Lecture example to copy (Week 8 pt 1, slides 15 to 18)</a></li>
+  <li><a href="#properties-you-can-use-as-checks" id="toc-properties-you-can-use-as-checks" class="nav-link" data-scroll-target="#properties-you-can-use-as-checks"><span class="header-section-number">3.3</span> Properties you can use as checks</a></li>
+  <li><a href="#duration-of-a-set-of-liabilities-q3a" id="toc-duration-of-a-set-of-liabilities-q3a" class="nav-link" data-scroll-target="#duration-of-a-set-of-liabilities-q3a"><span class="header-section-number">3.4</span> Duration of a set of liabilities (Q3a)</a></li>
+  </ul></li>
+  <li><a href="#the-duration-price-approximation-q1c" id="toc-the-duration-price-approximation-q1c" class="nav-link" data-scroll-target="#the-duration-price-approximation-q1c"><span class="header-section-number">4</span> The duration price approximation (Q1c)</a>
+  <ul class="collapse">
+  <li><a href="#the-formula" id="toc-the-formula" class="nav-link" data-scroll-target="#the-formula"><span class="header-section-number">4.1</span> The formula</a></li>
+  <li><a href="#how-to-plug-in-correctly" id="toc-how-to-plug-in-correctly" class="nav-link" data-scroll-target="#how-to-plug-in-correctly"><span class="header-section-number">4.2</span> How to plug in correctly</a></li>
+  <li><a href="#an-optional-check" id="toc-an-optional-check" class="nav-link" data-scroll-target="#an-optional-check"><span class="header-section-number">4.3</span> An optional check</a></li>
+  </ul></li>
+  <li><a href="#immunization-q2-and-q3" id="toc-immunization-q2-and-q3" class="nav-link" data-scroll-target="#immunization-q2-and-q3"><span class="header-section-number">5</span> Immunization (Q2 and Q3)</a>
+  <ul class="collapse">
+  <li><a href="#the-idea" id="toc-the-idea" class="nav-link" data-scroll-target="#the-idea"><span class="header-section-number">5.1</span> The idea</a></li>
+  <li><a href="#the-sign-tells-you-buy-or-sell" id="toc-the-sign-tells-you-buy-or-sell" class="nav-link" data-scroll-target="#the-sign-tells-you-buy-or-sell"><span class="header-section-number">5.2</span> The sign tells you buy or sell</a></li>
+  <li><a href="#lecture-example-week-8-pt-1-slides-20-to-23" id="toc-lecture-example-week-8-pt-1-slides-20-to-23" class="nav-link" data-scroll-target="#lecture-example-week-8-pt-1-slides-20-to-23"><span class="header-section-number">5.3</span> Lecture example (Week 8 pt 1, slides 20 to 23)</a></li>
+  <li><a href="#checking-the-hedge-q2e" id="toc-checking-the-hedge-q2e" class="nav-link" data-scroll-target="#checking-the-hedge-q2e"><span class="header-section-number">5.4</span> Checking the hedge (Q2e)</a></li>
+  </ul></li>
+  <li><a href="#duration-matching-for-a-pension-fund-q3b-to-q3d" id="toc-duration-matching-for-a-pension-fund-q3b-to-q3d" class="nav-link" data-scroll-target="#duration-matching-for-a-pension-fund-q3b-to-q3d"><span class="header-section-number">6</span> Duration matching for a pension fund (Q3b to Q3d)</a>
+  <ul class="collapse">
+  <li><a href="#matching-with-a-zero-of-the-right-maturity-q3b" id="toc-matching-with-a-zero-of-the-right-maturity-q3b" class="nav-link" data-scroll-target="#matching-with-a-zero-of-the-right-maturity-q3b"><span class="header-section-number">6.1</span> Matching with a zero of the right maturity (Q3b)</a></li>
+  <li><a href="#what-duration-measures-and-what-it-misses-q3c" id="toc-what-duration-measures-and-what-it-misses-q3c" class="nav-link" data-scroll-target="#what-duration-measures-and-what-it-misses-q3c"><span class="header-section-number">6.2</span> What duration measures, and what it misses (Q3c)</a></li>
+  <li><a href="#matching-with-the-wrong-maturity-q3d" id="toc-matching-with-the-wrong-maturity-q3d" class="nav-link" data-scroll-target="#matching-with-the-wrong-maturity-q3d"><span class="header-section-number">6.3</span> Matching with the wrong maturity (Q3d)</a></li>
+  </ul></li>
+  <li><a href="#forward-rates-and-no-arbitrage-needed-for-q4" id="toc-forward-rates-and-no-arbitrage-needed-for-q4" class="nav-link" data-scroll-target="#forward-rates-and-no-arbitrage-needed-for-q4"><span class="header-section-number">7</span> Forward rates and no-arbitrage (needed for Q4)</a>
+  <ul class="collapse">
+  <li><a href="#forward-rates-from-spot-rates" id="toc-forward-rates-from-spot-rates" class="nav-link" data-scroll-target="#forward-rates-from-spot-rates"><span class="header-section-number">7.1</span> Forward rates from spot rates</a></li>
+  <li><a href="#exploiting-a-mispriced-forward-rate-week-7-slides-32-and-33" id="toc-exploiting-a-mispriced-forward-rate-week-7-slides-32-and-33" class="nav-link" data-scroll-target="#exploiting-a-mispriced-forward-rate-week-7-slides-32-and-33"><span class="header-section-number">7.2</span> Exploiting a mispriced forward rate (Week 7, slides 32 and 33)</a></li>
+  </ul></li>
+  <li><a href="#pricing-futures-by-no-arbitrage" id="toc-pricing-futures-by-no-arbitrage" class="nav-link" data-scroll-target="#pricing-futures-by-no-arbitrage"><span class="header-section-number">8</span> Pricing futures by no arbitrage</a>
+  <ul class="collapse">
+  <li><a href="#the-basic-cost-of-carry-formula-week-8-pt-2-slides-12-to-14" id="toc-the-basic-cost-of-carry-formula-week-8-pt-2-slides-12-to-14" class="nav-link" data-scroll-target="#the-basic-cost-of-carry-formula-week-8-pt-2-slides-12-to-14"><span class="header-section-number">8.1</span> The basic cost-of-carry formula (Week 8 pt 2, slides 12 to 14)</a></li>
+  <li><a href="#running-it-backwards-to-get-interest-rates-q4a" id="toc-running-it-backwards-to-get-interest-rates-q4a" class="nav-link" data-scroll-target="#running-it-backwards-to-get-interest-rates-q4a"><span class="header-section-number">8.2</span> Running it backwards to get interest rates (Q4a)</a></li>
+  <li><a href="#adding-costs-and-benefits-week-8-pt-2-slides-17-to-19" id="toc-adding-costs-and-benefits-week-8-pt-2-slides-17-to-19" class="nav-link" data-scroll-target="#adding-costs-and-benefits-week-8-pt-2-slides-17-to-19"><span class="header-section-number">8.3</span> Adding costs and benefits (Week 8 pt 2, slides 17 to 19)</a></li>
+  </ul></li>
+  <li><a href="#oil-futures-with-storage-q5" id="toc-oil-futures-with-storage-q5" class="nav-link" data-scroll-target="#oil-futures-with-storage-q5"><span class="header-section-number">9</span> Oil futures with storage (Q5)</a>
+  <ul class="collapse">
+  <li><a href="#the-fair-futures-price-q5a" id="toc-the-fair-futures-price-q5a" class="nav-link" data-scroll-target="#the-fair-futures-price-q5a"><span class="header-section-number">9.1</span> The fair futures price (Q5a)</a></li>
+  <li><a href="#cash-and-carry-when-the-future-is-too-expensive-q5b" id="toc-cash-and-carry-when-the-future-is-too-expensive-q5b" class="nav-link" data-scroll-target="#cash-and-carry-when-the-future-is-too-expensive-q5b"><span class="header-section-number">9.2</span> Cash and carry when the future is too expensive (Q5b)</a></li>
+  <li><a href="#when-the-future-is-too-cheap-q5c" id="toc-when-the-future-is-too-cheap-q5c" class="nav-link" data-scroll-target="#when-the-future-is-too-cheap-q5c"><span class="header-section-number">9.3</span> When the future is too cheap (Q5c)</a></li>
+  </ul></li>
+  <li><a href="#common-mistakes" id="toc-common-mistakes" class="nav-link" data-scroll-target="#common-mistakes"><span class="header-section-number">10</span> Common mistakes</a></li>
+  <li><a href="#optional-cross-check-code" id="toc-optional-cross-check-code" class="nav-link" data-scroll-target="#optional-cross-check-code"><span class="header-section-number">11</span> Optional cross-check code</a></li>
+  </ul>
+</nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Problem Set 6 concept guide: fixed income, forwards and futures</h1>
+<p class="subtitle lead">BUS 35000 Investments, Autumn 2026</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="where-each-question-comes-from" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Where each question comes from</h1>
+<p>Everything on this problem set is covered in three slide decks: Week 7 (Fixed Income), Week 8 part 1 (Fixed Income Continued: duration and immunization) and Week 8 part 2 (Forwards and Futures). The Week 9 deck opens with a one-slide recap of all of it, and TA Session 5 has a compact summary of duration and immunization on its slides 18 to 20.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>What it tests</th>
+<th>Where to look</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Q1</td>
+<td>YTM of a par bond, duration, the duration price approximation</td>
+<td>Week 7 slide 21; Week 8 pt 1 slides 11 to 18</td>
+</tr>
+<tr class="even">
+<td>Q2</td>
+<td>Discount vs premium, duration, immunization with a zero</td>
+<td>Week 8 pt 1 slides 20 to 23 (Q2 is this example with new numbers)</td>
+</tr>
+<tr class="odd">
+<td>Q3</td>
+<td>Duration of liabilities, duration matching, limits of duration</td>
+<td>Week 8 pt 1 slides 19 to 25; TA 5 slide 20</td>
+</tr>
+<tr class="even">
+<td>Q4</td>
+<td>Backing spot rates out of futures prices, forward rates, forward-rate arbitrage</td>
+<td>Week 8 pt 2 slides 13 to 14; Week 7 slides 28 to 33</td>
+</tr>
+<tr class="odd">
+<td>Q5</td>
+<td>Cost of carry with storage, cash-and-carry arbitrage, convenience yield</td>
+<td>Week 8 pt 2 slides 15 to 22</td>
+</tr>
+</tbody>
+</table>
+<p>Sections 2 to 5 below cover the bond questions (Q1 to Q3) and sections 6 to 8 cover the futures questions (Q4 and Q5). Each section gives the concept, the formula in the course’s notation, the lecture’s own worked example, and then what changes when you apply it to the problem set.</p>
+</section>
+<section id="bond-prices-and-yield-to-maturity" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Bond prices and yield to maturity</h1>
+<section id="the-pricing-equation" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="the-pricing-equation"><span class="header-section-number">2.1</span> The pricing equation</h2>
+<p>A default-free bond is worth its cash flows discounted at the spot rate for each date (Week 7, slide 12):</p>
+<p><span class="math display">\[
+P_0 = \frac{D_1}{1+r_1} + \frac{D_2}{(1+r_2)^2} + \cdots + \frac{D_T}{(1+r_T)^T}
+\]</span></p>
+<p>The yield to maturity <span class="math inline">\(y\)</span> is the single rate that, applied to every cash flow, gives back the same price (slide 18):</p>
+<p><span class="math display">\[
+P = \frac{C}{1+y} + \frac{C}{(1+y)^2} + \cdots + \frac{C + FV}{(1+y)^T}
+\]</span></p>
+<p>Every question in this set says the yield curve is flat, which means <span class="math inline">\(r_1 = r_2 = \cdots = y\)</span>. With a flat curve the spot rate, the YTM of every bond, and the discount rate you use for any cash flow are all the same number. That is why Q2 and Q3 can price everything with one rate.</p>
+</section>
+<section id="the-par-discount-and-premium-rule" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="the-par-discount-and-premium-rule"><span class="header-section-number">2.2</span> The par, discount and premium rule</h2>
+<p>Week 7 slide 21 and TA 5 slide 17 give a rule you can use without calculating anything:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Coupon rate <span class="math inline">\(c\)</span> vs yield <span class="math inline">\(y\)</span></th>
+<th>Price vs face value</th>
+<th>Name</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(c = y\)</span></td>
+<td><span class="math inline">\(P = FV\)</span></td>
+<td>par bond</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(c &lt; y\)</span></td>
+<td><span class="math inline">\(P &lt; FV\)</span></td>
+<td>discount bond</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(c &gt; y\)</span></td>
+<td><span class="math inline">\(P &gt; FV\)</span></td>
+<td>premium bond</td>
+</tr>
+</tbody>
+</table>
+<p>It runs both ways. If you are told a bond trades at par, its YTM equals its coupon rate (slide 21’s example: a 7.25% bond at par yields 7.25%). That is all Q1(a) needs.</p>
+<p>For Q2(a), the question asks you to explain the reasoning, so it helps to know why the rule holds. A buyer today demands a return of <span class="math inline">\(y\)</span> per year. If the coupon only pays <span class="math inline">\(c &lt; y\)</span> as a fraction of face value, the coupons alone fall short of what the buyer requires. The rest of the return has to come from a capital gain, which happens only if the buyer pays less than <span class="math inline">\(FV\)</span> today and collects the full <span class="math inline">\(FV\)</span> at maturity. A coupon above the yield works the other way: the buyer pays a premium today and takes a capital loss that offsets the generous coupons.</p>
+</section>
+</section>
+<section id="duration" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Duration</h1>
+<section id="definition-and-computation" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="definition-and-computation"><span class="header-section-number">3.1</span> Definition and computation</h2>
+<p>Duration is the average time until you receive the bond’s cash flows, where each date is weighted by the share of the bond’s price that comes from that cash flow (Week 8 pt 1, slide 11). The steps are:</p>
+<ol type="1">
+<li>Find the bond’s yield to maturity <span class="math inline">\(y\)</span>.</li>
+<li>Discount each cash flow at <span class="math inline">\(y\)</span> to get <span class="math inline">\(PV(CF_t)\)</span>.</li>
+<li>Divide each <span class="math inline">\(PV(CF_t)\)</span> by the price <span class="math inline">\(P\)</span> to get a weight. The weights sum to 1.</li>
+<li>Multiply each weight by its date <span class="math inline">\(t\)</span> and add up.</li>
+</ol>
+<p><span class="math display">\[
+\text{Dur} = \frac{PV(CF_1)}{P}\times 1 + \frac{PV(CF_2)}{P}\times 2 + \cdots + \frac{PV(CF_T)}{P}\times T
+\]</span></p>
+<p>Step 2 is where people slip: the slides mark it “(important)” because you must discount at the YTM, even when you were given a set of spot rates to price the bond. With a flat curve this distinction disappears, which makes this problem set easier than the slide 15 example.</p>
+<p>Duration is measured in years. For a coupon bond it is always less than the maturity, since some of the value arrives before the final date.</p>
+</section>
+<section id="lecture-example-to-copy-week-8-pt-1-slides-15-to-18" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="lecture-example-to-copy-week-8-pt-1-slides-15-to-18"><span class="header-section-number">3.2</span> Lecture example to copy (Week 8 pt 1, slides 15 to 18)</h2>
+<p>A 3-year note with a 2% annual coupon and $1,000 face value has a price of $1,014.74 and a YTM of 1.4939%.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>Year 1</th>
+<th>Year 2</th>
+<th>Year 3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cash flow</td>
+<td>$20</td>
+<td>$20</td>
+<td>$1,020</td>
+</tr>
+<tr class="even">
+<td>PV at <span class="math inline">\(y\)</span></td>
+<td>$19.80</td>
+<td>$19.49</td>
+<td>$975.44</td>
+</tr>
+<tr class="odd">
+<td>Weight</td>
+<td>1.95%</td>
+<td>1.92%</td>
+<td>96.13%</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[
+\text{Dur} = 0.0195(1) + 0.0192(2) + 0.9613(3) = 2.942 \text{ years}
+\]</span></p>
+<p>Q1(b) has the same layout: three annual cash flows on a $100 face value. Build the same table. Since the bond is at par, the price you divide by is $100.</p>
+</section>
+<section id="properties-you-can-use-as-checks" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="properties-you-can-use-as-checks"><span class="header-section-number">3.3</span> Properties you can use as checks</h2>
+<p>Week 8 pt 1 slide 19 and TA 5 slide 18 list these:</p>
+<ul>
+<li>A zero-coupon bond’s duration equals its maturity, because all of its value sits on one date. You need this in Q2(c) (the 8-year zero has a duration of 8) and in Q3(b) and Q3(d).</li>
+<li>Duration falls as the coupon rate rises, because more of the value arrives early.</li>
+<li>Duration falls as the yield rises, because higher discounting shrinks the far-off cash flows more than the near ones.</li>
+<li>The duration of a portfolio is the value-weighted average of the durations of its pieces.</li>
+</ul>
+<p>The second property gives a quick check on Q1: a 12% coupon is large, so the duration of the 3-year bond should come out noticeably below 3. The lecture’s 2% bond had a duration of 2.94; yours should be lower.</p>
+</section>
+<section id="duration-of-a-set-of-liabilities-q3a" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="duration-of-a-set-of-liabilities-q3a"><span class="header-section-number">3.4</span> Duration of a set of liabilities (Q3a)</h2>
+<p>Nothing in the duration formula requires the cash flows to come from a bond. A pension fund’s liabilities are a stream of known future payments, so you can treat them as a bond the fund has sold. In Q3 there are two cash flows ($15M at year 5 and $25M at year 15). Discount each at 5% to get the PV of the liabilities, then weight the two dates by their shares of that PV. There is no YTM to solve for, since the curve is flat at 5%.</p>
+<p>You can check your PV against the problem itself. Q3(b) says to invest $23.7783 million, and that figure was chosen because it equals the PV of the liabilities. If your Q3(a) PV does not match, recheck the discounting.</p>
+<p>The duration of the liabilities will land between 5 and 15. Which end it sits closer to depends on which payment has the larger present value. The $25M payment is bigger in face terms but is discounted for 15 years, so compute both PVs before guessing.</p>
+</section>
+</section>
+<section id="the-duration-price-approximation-q1c" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> The duration price approximation (Q1c)</h1>
+<section id="the-formula" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="the-formula"><span class="header-section-number">4.1</span> The formula</h2>
+<p>Differentiating the price with respect to the yield gives (Week 8 pt 1, slides 13 and 14):</p>
+<p><span class="math display">\[
+\Delta P \approx -\frac{1}{1+y}\times \text{Dur}\times P\times \Delta y
+\]</span></p>
+<p>The term <span class="math inline">\(\text{Dur}/(1+y)\)</span> is sometimes called modified duration in other textbooks; this course keeps the two pieces separate, so write it the way the slides do.</p>
+<p>The formula approximates the price as a straight line through the current price, so it is accurate for small yield changes and gets worse for larger ones.</p>
+</section>
+<section id="how-to-plug-in-correctly" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="how-to-plug-in-correctly"><span class="header-section-number">4.2</span> How to plug in correctly</h2>
+<p><span class="math inline">\(P\)</span> is the current price of the bond (or the market value of the position, if you want the dollar change for a whole portfolio). <span class="math inline">\(y\)</span> is the current yield before the shift. <span class="math inline">\(\Delta y\)</span> goes in as a decimal with its sign.</p>
+<p>In Q1(c), “the yield to maturity drops by 1.5%” means the yield moves from 12% to 10.5%, so <span class="math inline">\(\Delta y = -0.015\)</span>. A drop of 1.5% of 12% (which would be 0.18 percentage points) is the wrong reading; fixed income changes are quoted in percentage points or basis points (1.5% = 150 bp).</p>
+<p>Since <span class="math inline">\(\Delta y\)</span> is negative and there is a minus sign in front, <span class="math inline">\(\Delta P\)</span> comes out positive. Yields fall, prices rise. If you get a negative number, a sign is off.</p>
+</section>
+<section id="an-optional-check" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="an-optional-check"><span class="header-section-number">4.3</span> An optional check</h2>
+<p>You can reprice the bond exactly at 10.5% and compare. The exact change will be slightly larger than the duration estimate. The gap comes from the curvature of the price-yield relationship (bond prices rise by more than the straight line predicts when yields fall, and fall by less when yields rise). The lecture does not name this effect, but slide 23 notes that the hedge “is still imperfect because it relies on the duration-based approximation”, and this is what that remark refers to. Doing the exact repricing in Excel or Python is a two-minute check and makes good material for Q3(c) as well.</p>
+</section>
+</section>
+<section id="immunization-q2-and-q3" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Immunization (Q2 and Q3)</h1>
+<section id="the-idea" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="the-idea"><span class="header-section-number">5.1</span> The idea</h2>
+<p>You hold a position whose value moves when rates move. Immunization means adding a second position whose value moves by the same amount in the opposite direction, so the total does not change for small parallel shifts in the yield curve (Week 8 pt 1, slide 20; TA 5 slide 20).</p>
+<p>Using the price approximation for both positions and setting the total change to zero:</p>
+<p><span class="math display">\[
+-\frac{1}{1+y}\,\text{Dur}_{old}\,P_{old}\,\Delta y \;-\; \frac{1}{1+y}\,\text{Dur}_{new}\,P_{new}\,\Delta y = 0
+\]</span></p>
+<p>Because the curve is flat, both positions share the same <span class="math inline">\(y\)</span> and the same <span class="math inline">\(\Delta y\)</span>, and they cancel (slide 22):</p>
+<p><span class="math display">\[
+\text{Dur}_{old}\times P_{old} + \text{Dur}_{new}\times P_{new} = 0 \quad\Longrightarrow\quad P_{new} = -P_{old}\times\frac{\text{Dur}_{old}}{\text{Dur}_{new}}
+\]</span></p>
+<p>Here <span class="math inline">\(P_{old}\)</span> and <span class="math inline">\(P_{new}\)</span> are market values of whole positions (price per bond times number of bonds), not prices of single bonds. Duration times market value is the position’s “dollar exposure”, and immunization sets the dollar exposures equal and opposite.</p>
+</section>
+<section id="the-sign-tells-you-buy-or-sell" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="the-sign-tells-you-buy-or-sell"><span class="header-section-number">5.2</span> The sign tells you buy or sell</h2>
+<p>If you own the old position (<span class="math inline">\(P_{old} &gt; 0\)</span>), the formula gives <span class="math inline">\(P_{new} &lt; 0\)</span>, which means you sell (short) the new bond. In the lecture you hold coupon bonds and short zeros.</p>
+<p>If the old position is a liability (<span class="math inline">\(P_{old} &lt; 0\)</span>, because you owe the payments), the formula gives <span class="math inline">\(P_{new} &gt; 0\)</span>: you buy bonds. That is the Q3 situation. A pension fund is short its pension promises, so it hedges by going long bonds.</p>
+</section>
+<section id="lecture-example-week-8-pt-1-slides-20-to-23" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="lecture-example-week-8-pt-1-slides-20-to-23"><span class="header-section-number">5.3</span> Lecture example (Week 8 pt 1, slides 20 to 23)</h2>
+<p>The lecture uses a flat 6% curve, 100 bonds with $1,000 face, 4% annual coupons, 5 years, hedged with 10-year zeros.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Lecture numbers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Price of one coupon bond</td>
+<td>$915.75</td>
+</tr>
+<tr class="even">
+<td>Duration of coupon bond</td>
+<td>4.611 years</td>
+</tr>
+<tr class="odd">
+<td>Market value of position, <span class="math inline">\(P_{old}\)</span></td>
+<td><span class="math inline">\(100 \times 915.75 = \$91{,}575\)</span></td>
+</tr>
+<tr class="even">
+<td>Duration of the zero</td>
+<td>10 years</td>
+</tr>
+<tr class="odd">
+<td>Hedge value, <span class="math inline">\(P_{new}\)</span></td>
+<td><span class="math inline">\(-91{,}575 \times 4.611/10 = -\$42{,}222\)</span></td>
+</tr>
+<tr class="even">
+<td>Price of one zero</td>
+<td><span class="math inline">\(1{,}000/1.06^{10} = \$558.39\)</span></td>
+</tr>
+<tr class="odd">
+<td>Number of zeros</td>
+<td><span class="math inline">\(42{,}222/558.39 = 75.6\)</span>, sold</td>
+</tr>
+</tbody>
+</table>
+<p>Q2 is this example with an 8% curve, a 6% coupon, a 4-year maturity and an 8-year zero. Every step in the table carries over. Q2(c) asks for the hedge’s market value (the <span class="math inline">\(P_{new}\)</span> row) and Q2(d) asks for the number of bonds (the last row). Price the 8-year zero at the 8% flat rate, the same rate you used for the coupon bond.</p>
+</section>
+<section id="checking-the-hedge-q2e" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="checking-the-hedge-q2e"><span class="header-section-number">5.4</span> Checking the hedge (Q2e)</h2>
+<p>Slide 23 checks the hedge by assuming rates rise by 1% and computing the approximate change in each position separately:</p>
+<p><span class="math display">\[
+\Delta P_{old} \approx -\frac{1}{1.06}(4.611)(91{,}575)(0.01) = -\$3{,}983.18
+\qquad
+\Delta P_{new} \approx -\frac{1}{1.06}(10)(-42{,}222)(0.01) = +\$3{,}983.18
+\]</span></p>
+<p>The two changes cancel. Do the same for Q2 with your numbers and <span class="math inline">\(y = 0.08\)</span>. Because <span class="math inline">\(P_{new}\)</span> is negative, its change has the opposite sign from <span class="math inline">\(\Delta P_{old}\)</span>; the short zero position gains when rates rise.</p>
+<p>The two changes cancel exactly by construction, since you built the hedge from the same approximation you are checking with. For a stronger check, reprice both positions exactly at 9% (and maybe 7%) and look at the total. It will be close to zero but not exactly zero. You do not need this for the problem set, but it shows you what “immunized for small shifts” means in practice.</p>
+</section>
+</section>
+<section id="duration-matching-for-a-pension-fund-q3b-to-q3d" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Duration matching for a pension fund (Q3b to Q3d)</h1>
+<section id="matching-with-a-zero-of-the-right-maturity-q3b" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="matching-with-a-zero-of-the-right-maturity-q3b"><span class="header-section-number">6.1</span> Matching with a zero of the right maturity (Q3b)</h2>
+<p>If you invest an amount equal to the PV of the liabilities, <span class="math inline">\(P_{assets} = P_{liabilities}\)</span>, then the immunization condition <span class="math inline">\(\text{Dur}_{assets}\,P_{assets} = \text{Dur}_{liabilities}\,P_{liabilities}\)</span> reduces to</p>
+<p><span class="math display">\[
+\text{Dur}_{assets} = \text{Dur}_{liabilities}
+\]</span></p>
+<p>A zero-coupon bond’s duration equals its maturity, so the zero you need is one whose maturity equals the duration you found in Q3(a). The problem allows a non-integer maturity for this reason. Once you have Q3(a), Q3(b) takes one line.</p>
+<p>This strategy matches two things at once. The asset value equals the liability value today, so the fund is fully funded. The durations are equal, so small parallel shifts move assets and liabilities by the same dollar amount.</p>
+</section>
+<section id="what-duration-measures-and-what-it-misses-q3c" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="what-duration-measures-and-what-it-misses-q3c"><span class="header-section-number">6.2</span> What duration measures, and what it misses (Q3c)</h2>
+<p>The question refers to “the strategy in 3c”; it means the strategy from 3(b).</p>
+<p>Duration measures sensitivity of value to a small, parallel shift in the yield curve: all rates move up or down by the same amount. That is interest rate risk in the sense used throughout Week 8 pt 1. Once assets and liabilities have the same value and duration, the fund has no first-order exposure to such a shift.</p>
+<p>For the second half of the question, think about what the hedge assumes. The TA slides (TA 5, slide 20) give two limits: immunization holds only at a point in time, and only for parallel shifts. Some angles worth working through:</p>
+<ul>
+<li>Large shifts. The duration formula is a linear approximation (section 4). The liabilities are spread over two dates, 5 and 15 years, while the asset is a single payment at one date in between. Spread-out cash flows respond more to large rate moves than a single cash flow with the same duration. Repricing both sides at, say, 3% and 7% in a spreadsheet shows which side gains more, in both directions.</li>
+<li>Non-parallel shifts. If the 5-year rate moves and the 15-year rate does not (the yield curve twists), a single zero in the middle cannot track both liability payments.</li>
+<li>The passage of time. As years pass and rates change, the durations of the asset and the liabilities drift apart, so the fund has to rebalance to stay hedged.</li>
+</ul>
+</section>
+<section id="matching-with-the-wrong-maturity-q3d" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="matching-with-the-wrong-maturity-q3d"><span class="header-section-number">6.3</span> Matching with the wrong maturity (Q3d)</h2>
+<p>Now the only zero available matures in 8 years, so its duration (8) does not equal the duration of the liabilities. You can no longer match both value and duration with this one bond. Go back to the general condition from section 5.1, with the liabilities as the old position:</p>
+<p><span class="math display">\[
+\text{Dur}_{new}\times P_{new} = \text{Dur}_{liabilities}\times P_{liabilities}
+\]</span></p>
+<p>Solve for the market value <span class="math inline">\(P_{new}\)</span> of 8-year zeros, then divide by the price of one zero (face value $100, discounted at 5% for 8 years) to get the number of bonds. Watch the units: the liabilities are in millions and each bond has a $100 face value, so the bond count will be a large number.</p>
+<p>Compare the <span class="math inline">\(P_{new}\)</span> you find with $23.7783M. Because the 8-year zero has a shorter duration than the liabilities, you need more dollars of it to produce the same dollar exposure, so the bond position is worth more than the liabilities. It is worth a sentence in your answer on what that means for the fund: the hedge equalizes how much assets and liabilities move, and leaves their levels unequal.</p>
+</section>
+</section>
+<section id="forward-rates-and-no-arbitrage-needed-for-q4" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Forward rates and no-arbitrage (needed for Q4)</h1>
+<section id="forward-rates-from-spot-rates" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="forward-rates-from-spot-rates"><span class="header-section-number">7.1</span> Forward rates from spot rates</h2>
+<p>A forward rate <span class="math inline">\(f_{1,2}\)</span> is a rate you lock in today for borrowing or lending from year 1 to year 2. No-arbitrage ties it to spot rates (Week 7, slides 29 to 31): investing for two years at the 2-year spot rate must give the same result as investing for one year and rolling over at the locked-in forward rate.</p>
+<p><span class="math display">\[
+(1+r_2)^2 = (1+r_1)(1+f_{1,2}) \quad\Longrightarrow\quad f_{1,2} = \frac{(1+r_2)^2}{1+r_1} - 1
+\]</span></p>
+<p>The lecture example: <span class="math inline">\(r_1 = 5\%\)</span> and <span class="math inline">\(r_2 = 6\%\)</span> give <span class="math inline">\(f_{1,2} = 1.06^2/1.05 - 1 = 7.01\%\)</span>.</p>
+</section>
+<section id="exploiting-a-mispriced-forward-rate-week-7-slides-32-and-33" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="exploiting-a-mispriced-forward-rate-week-7-slides-32-and-33"><span class="header-section-number">7.2</span> Exploiting a mispriced forward rate (Week 7, slides 32 and 33)</h2>
+<p>The lecture’s example has a fair forward rate of 8.5% from year 3 to 4 while a bank quotes 8.0%. The trade:</p>
+<ol type="1">
+<li>Borrow forward from the bank at the cheap quoted rate: receive $100M at year 3, owe $108M at year 4.</li>
+<li>Buy 4-year zeros that pay $108M at year 4. This covers the bank debt.</li>
+<li>Short 3-year zeros with $100M face. The $100M from the bank at year 3 covers them.</li>
+<li>The 3-year zeros you sold bring in more today than the 4-year zeros cost. The difference ($0.39M) is profit, with every future cash flow netted to zero.</li>
+</ol>
+<p>The logic in one line: borrow at whichever rate is lower and lend at whichever is higher. Steps 2 and 3 together create a synthetic forward loan from year 3 to year 4 at the fair rate. Q4(b) asks for the same reasoning in words. First decide whether the bank’s 4% is above or below the forward rate implied by part (a). That tells you whether to borrow or lend with the bank, and the zero-bond legs go the other way.</p>
+</section>
+</section>
+<section id="pricing-futures-by-no-arbitrage" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Pricing futures by no arbitrage</h1>
+<section id="the-basic-cost-of-carry-formula-week-8-pt-2-slides-12-to-14" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="the-basic-cost-of-carry-formula-week-8-pt-2-slides-12-to-14"><span class="header-section-number">8.1</span> The basic cost-of-carry formula (Week 8 pt 2, slides 12 to 14)</h2>
+<p>When you enter a futures contract no money changes hands, and the futures price is set so that this holds. Compare two ways of owning the asset at date <span class="math inline">\(T\)</span>, each costing nothing today:</p>
+<ul>
+<li>Go long a future: pay <span class="math inline">\(F_0\)</span> at <span class="math inline">\(T\)</span>, receive the asset, worth <span class="math inline">\(S_T\)</span>.</li>
+<li>Borrow <span class="math inline">\(S_0\)</span> and buy the asset today: at <span class="math inline">\(T\)</span> you own the asset and repay <span class="math inline">\(S_0(1+r)^T\)</span>.</li>
+</ul>
+<p>Both strategies deliver <span class="math inline">\(S_T\)</span>, so their costs at <span class="math inline">\(T\)</span> must match:</p>
+<p><span class="math display">\[
+F_0 = S_0(1+r)^T
+\]</span></p>
+</section>
+<section id="running-it-backwards-to-get-interest-rates-q4a" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="running-it-backwards-to-get-interest-rates-q4a"><span class="header-section-number">8.2</span> Running it backwards to get interest rates (Q4a)</h2>
+<p>Q4 gives you <span class="math inline">\(S_0\)</span> and <span class="math inline">\(F_0\)</span> and assumes no dividends, so the unknown is <span class="math inline">\(r\)</span>. Solve the formula for it:</p>
+<p><span class="math display">\[
+r_T = \left(\frac{F_{0,T}}{S_0}\right)^{1/T} - 1
+\]</span></p>
+<p>Use <span class="math inline">\(T=1\)</span> with the one-year futures price and <span class="math inline">\(T=2\)</span> with the two-year price. The <span class="math inline">\(r\)</span> in the formula is the rate for borrowing from today until <span class="math inline">\(T\)</span> with annual compounding, which is the <span class="math inline">\(T\)</span>-year spot rate (the zero-coupon yield). That is why the question calls these “implied zero-coupon yields”.</p>
+<p>Once you have <span class="math inline">\(r_1\)</span> and <span class="math inline">\(r_2\)</span>, the forward rate from section 6.1 follows. There is also a shortcut you can use as a check: since <span class="math inline">\(F_{0,1} = S_0(1+r_1)\)</span> and <span class="math inline">\(F_{0,2} = S_0(1+r_2)^2\)</span>, dividing gives</p>
+<p><span class="math display">\[
+\frac{F_{0,2}}{F_{0,1}} = \frac{(1+r_2)^2}{1+r_1} = 1 + f_{1,2}
+\]</span></p>
+<p>The ratio of the two futures prices is one plus the forward rate, and you never need <span class="math inline">\(S_0\)</span>. Both routes should give the same answer.</p>
+</section>
+<section id="adding-costs-and-benefits-week-8-pt-2-slides-17-to-19" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="adding-costs-and-benefits-week-8-pt-2-slides-17-to-19"><span class="header-section-number">8.3</span> Adding costs and benefits (Week 8 pt 2, slides 17 to 19)</h2>
+<p>Holding the physical asset can cost more than financing (storage, transport) and can also pay something back (dividends, convenience yield). The general formula:</p>
+<p><span class="math display">\[
+F_0 = S_0(1+r)^T + FV(\text{other costs}) - FV(\text{other benefits})
+\]</span></p>
+<p>Costs raise the futures price and benefits lower it. Each cost or benefit is carried forward to date <span class="math inline">\(T\)</span> at the interest rate, from the date it is paid. The Week 9 recap slide writes “PV (benefit)” in this formula; Week 8 pt 2 slide 19 uses FV for both, which is correct since everything in the equation is measured at date <span class="math inline">\(T\)</span>.</p>
+<p>For stock indexes with a dividend yield <span class="math inline">\(d\)</span>, slide 23 gives <span class="math inline">\(F_0 = S_0(1+r-d)\)</span> for one period. Q4 says no dividends, so <span class="math inline">\(d = 0\)</span> there.</p>
+</section>
+</section>
+<section id="oil-futures-with-storage-q5" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Oil futures with storage (Q5)</h1>
+<section id="the-fair-futures-price-q5a" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="the-fair-futures-price-q5a"><span class="header-section-number">9.1</span> The fair futures price (Q5a)</h2>
+<p>The lecture’s oil example (Week 8 pt 2, slides 20 to 22) uses a 1% monthly rate and $3 storage every three months over 9 months, so each storage payment has to be compounded forward:</p>
+<p><span class="math display">\[
+F_0 = 60(1.01)^9 + 3(1.01)^6 + 3(1.01)^3 + 3 = \$74.90
+\]</span></p>
+<p>The last $3 has no compounding because it is paid on the delivery date. Q5 is simpler: one year, one storage payment of $1.30 paid at the end of the year. Paid at <span class="math inline">\(T\)</span>, it is already a future value. Plug <span class="math inline">\(S_0 = 60\)</span>, <span class="math inline">\(r = 3\%\)</span>, <span class="math inline">\(T = 1\)</span> and the storage cost into the formula in section 7.3. The answer is “your” futures price because it uses your borrowing rate and storage cost; another trader with different costs would get a different number.</p>
+</section>
+<section id="cash-and-carry-when-the-future-is-too-expensive-q5b" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="cash-and-carry-when-the-future-is-too-expensive-q5b"><span class="header-section-number">9.2</span> Cash and carry when the future is too expensive (Q5b)</h2>
+<p>If the market futures price is above your fair price, the future is overpriced relative to holding the oil. Sell the expensive one (the future) and buy the cheap one (oil financed by borrowing). The template is slide 15, which uses gold and has no storage. Add a storage line for Q5:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>Today</th>
+<th>At maturity</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Borrow</td>
+<td><span class="math inline">\(+S_0\)</span></td>
+<td>repay <span class="math inline">\(-S_0(1+r)\)</span></td>
+</tr>
+<tr class="even">
+<td>Buy oil</td>
+<td><span class="math inline">\(-S_0\)</span></td>
+<td>deliver oil into the future</td>
+</tr>
+<tr class="odd">
+<td>Pay storage</td>
+<td>0</td>
+<td><span class="math inline">\(-1.30\)</span></td>
+</tr>
+<tr class="even">
+<td>Short the future</td>
+<td>0</td>
+<td>receive <span class="math inline">\(F_0^{market}\)</span> for the oil</td>
+</tr>
+<tr class="odd">
+<td>Net</td>
+<td>0</td>
+<td><span class="math inline">\(F_0^{market} - [S_0(1+r) + 1.30]\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>You end up with no cash today, no oil and no debt, and the net at maturity is positive. Check that both conditions for arbitrage hold: zero cost at the start and a riskless profit at the end. Your net profit per barrel should equal the gap between $65 and your answer to Q5(a).</p>
+</section>
+<section id="when-the-future-is-too-cheap-q5c" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="when-the-future-is-too-cheap-q5c"><span class="header-section-number">9.3</span> When the future is too cheap (Q5c)</h2>
+<p>If the futures price is below your fair price, the mirror trade would be: buy the cheap future, short oil today, and lend the proceeds. That reverse trade has a practical problem. Shorting physical oil means borrowing oil from someone who owns it and selling it, and the people who own oil hold it for a reason.</p>
+<p>The question tells you to assume there is no arbitrage, so something your formula leaves out must be pushing the price down. Slide 18 names it. The convenience yield is a benefit of physically holding oil: a refinery or airline that has oil on hand is protected if supply runs short and it can keep operating. That benefit enters the pricing formula as a minus term, so a large enough convenience yield justifies a futures price below <span class="math inline">\(S_0(1+r)+\text{storage}\)</span>. You can back out how large the convenience yield would have to be (in dollars per barrel at year end) to make $58 the no-arbitrage price, which turns a qualitative answer into a concrete one.</p>
+<p>Your answer should explain why the holders of oil will not do the reverse trade. Lending their oil out for a year to collect a small arbitrage gap means giving up the convenience they hold it for. A low futures price relative to spot tends to show up when the market expects shortages in the near term (the definition quoted on slide 18).</p>
+</section>
+</section>
+<section id="common-mistakes" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> Common mistakes</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mistake</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Discounting cash flows at spot rates when computing duration weights</td>
+<td>Discount at the YTM. With a flat curve these coincide, so this set is safe, but the habit matters for exams.</td>
+</tr>
+<tr class="even">
+<td>Reading “drops by 1.5%” as a relative change</td>
+<td>It is 150 basis points: <span class="math inline">\(\Delta y = -0.015\)</span>.</td>
+</tr>
+<tr class="odd">
+<td>Dropping the sign on <span class="math inline">\(\Delta y\)</span></td>
+<td>Falling yields give <span class="math inline">\(\Delta P &gt; 0\)</span>. Check the sign of every answer against intuition.</td>
+</tr>
+<tr class="even">
+<td>Using the price of one bond as <span class="math inline">\(P_{old}\)</span> in the hedge formula</td>
+<td>Use the market value of the whole position (price times number of bonds).</td>
+</tr>
+<tr class="odd">
+<td>Mixing market value and face value when counting bonds</td>
+<td>Number of bonds = hedge market value / price of one bond. Use the price, not the face value.</td>
+</tr>
+<tr class="even">
+<td>Forgetting that a zero’s duration is its maturity</td>
+<td>No table needed for the zeros in Q2 and Q3.</td>
+</tr>
+<tr class="odd">
+<td>Unit slips in Q3</td>
+<td>Liabilities are in $ millions; bonds have $100 face. Keep track of which you are dividing by which.</td>
+</tr>
+<tr class="even">
+<td>Compounding the Q5 storage cost</td>
+<td>It is paid at year end, so add it as is.</td>
+</tr>
+<tr class="odd">
+<td>Mixing rounded and unrounded intermediate values</td>
+<td>Carry full precision through duration and hedge ratios and round only the final answer. Small rounding in a duration multiplies into the bond count.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="optional-cross-check-code" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Optional cross-check code</h1>
+<p>A short Python function computes price and duration for any list of annual cash flows at a flat yield. It works for Q1, Q2 and the Q3 liabilities (pass zeros for the years with no payment).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> price_and_duration(cash_flows, y):</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""cash_flows[0] is paid at t=1, cash_flows[1] at t=2, and so on."""</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    pvs <span class="op">=</span> [cf <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> y) <span class="op">**</span> t <span class="cf">for</span> t, cf <span class="kw">in</span> <span class="bu">enumerate</span>(cash_flows, start<span class="op">=</span><span class="dv">1</span>)]</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    price <span class="op">=</span> <span class="bu">sum</span>(pvs)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    duration <span class="op">=</span> <span class="bu">sum</span>(t <span class="op">*</span> pv <span class="cf">for</span> t, pv <span class="kw">in</span> <span class="bu">enumerate</span>(pvs, start<span class="op">=</span><span class="dv">1</span>)) <span class="op">/</span> price</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> price, duration</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Lecture check (Week 8 pt 1, slide 21): should print about 915.75 and 4.611</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(price_and_duration([<span class="dv">40</span>, <span class="dv">40</span>, <span class="dv">40</span>, <span class="dv">40</span>, <span class="dv">1040</span>], <span class="fl">0.06</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>In Excel, put the dates in one column and the cash flows in the next, compute each PV with <code>=CF/(1+y)^t</code>, and get the duration with <code>=SUMPRODUCT(t_range, pv_range)/SUM(pv_range)</code>. Excel’s built-in <code>DURATION()</code> function needs settlement and maturity dates and returns the same Macaulay duration, but the <code>SUMPRODUCT</code> version follows the lecture’s steps directly.</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
