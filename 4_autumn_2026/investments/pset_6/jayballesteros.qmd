@@ -1,0 +1,572 @@
+---
+title: "Problem Set 6: Fixed Income, Forwards and Futures"
+subtitle: "Investments"
+author: "Jay Ballesteros"
+date: today
+date-format: "MMMM DD, YYYY"
+format:
+  pdf:
+    pdf-engine: pdflatex
+    documentclass: article
+    geometry:
+      - margin=1in
+    fontsize: 12pt
+    linestretch: 1.2  
+    number-sections: false
+    colorlinks: true
+    linkcolor: blue
+    urlcolor: blue
+jupyter:
+  kernelspec:
+    name: DAP
+    display_name: DAP
+    language: python
+---
+
+# Q1.
+
+**A three-year 12% coupon bond that makes annual coupon payments has a face value of $100 and trades at par.**
+
+## (a) 
+
+**What is the yield to maturity of the bond?**
+
+Bond trades at par, so $y=12\%$. 
+
+$$
+C = 12\% \times 100 = 12
+$$
+
+Price:
+
+$$
+P = \frac{12}{(1+y)^1} + \frac{12}{(1+y)^2} + \frac{12}{(1+y)^3} + \frac{100}{(1+y)^3}
+$$
+
+Test $y = 0.12$:
+
+$$
+\frac{12}{1.12} = 10.714286
+$$
+
+$$
+\frac{12}{(1.12)^2} = 9.566327
+$$
+
+$$
+\frac{12}{(1.12)^3} = 8.541370
+$$
+
+$$
+\frac{100}{(1.12)^3} = 71.178020
+$$
+
+$$
+P = 10.714286 + 9.566327 + 8.541370 + 71.178020 = 100.000003 \approx 100
+$$
+
+Since $P = 100$ at $y = 12\%$:
+
+$$
+y = 12\%
+$$
+
+## (b) 
+
+**What is the duration of the bond?**
+
+With $y = 0.12$, $P = 100$:
+
+$$
+PV_1 = \frac{12}{1.12} = 10.714286
+$$
+
+$$
+PV_2 = \frac{12}{(1.12)^2} = 9.566327
+$$
+
+$$
+PV_3 = \frac{12 + 100}{(1.12)^3} = \frac{112}{1.404928} = 79.719390
+$$
+
+Weighted sum:
+
+$$
+\sum_{t=1}^{3} t \cdot PV_t = 1(10.714286) + 2(9.566327) + 3(79.719390)
+$$
+
+$$
+= 10.714286 + 19.132654 + 239.158170 = 269.005110
+$$
+
+Duration:
+
+$$
+D = \frac{269.005110}{100} = 2.690051
+$$
+
+## (c) 
+
+Assume that the yield to maturity drops by 1.5%. What is the predicted dollar price change of this bond based on the duration approximation?
+
+$$
+D^* = \frac{D}{1+y} = \frac{2.690051}{1.12} = 2.401831
+$$
+
+Yield change:
+
+$$
+\Delta y = -1.5\% = -0.015
+$$
+
+Duration approximation for percentage price change:
+
+$$
+\frac{\Delta P}{P} \approx -D^* \cdot \Delta y = -(2.401831)(-0.015) = 0.036027
+$$
+
+Dollar price change:
+
+$$
+\Delta P \approx P \cdot \frac{\Delta P}{P} = 100 \times 0.036027 = 3.602745
+$$
+
+# Q2
+
+**The yield curve is flat at 8%. You bought 100 bonds with a face value of $1, 000, an annual coupon of 6%, and maturity 4 years. Note: This question walks you through the Immunization example in the lecture slides**
+
+## (a)
+
+**Before doing any calculations, would you expect the bond to sell at a discount (price below face value) or at a premium (price above face value)? Explain your reasoning.**
+
+The bond sells at a discount. The reason is the coupon rate is $6\%$, but the yield is $8\%$. Since
+
+$$
+\text{coupon rate} = 6\% < 8\% = \text{yield}
+$$
+
+the coupon payments are below what the market requires, so investors pay less than face value:
+
+$$
+P < F = 1000
+$$
+
+## (b)
+
+**Calculate the price of this bond? What is the duration of this bond? What is the market value of our existing position of 100 such bonds?**
+
+Coupon per bond:
+
+$$
+C = 6\% \times 1000 = 60
+$$
+
+Price per bond with $y = 0.08$, $T = 4$, $F = 1000$:
+
+$$
+P = \frac{60}{1.08} + \frac{60}{(1.08)^2} + \frac{60}{(1.08)^3} + \frac{1060}{(1.08)^4}
+$$
+
+$$
+\frac{60}{1.08} = 55.555556
+$$
+
+$$
+\frac{60}{(1.08)^2} = \frac{60}{1.166400} = 51.440329
+$$
+
+$$
+\frac{60}{(1.08)^3} = \frac{60}{1.259712} = 47.630860
+$$
+
+$$
+\frac{1060}{(1.08)^4} = \frac{1060}{1.360489} = 779.131284
+$$
+
+$$
+P = 55.555556 + 51.440329 + 47.630860 + 779.131284 = 933.758029
+$$
+
+Duration — present values:
+
+$$
+PV_1 = 55.555556, \quad PV_2 = 51.440329, \quad PV_3 = 47.630860, \quad PV_4 = 779.131284
+$$
+
+Weighted sum:
+
+$$
+\sum_{t=1}^{4} t \cdot PV_t = 1(55.555556) + 2(51.440329) + 3(47.630860) + 4(779.131284)
+$$
+
+$$
+= 55.555556 + 102.880658 + 142.892580 + 3116.525136 = 3417.853930
+$$
+
+$$
+D = \frac{3417.853930}{933.758029} = 3.660281
+$$
+
+
+Market value of 100 bonds:
+
+$$
+V = 100 \times 933.758029 = 93375.802900
+$$
+
+## (c)
+
+**If you have access to 8-year zero coupon bonds (each of them with face value $1000), what is the market value of the position in the 8-year zero coupon bond that you should take to hedge the interest rate risk?**
+
+## (d)
+
+**How many such bonds should you buy or sell to hedge the interest rate risk?**
+
+Immunization requires matching durations. Duration of the 8-year zero:
+
+$$
+D_{\text{zero}} = 8 \text{ years}
+$$
+
+Duration of existing bond position:
+
+$$
+D_{\text{bond}} = 3.660281, \qquad V_{\text{bond}} = 93375.802900
+$$
+
+Set the value-weighted durations equal. Let $V_{\text{zero}}$ be the market value of the zero position:
+
+$$
+D_{\text{zero}} \cdot V_{\text{zero}} = D_{\text{bond}} \cdot V_{\text{bond}}
+$$
+
+$$
+V_{\text{zero}} = \frac{D_{\text{bond}} \cdot V_{\text{bond}}}{D_{\text{zero}}}
+$$
+
+$$
+V_{\text{zero}} = \frac{3.660281 \times 93375.802900}{8}
+$$
+
+$$
+3.660281 \times 93375.802900 = 341785.393000
+$$
+
+$$
+V_{\text{zero}} = \frac{341785.393000}{8} = 42723.174125
+$$
+
+## (e)
+
+**Check that this strategy does indeed immunize our bond portfolio.**
+
+Bond position value:
+
+$$
+V_{\text{bond}} = 93375.802900
+$$
+
+Zero position value (short):
+
+$$
+V_{\text{zero}} = 42723.174125
+$$
+
+Net portfolio value:
+
+$$
+V_{\text{net}} = V_{\text{bond}} - V_{\text{zero}} = 93375.802900 - 42723.174125 = 50652.628775
+$$
+
+Duration check, value-weighted duration of net position:
+
+$$
+D_{\text{net}} = \frac{D_{\text{bond}} \cdot V_{\text{bond}} - D_{\text{zero}} \cdot V_{\text{zero}}}{V_{\text{net}}}
+$$
+
+$$
+D_{\text{bond}} \cdot V_{\text{bond}} = 3.660281 \times 93375.802900 = 341785.393000
+$$
+
+$$
+D_{\text{zero}} \cdot V_{\text{zero}} = 8 \times 42723.174125 = 341785.393000
+$$
+
+$$
+D_{\text{net}} = \frac{341785.393000 - 341785.393000}{50652.628775} = 0
+$$
+
+Duration is zero, so the net position is insensitive to small yield changes.
+
+Modified durations:
+
+$$
+D^*_{\text{bond}} = \frac{3.660281}{1.08} = 3.389149
+$$
+
+$$
+D^*_{\text{zero}} = \frac{8}{1.08} = 7.407407
+$$
+
+For $\Delta y = +0.01$:
+
+$$
+\Delta V_{\text{bond}} \approx -D^*_{\text{bond}} \cdot V_{\text{bond}} \cdot \Delta y = -(3.389149)(93375.802900)(0.01) = -3164.620000
+$$
+
+$$
+\Delta V_{\text{zero}} \approx -D^*_{\text{zero}} \cdot V_{\text{zero}} \cdot \Delta y = -(7.407407)(42723.174125)(0.01) = -3164.680000
+$$
+
+Net change (long bond, short zero):
+
+$$
+\Delta V_{\text{net}} = \Delta V_{\text{bond}} - \Delta V_{\text{zero}} = -3164.620000 - (-3164.680000) = 0.060000 \approx 0
+$$
+
+For $\Delta y = -0.01$:
+
+$$
+\Delta V_{\text{bond}} \approx +3164.620000, \qquad \Delta V_{\text{zero}} \approx +3164.680000
+$$
+
+$$
+\Delta V_{\text{net}} = 3164.620000 - 3164.680000 = -0.060000 \approx 0
+$$
+
+In both directions the net value change is approximately zero (residual is second-order convexity effect).
+
+# Q3
+
+**You are an advisor for a large pension fund. Real pension funds have liabilities (pensions) due at many dates in the future. For simplicity suppose that the pension fund you are advising has liabilities of $15 million coming due in 5 years and $25 million coming due in 15 years. Suppose that the yield curve is flat and all bonds have yields to maturity of 5% annually.**
+
+## (a)
+
+**What is the present value of the (total) liabilities of the fund? What is the duration of the liabilities of the fund?**
+
+Present value of each liability:
+
+$$
+PV_5 = \frac{15}{(1.05)^5} = \frac{15}{1.276282} = 11.752898
+$$
+
+$$
+PV_{15} = \frac{25}{(1.05)^{15}} = \frac{25}{2.078928} = 12.025401
+$$
+
+Total present value of liabilities:
+
+$$
+PV_L = 11.752898 + 12.025401 = 23.778299
+$$
+
+Duration of liabilities, value-weighted:
+
+$$
+D_L = \frac{5 \cdot PV_5 + 15 \cdot PV_{15}}{PV_L}
+$$
+
+$$
+5 \cdot PV_5 = 5 \times 11.752898 = 58.764490
+$$
+
+$$
+15 \cdot PV_{15} = 15 \times 12.025401 = 180.381015
+$$
+
+$$
+D_L = \frac{58.764490 + 180.381015}{23.778299} = \frac{239.145505}{23.778299} = 10.057286
+$$
+
+## (b)
+
+**Consider investing $23.7783 million in a zero-coupon bond. What maturity should this zero-coupon bond have for this strategy to shield the pension fund from small parallel shifts in the yield curve? (You are allowed to use a zero coupon bond that has a maturity that is not a whole number.)**
+
+To immunize against small parallel shifts, match durations. A zero-coupon bond's Macaulay duration equals its maturity, so
+
+$$
+D_{\text{zero}} = D_L
+$$
+
+From (a):
+
+$$
+D_L = 10.057286
+$$
+
+
+Investing 23.7783 million in this zero matches both the present value and the duration of the liabilities, immunizing the fund against small parallel yield shifts.
+
+## (c)
+
+**What risk exposure is measured by the quantity “duration”? Does the fund face any of this risk once it augments its portfolio with the strategy in 3c? Why?**
+
+Duration measures interest rate risk, specifically the sensitivity of a position's value to small parallel shifts in the yield curve. Modified duration gives the percentage price change, so duration captures exposure to small, parallel shifts in yields.
+
+Once the fund adopts the strategy in (b), it does not face this risk (to first order).
+
+Why? by investing 23.7783 million in a zero-coupon bond with maturity 10.057286 years, the fund matches both
+
+## (d)
+
+**Unfortunately, there are no zero-coupon bonds with the maturity you required in part 3b. Instead, the pension fund can invest in 8 year zero-coupon bonds with face value of $100. How many of these zero coupon bonds should the pension fund buy to shield itself from interest rate risk?**
+
+The liability duration is $D_L = 10.057$, but an 8-year zero has duration $8$.
+
+$$
+D_{\text{zero}} = 8 < 10.057 = D_L
+$$
+
+A single 8-year zero cannot match the liability duration, because its duration is too low. Mixing it with cash (duration 0) only lowers duration further, so we can never reach 10.057.
+
+$$
+\boxed{\text{Immunization with only 8-year zeros is impossible}}
+$$
+
+To immunize, the fund needs a second asset with duration above 10.057 (e.g., a longer-dated bond). With only 8-year zeros available, exact duration matching cannot be done.
+
+# Q4
+
+**Suppose that the S&P 500 (price) index is currently 2700. Further suppose that the price of a one-year S&P500 futures contract is 2781 and the price of a two-year S&P500 futures contract is 2920. (Assume there are no dividends.)**
+
+## (a)
+
+**What are the implied zero-coupon yields for maturities of one and two years?**
+
+No dividends, so cost-of-carry gives futures price:
+
+$$
+F_0(T) = S_0 (1 + y_T)^T
+$$
+
+For the zero-coupon yield $y_T$:
+
+$$
+y_T = \left(\frac{F_0(T)}{S_0}\right)^{1/T} - 1
+$$
+
+One year ($S_0 = 2700$, $F_0(1) = 2781$, $T = 1$):
+
+$$
+y_1 = \frac{2781}{2700} - 1 = 1.030000 - 1 = 0.030000
+$$
+
+**Two years** ($F_0(2) = 2920$, $T = 2$):
+
+$$
+y_2 = \left(\frac{2920}{2700}\right)^{1/2} - 1
+$$
+
+$$
+\frac{2920}{2700} = 1.081481
+$$
+
+$$
+y_2 = (1.081481)^{0.5} - 1 = 1.039943 - 1 = 0.039943
+$$
+
+## (b)
+
+**Suppose that a bank offers you the possibility to enter into a forward contract to either borrow or lend between years 1 and 2 at 4%. Is this consistent with the forward rate implied by part (a)? Could you construct a portfolio that would exploit any inconsistencies (explain it in words only)?**
+
+Forward rate between years 1 and 2 implied by the zero yields:
+
+$$
+(1+y_2)^2 = (1+y_1)(1+f_{1,2})
+$$
+
+$$
+1+f_{1,2} = \frac{(1+y_2)^2}{1+y_1} = \frac{(1.039943)^2}{1.03}
+$$
+
+$$
+(1.039943)^2 = 1.081481
+$$
+
+$$
+1+f_{1,2} = \frac{1.081481}{1.03} = 1.049982
+$$
+
+$$
+f_{1,2} = 4.9982\% \approx 5.00\%
+$$
+
+The bank offers $4\%$, but the implied forward rate is $\approx 5\%$:
+
+$$
+4\% < 5\%
+$$
+
+
+The bank lends at only $4\%$, below the fair forward rate of $5\%$. So borrow at the bank's cheap $4\%$ rate and lend at the market's implied $5\%$ rate.
+
+# Q5
+
+**You are an arbitrageur active in the market for oil. Suppose that the current price of oil is $60 per barrel, your cost of borrowing is 3% annually and your annual cost of storing oil runs at $1.30 per barrel (and you pay this at the end of the year).**
+
+## (a)
+
+**From your perspective and with your costs, what should be the one-year futures price of oil?**
+
+Cost of carry: borrow to buy oil, pay storage at year-end.
+
+$$
+F_0 = S_0(1 + r) + \text{storage}
+$$
+
+$$
+F_0 = 60(1.03) + 1.30
+$$
+
+$$
+60 \times 1.03 = 61.80
+$$
+
+$$
+F_0 = 61.80 + 1.30 = 63.10
+$$
+
+## (b)
+
+**Suppose that one-year futures for oil are trading at $65 per barrel. Could you exploit this price? If so, construct a portfolio that would allow you to exploit this inconsistency.**
+
+Market futures price $F = 65$, fair value $F_0 = 63.10$:
+
+$$
+F = 65 > 63.10 = F_0
+$$
+
+Futures are overpriced, so cash-and-carry arbitrage: buy spot, store, and short the futures.
+
+**Portfolio at $t=0$:**
+
+- Borrow $\$60$ to buy one barrel of oil spot: $-60$
+- Store the oil, paying $\$1.30$ at year-end
+- Short one futures contract at $F = 65$
+
+**At $t=1$:**
+
+- Deliver oil against the short futures, receive $65$
+- Repay loan: $60(1.03) = 61.80$
+- Pay storage: $1.30$
+
+Net profit:
+
+$$
+\pi = 65 - 61.80 - 1.30 = 1.90
+$$
+
+Since $F = 65 > F_0 = 63.10$, the arbitrage is profitable.
+
+## (c)
+
+**Suppose that instead the one-year futures are trading at $58 per barrel. Assume there isn’t an arbitrage opportunity. What might explain the low price?**
+
+Fair value was $F_0 = 63.10$, but the market trades at $58$.
+
+A pure cash-and-carry reverse arbitrage (short spot, buy futures) would seem profitable, but there is no arbitrage opportunity. The low price must reflect frictions or benefits of holding the physical oil.
+
+Possible explanations:
+
+-  Holders of physical oil get a non-monetary benefit (ability to keep operations running, meet unexpected demand). This lowers the fair futures price.
+- Storage/transaction costs and market frictions.
