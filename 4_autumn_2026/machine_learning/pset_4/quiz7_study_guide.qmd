@@ -1,0 +1,325 @@
+---
+title: "Quiz 7 study guide: Problem Set 4"
+subtitle: "PCR, PLS, and decision trees · PPHA 30545"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    embed-resources: true
+execute:
+  eval: false
+---
+
+## How to use this
+
+Read the two sections on format and traps first, then the three topic sections. Do the practice quiz at the end with your notes closed, and open each answer only after you've written your own.
+
+## What the quiz looks like
+
+Quizzes 5 and 6 each had 7 questions worth 16.6 points. Every question pointed back to a specific question in the assignment ("In Question 3 of the problem set, you..."), so tomorrow's questions should come from PS4 Q1 (PCR and PLS on the College data), Q2 (trees and partitions), and Q3 (the OJ classification tree).
+
+| Question type | Example from your quizzes |
+|---|---|
+| Explain why | Why did OLS win on training data but lose to ridge and lasso on test data? |
+| Find the bug | Ridge fit on `X_train` instead of `X_train_s` |
+| Read a plot, give the next step | Lasso MSE plot where the λ grid was too wide |
+| Rank or circle | Rank λ = 0, 5, 100 by how constrained the coefficients are; circle every model backward selection can reach next |
+| Read code, give numbers | First value, last value, and length of `np.power(10, np.linspace(-2, 1, 100))` |
+| Count fits | 5FCV fits 5 models, LOOCV fits 1,000 |
+
+The rubric gives full credit for the right answer plus the reason it happens. Having only one of the two usually earns half. Naming the wrong problem earns zero, even when the rest of the answer is well written.
+
+## Your traps from Quizzes 5 and 6
+
+| What happened | Rule for tomorrow |
+|---|---|
+| Q5-1: you wrote "same seed" and lost 4. The rubric wanted "the RNG is created inside the function, so it restarts on every call." Q5-2: you never said "sampling with replacement" and lost 6. | Finish the sentence "this happens because ___" using the mechanism word from lecture. |
+| Q6-3: the plot showed a λ grid that was too wide, and you answered "standardize" (0 points). Q6-6 asked for numbers and you described what `np.power` does (0 points). The numbers were 0.01, 10, and 100. | Underline what the question asks for (a number, a next step, which one is higher) and give it in your first sentence. |
+| Q6-7: you reported leakage, but the scaler was fit correctly. The real bug was ridge fit on unscaled data (0 points). | Compare the code line by line with the correct pattern. Only report a bug you can point to on a specific line. |
+| Q5-5: you circled 10 options when 2 were correct and lost 6. | For each option ask "can this actually happen?" and circle only those. |
+| Q5-6: "closest to 0" and "AIC needs more compute" cost points even though you picked the right model. | If you aren't sure an extra sentence is true, leave it out. |
+
+State each answer as a full sentence that says it outright, for example "The pruned tree has the higher training error."
+
+## Q1: PCR and PLS (College data)
+
+The College data has 17 predictors, and many of them measure the same thing: Accept, Enroll, and F.Undergrad all basically say "this is a big school." Dimension reduction squeezes the 17 predictors into M new summary variables, called components, and then runs OLS on the components instead of the original predictors. Fewer variables means less variance, at the cost of some bias.
+
+The two methods differ in how they build the components.
+
+| | PCR | PLS |
+|---|---|---|
+| How it builds components | From X only. PC1 is the direction where the predictors spread out the most. | From X and y. Each component summarizes X and is related to Apps. |
+| Supervised? | No | Yes |
+| Lecture trade-off | More bias, less variance | Less bias, more variance |
+| Your CV MSE at M = 1 | About 13 million | About 2.6 million |
+
+PLS built its first component using Apps, so that one component already predicted far better than PCR's first component. When you read these plots, check the multiplier in the corner of the y-axis: your PCR plot says 1e7 and your PLS plot says 1e6.
+
+Other facts to know:
+
+- Scale before PCA. PCA looks for the direction with the most variance, and without scaling F.Undergrad (in the thousands) would dominate PC1 because of its units alone. Standardizing gives every predictor mean 0 and SD 1. PLS also standardizes first; it's step 1 of the algorithm in lecture.
+- Fit the scaler on the training data only, then transform both train and test. Putting `StandardScaler()` inside `make_pipeline` repeats this inside each CV fold for you.
+- With M = 17 (all the predictors), nothing gets reduced, and PCR and PLS give the same fit as OLS. That's why both CV curves end at about the same value, and why PCR with M = 16 landed close to OLS.
+- PCR does no variable selection. Each component is a weighted mix of all 17 predictors, so every predictor still affects the prediction. The lasso is the method that drops predictors.
+- Lecture gives two ways to pick M. The minimization method takes the M with the lowest CV error. The elbow method takes the M where the curve bends and extra components stop helping much. The elbow gives a simpler model that usually has a bit more error; in your results the elbow M's had much higher test error.
+- "How accurate" needs a yardstick. MSE is in squared applications and RMSE (the square root of MSE) is in applications. Compare against a baseline that predicts the training mean for every school.
+
+Code you should recognize:
+
+```python
+kfold = KFold(n_splits=10, shuffle=True, random_state=1)
+for m in range(1, X_train.shape[1] + 1):        # M = 1, 2, ..., 17
+    pcr = make_pipeline(StandardScaler(), PCA(n_components=m), LinearRegression())
+    mse = -cross_val_score(pcr, X_train, y_train, cv=kfold,
+                           scoring='neg_mean_squared_error').mean()
+```
+
+What a quiz could ask about it:
+
+- The minus sign is there because sklearn always maximizes a score, so it reports MSE as a negative number. The minus turns it back into MSE. Without it, taking the minimum would pick the worst M.
+- `range(1, 18)` stops at 17 because Python leaves out the end value. `range(1, X_train.shape[1])` would skip M = 17.
+- The loop fits 17 values of M times 10 folds, which is 170 models.
+- `KFold(n_splits=10, random_state=1)` without `shuffle=True` throws an error, because the seed only does something when the data get shuffled.
+
+## Q2: Reading trees and boxes
+
+A regression tree plays 20 questions with each data point. Every question has the form "is X1 less than some number?" Yes sends the point left and No sends it right. When the questions run out, the point is in a leaf, and the prediction is the average Y of the training points that ended up in that leaf.
+
+The rules:
+
+1. The split label `Xj < s` describes the left branch (Yes). The right branch is Xj ≥ s. sklearn writes `<=` and labels the left arrow "True".
+2. Each split uses one variable, so every boundary is a straight line parallel to an axis, and every region is a rectangle.
+3. The root split cuts the whole space. Every split below it only cuts inside the region that belongs to its branch.
+4. The number of leaves equals the number of regions. A tree with L leaves has L − 1 splits (internal nodes).
+5. The number in a region is the mean training Y there for regression, or the most common class for classification.
+
+Trees are grown by recursive binary splitting. It's top-down, meaning it starts with the whole space, and greedy, meaning it takes the best split available right now without looking ahead. Lecture compares it to forward stepwise selection. Checking every possible partition instead would take far too long.
+
+To check a sketch in either direction, pick one point inside each region, run it down the tree, and confirm it lands on that region's number.
+
+## Q3: Classification tree (OJ data)
+
+This is the same game of 20 questions, except the leaf answers "CH or MM?" Each leaf predicts whichever brand most of its training customers bought.
+
+Here's how to read a node from `plot_tree`, using your root:
+
+```text
+LoyalCH <= 0.483     the question; True goes left
+gini = 0.476         impurity: 0 = one brand only, 0.5 = a 50/50 mix
+samples = 749        training customers in this node
+value = [457, 292]   counts of [CH, MM], in alphabetical order like classes_
+class = CH           the majority class, which is the prediction
+```
+
+For two classes, Gini is 2p(1 − p). Here p = 457/749 = 0.61, so Gini = 2(0.61)(0.39) = 0.476. The number of misclassified customers in a leaf is samples minus the larger count.
+
+Two neighboring leaves can predict the same class; your first two depth-3 leaves both say MM. The split happened anyway because it made both nodes purer, which lowers Gini even when the majority class stays the same. Lecture says this happens when you grow with Gini or entropy and wouldn't happen with classification error.
+
+The depth-3 tree exists so you can read the plot. Its depth wasn't tuned, so the tree you'd use for prediction is the CV-pruned one.
+
+In an sklearn confusion matrix, rows are the actual classes and columns are the predicted classes. Errors sit off the diagonal, and the test error is the off-diagonal total divided by the grand total. Lecture slides may draw it the other way, so read the axis labels first.
+
+### Pruning and α
+
+Think of α as a price per leaf. The tree keeps a leaf only when that leaf lowers the training error by more than α. At α = 0 leaves are free and you get the full tree (154 leaves in your pset). As α grows, leaves get expensive and branches get cut. At a very large α only the root survives, and every customer is predicted CH.
+
+The lecture version: pick the subtree that minimizes training error + α·|T|, where |T| is the number of leaves. Lecture compares it to ridge and lasso (a penalty on complexity) and to backward stepwise selection (start big, cut back).
+
+The CV error curve is high at both ends. A small α leaves a big tree that memorizes the training folds (high variance), and a large α leaves a tiny tree that misses real patterns (high bias). The minimum sits in between; yours was at α ≈ 0.0138 with 4 leaves.
+
+Comparing the pruned and unpruned trees:
+
+- The pruned tree's training error is always at least as high, because merging leaves can't fit the training data better (0.187 vs. 0.0067 in your pset).
+- The pruned tree's test error is usually lower because it has less variance (0.199 vs. 0.237). That isn't guaranteed, which is why you check it on the test set.
+
+Seeds and scaling:
+
+- In `DecisionTreeClassifier(random_state=2)`, the seed matters because when two splits improve the fit equally, sklearn picks one at random. The seed makes that choice repeatable.
+- In `KFold(..., shuffle=True, random_state=13)`, a different seed gives different folds and can give a different best α. LOOCV (Quiz 5) had no randomness, but 5-fold CV does.
+- Trees need no scaling; lecture says so directly. Rescaling LoyalCH only moves the cutoff, and the tree makes the same splits. If tree code has no scaler, that isn't the bug.
+
+The pruning code, with the most likely planted bug marked:
+
+```python
+path = full_tree.cost_complexity_pruning_path(X_train, y_train)
+kf = KFold(n_splits=5, shuffle=True, random_state=13)
+cv_tree = GridSearchCV(full_tree, {'ccp_alpha': path.ccp_alphas},
+                       cv=kf, scoring='accuracy')
+cv_tree.fit(X_train, y_train)
+cv_errors = 1 - cv_tree.cv_results_['mean_test_score']   # accuracy -> error
+```
+
+Bugs a quiz could plant in Q3 code:
+
+- Leaving out the `1 -`. `mean_test_score` is accuracy, so `np.argmin` on it picks the worst α. `.score()` also returns accuracy.
+- Fitting anything on test data: the pruning path, the grid search, or the final tree.
+- `test_size=0.7` for a 70/30 train/test split, which puts 70% of the data in the test set.
+- `confusion_matrix(y_pred, y_test)` with the arguments swapped. The total error stays the same, but the two kinds of mistakes trade places.
+- `max_depth=3` allows at most 2³ = 8 leaves.
+
+## Your PS4 numbers
+
+The quiz usually tells you the result, so spend your time on the reasons.
+
+| | Your result |
+|---|---|
+| OLS test RMSE | About 1,106 applications |
+| PCR: M by minimum CV / elbow | 16 / 2 |
+| PLS: M by minimum CV / elbow | 9 / 3 |
+| Full tree | 154 leaves, training error 0.0067, test error 0.237 |
+| Depth-3 tree | 8 leaves |
+| Pruned tree | α ≈ 0.0138, 4 leaves, training error 0.187, test error 0.199 |
+
+## Practice quiz
+
+Keep your notes closed and write each answer in full sentences before you open it.
+
+### 1. PCR vs. PLS
+
+In Question 1 of the problem set, PLS reached a low CV error with fewer components than PCR. Briefly explain why.
+
+::: {.callout-tip collapse="true" title="Answer"}
+PCR builds its components from the predictors alone, picking the directions where X varies most, with no guarantee that they help predict Apps. PLS uses Apps when it builds each component, so even its first component is related to the outcome. That's why PLS needs fewer components to bring the CV error down.
+
+Full credit needs both halves: PCR ignores y (unsupervised) while PLS uses y (supervised), and that difference is why PLS needs fewer components.
+:::
+
+### 2. Find the bug
+
+This code is supposed to fit PCR. What is the error, and why does it matter?
+
+```python
+scaler = StandardScaler()
+scaler.fit(X_test)
+X_train_s = scaler.transform(X_train)
+X_test_s  = scaler.transform(X_test)
+
+pcr = make_pipeline(PCA(n_components=5), LinearRegression())
+pcr.fit(X_train_s, y_train)
+pcr_mse = mean_squared_error(y_test, pcr.predict(X_test_s))
+```
+
+::: {.callout-tip collapse="true" title="Answer"}
+The scaler is fit on `X_test`, so the scaling uses the test set's means and SDs. Information from the test set leaks into training, and the training data doesn't actually end up with mean 0 and SD 1. The scaler should be fit on `X_train`.
+
+The pipeline without `StandardScaler()` is fine because the data were scaled before it. Calling that the bug would repeat the Q6-7 mistake.
+:::
+
+### 3. Numbers from code
+
+(a) PS4 has 17 predictors. With `for m in range(1, X_train.shape[1] + 1)` and 10-fold CV, which values of M get tested, and how many models are fit in total?
+
+(b) What is the largest number of terminal nodes `DecisionTreeClassifier(max_depth=3)` can have?
+
+(c) You run `train_test_split(X, y, test_size=0.3)` on 1,070 rows. How many observations end up in the training set?
+
+::: {.callout-tip collapse="true" title="Answer"}
+(a) M = 1 through 17, and 17 × 10 = 170 fits.
+
+(b) 2³ = 8.
+
+(c) 749. The other 321 go to the test set.
+:::
+
+### 4. Rank by α
+
+You prune the OJ tree with α = 0, 0.005, and 0.5. Circle the tree size and the training error for each α.
+
+| α | Tree size | Training error |
+|---|---|---|
+| 0 | Fewest · Middle · Most | Lowest · Middle · Highest |
+| 0.005 | Fewest · Middle · Most | Lowest · Middle · Highest |
+| 0.5 | Fewest · Middle · Most | Lowest · Middle · Highest |
+
+Then explain why the CV error is high at both small and large α.
+
+::: {.callout-tip collapse="true" title="Answer"}
+α = 0 gives the most leaves (the full tree) and the lowest training error. α = 0.005 is in the middle on both. α = 0.5 gives the fewest leaves (only the root) and the highest training error. Since α is a price per leaf, a higher α means fewer leaves and a worse fit to the training data.
+
+CV error is high at small α because the large tree overfits (high variance), and high at large α because the tiny tree underfits (high bias).
+:::
+
+### 5. Read a tree
+
+```text
+               X2 < 3
+              /      \
+           Yes        No
+         X1 < 2      X1 < 5
+         /    \      /    \
+       Yes    No   Yes     No
+        4      9    1    X2 < 6
+                         /    \
+                       Yes     No
+                        7      12
+```
+
+(a) Predict Y at X1 = 1, X2 = 5.
+
+(b) Predict Y at X1 = 6, X2 = 8.
+
+(c) How many regions does this tree create?
+
+(d) Write the region that predicts 9 as inequalities.
+
+::: {.callout-tip collapse="true" title="Answer"}
+(a) X2 < 3? No. X1 < 5? Yes. The prediction is 1.
+
+(b) X2 < 3? No. X1 < 5? No. X2 < 6? No. The prediction is 12.
+
+(c) 5 regions, one for each leaf.
+
+(d) X2 < 3 and X1 ≥ 2.
+:::
+
+### 6. Read a node
+
+Interpret this terminal node, and say how many of its training observations the tree classifies wrong.
+
+```text
+gini = 0.32
+samples = 40
+value = [8, 32]
+class = MM
+```
+
+::: {.callout-tip collapse="true" title="Answer"}
+40 training customers end up in this leaf: 8 bought CH and 32 bought MM. The leaf predicts MM because MM is the majority, so it misclassifies the 8 CH buyers, which is 20% of the leaf. A Gini of 0.32 means the leaf is mostly one brand; a Gini of 0 would mean every customer in it bought MM.
+:::
+
+### 7. Confusion matrix
+
+The full tree's test predictions give this confusion matrix (sklearn layout):
+
+```text
+              Predicted CH   Predicted MM
+Actual CH          170             25
+Actual MM           30             96
+```
+
+What is the test error rate? How many MM buyers did the tree get wrong?
+
+::: {.callout-tip collapse="true" title="Answer"}
+The test error rate is (25 + 30) / 321 = 0.171. The tree got 30 MM buyers wrong; they're in the "Actual MM" row under "Predicted CH."
+:::
+
+### 8. Pruned vs. unpruned
+
+In Question 3 of the problem set, the unpruned tree had lower training error but higher test error than the pruned tree. Briefly explain both results.
+
+::: {.callout-tip collapse="true" title="Answer"}
+The unpruned tree keeps splitting until its leaves are almost pure, so it memorizes the training data, noise included. That gives a near-zero training error but high variance, so it does worse on new data. Pruning charges α for every leaf, which left only 4 leaves. That tree can't memorize the training data, so its training error is higher (more bias), but its predictions vary less, so its test error is lower.
+
+Full credit needs both comparisons stated outright, plus the reason (overfitting, or bias and variance).
+:::
+
+### 9. Circle all that apply
+
+Which methods from PS4 and MP3 need standardized predictors?
+
+A. OLS    B. Ridge    C. Lasso    D. PCR    E. PLS    F. Classification tree
+
+::: {.callout-tip collapse="true" title="Answer"}
+B, C, D, and E. Ridge and lasso penalize the size of coefficients, and coefficient size depends on units. PCR and PLS build components from variances, which also depend on units. OLS predictions don't change when you scale, and tree splits only move their cutoffs. Circling A or F would repeat the Q5-5 mistake.
+:::
