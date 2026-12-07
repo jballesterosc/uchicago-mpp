@@ -1,0 +1,1270 @@
+---
+title: "Epidemiology final exam study guide"
+subtitle: "STAT 22810 / PBHS 30910 / HLTH 20910 · Final: Tuesday, December 8, 2026, 3:30 to 5:30 PM, BSLC 205 · Closed book, basic calculator, 35% of the grade"
+date: 2026-12-07
+date-format: long
+format:
+  html:
+    theme: default
+    toc: true
+    toc-depth: 2
+    toc-location: left
+    toc-title: Contents
+    number-sections: true
+    number-depth: 2
+    embed-resources: true
+    html-math-method: mathml
+    linestretch: 1.45
+    anchor-sections: true
+    smooth-scroll: true
+---
+
+Skim sections 1 and 2, then close them and test yourself with the folded questions in @sec-drill and the problems in @sec-practice. Citations look like L10 s27 (Lecture 10, slide 27), RS s23 (TA review section, slide 23), GEN s20 (genetic epidemiology lecture), MIC s13 (microbiome lecture), or Gordis p. 291 (7th edition page, taken from the book's index). When the course's wording differs from Gordis or common usage, this guide uses the course's wording and notes the difference.
+
+# Most likely to be asked {#sec-summary}
+
+The exam is cumulative, and question types that many students missed on the quizzes and midterm will probably come back (Final_Exam_Information item 1). This list is ordered by how certain each item is to appear and how many points it is likely to carry.
+
+1. A study design question on one of two prompts: PFAS in beverage packaging and early-onset colorectal cancer, or nausea and vomiting with oral versus injectable GLP-1s (Final_Exam_Information item 4). Both model answers are in @sec-design-q. HW5 Q1 is the course's own template: who is enrolled, exposure, outcome, data collection, dates, null hypothesis, and the main advantage and disadvantage of each design.
+2. Confounding versus interaction from stratified tables, and how the M-H estimate relates to the crude estimate, the stratum estimates, and the data. You won't compute M-H (item 5). The worked examples are RS s23 and s25 (@sec-confounding).
+3. What makes a confidence interval wide or narrow: the number of events, the smallest cell, and the sample size. You won't compute a CI (item 5). See @sec-ci.
+4. At least one question on each guest lecture (item 2): DALYs, YLL, YLD, and the epidemiologic transition (@sec-gbd); GWAS as a case-control study, SNPs, polygenic risk scores, and multiple testing (@sec-genetics); 16S versus metagenomic sequencing, alpha and beta diversity, relative and differential abundance, and multiple comparisons (@sec-microbiome).
+5. Required readings: design, strengths, weaknesses, main findings, and why they matter, with no numbers (item 3). See @sec-readings.
+6. Repeats of quiz and midterm question types. Every past question is worked in @sec-bank. These are the ones to be fastest at:
+   - a one-sentence interpretation of an OR or RR (say "odds" for an OR, and say who is compared with whom)
+   - checking a named variable against the three confounder criteria
+   - attack rate ratios, and why a food can look protective
+   - direct age adjustment, and why crude and adjusted rates differ (Florida versus Alaska)
+   - an SMR in one sentence
+   - what extra information you need for prevalence and for an incidence rate
+   - sensitivity, specificity, PPV, and what changes when prevalence changes
+   - reading a Kaplan-Meier curve: survival at a time, the median, signs of censoring, the log-rank test
+   - matching a measure to a question (herd immunity, case fatality, attributable risk, prevalence, K-M median, SMR, attack rate)
+   - the two parts of the Salk trial, and what 95% vaccine efficacy means
+   - lead-time bias, levels of blinding, intention to treat versus per protocol, crossover designs
+   - choosing between an experiment, a cohort, and a case-control study
+7. Causation: Hill's criteria, dose-response, and trend tests (RS s26; L16 s12 to s19). See @sec-causation.
+
+You will still compute attack rates, ORs and RRs, age-adjusted rates, sensitivity, specificity and predictive values, person-time, and Kaplan-Meier steps. The formulas are in @sec-formulas, and the slide and key errors you should know about are in @sec-errors.
+
+# Topic review {#sec-topics}
+
+## Confounding, interaction, and the M-H estimate {#sec-confounding}
+
+A confounder is a third variable that meets all three criteria (RS s21; L9 s14; Gordis p. 270):
+
+1. It is associated with the exposure.
+2. It is a cause of the outcome. An association with the outcome is not enough (Quiz 2 key, part d).
+3. It is not on the causal pathway from exposure to outcome.
+
+A variable on the pathway is a mediator, and you don't adjust for it. Cirrhosis sits between chronic HBV and liver cancer (L9 s15). The course's other examples are late-night snacking between late bedtimes and weight gain, and HDL between light drinking and heart disease (L9 s17).
+
+Confounding distorts an association, and it can be present in one population and absent in another. Interaction (effect modification) is a real feature of the population: the effect of the exposure differs across levels of a third factor. The goal of analysis is to remove confounding and detect interaction (L11 s8; RS s24; Gordis p. 298).
+
+| What the stratified tables show | What it means | What to report |
+|:---|:---|:---|
+| Strata similar to each other and to the crude | No confounding, no interaction | The crude estimate (RS s23; HW6 hint) |
+| Strata similar to each other, different from the crude | Confounding | The M-H adjusted estimate |
+| Strata different from each other (homogeneity test rejects) | Interaction | Each stratum's estimate, with the homogeneity p-value (L11 s17) |
+
+: How to tell confounding from interaction (L11 s5, s7; RS s23 to s25) {#tbl-patterns}
+
+Two rules from the course. There is no statistical test for confounding; deciding is a judgment call (L9 s24, s31). There is a test for interaction, the Mantel-Haenszel test of homogeneity, whose null hypothesis is that the strength of the association is the same in all strata (L11 s16; RS s25).
+
+The direction of confounding depends on where the crude sits relative to the adjusted estimate (L9 s18). In positive confounding the crude is farther from 1 (HW6 Study B: crude 4.00, M-H 3.29). In negative confounding the crude is closer to 1 (RS s23: crude 2.34, M-H 3.24). In qualitative confounding the direction flips.
+
+### How the M-H estimate relates to the crude, the strata, and the data
+
+- The M-H estimate is a weighted average of the stratum-specific estimates, so it always lands between the smallest and the largest stratum value (Quiz 2 key, part g; L9 s25). For the M-H OR, each stratum's weight is $b_i c_i / n_i$, so strata with more information count more (L9 s25, s26; L10 s32).
+- The crude estimate is not tied to the strata. In RS s23 the crude OR of 2.34 is below both stratum ORs (3.58 and 3.16). A crude estimate outside the range of the strata is a sign of confounding.
+- To judge confounding, compare the M-H estimate with the crude. Comparing it with the strata tells you nothing, because it is built from them (Quiz 2 key, part g).
+- It adjusts only for the variable you stratified on, measured only as well as you measured it. Broad categories or a poor proxy leave residual confounding (L9 s32), and unmeasured confounders stay (L9 s6).
+- $n_i$ is the whole stratum total, all four cells (L10 s32). M-H avoids throwing out a stratum that has one empty cell, but with many strata and sparse cells, stratification breaks down and regression takes over (L9 s34).
+- When there is interaction, the M-H average hides it. In RS s25 the M-H OR (1.71) is almost the same as the crude (1.72), which looks like "no confounding," yet the strata (2.74 and 1.09, p = 0.04) show the effect differs. Report the strata.
+
+### Worked examples, numbers checked in Python
+
+- RS s23, which is also HW6 Study C: strata 3.58 and 3.16, homogeneity p = 0.72, so no interaction. Crude 2.34 versus M-H 3.24, so there is confounding, and it is negative. Report 3.24.
+- RS s25, which is also HW6 Study D: strata 2.74 and 1.09, p = 0.04, so there is interaction. Report each stratum.
+- Quiz 2 (carbon monoxide and Parkinson's): crude 1.34; smokers 1.17; nonsmokers 1.24; M-H 1.22. Smoking was a modest confounder, and the key says there is no rule-of-thumb percentage.
+- HW5 Q3 (military service and hearing loss): crude 1.61; strata 1.62 and 1.58; M-H 1.61. Age did not confound.
+- L9 s28 to s31 (Framingham, hypertension and stroke): crude RR 3.2; strata 2.7, 2.3, 2.3; M-H about 2.3. Age confounded. The slide says 2.4 because of a typo in the 70+ row (@sec-errors).
+- L11 s17 (Framingham, obesity and MI): crude RR 1.29; men 1.08; women 1.97; homogeneity p = 0.015. Sex modified the effect: obesity was a stronger risk factor for women.
+- L11 s18 to s25 (HCV and liver cancer, by HBV): strata 25.9 and 6.0, yet homogeneity p = 0.15 because one cell has a single control. With no evidence of interaction, the M-H is 8.07 against a crude of 9.19.
+
+### Additive versus multiplicative interaction
+
+Under the multiplicative model, no interaction means $RR_{\text{both}} = RR_e \times RR_f$. Under the additive model the excess risks add, so no interaction means $RR_{\text{both}} = RR_e + RR_f - 1$ (L11 s10 to s13). The standard tests and logistic regression use the multiplicative model, so if you claim interaction, name the scale (L11 s10).
+
+- Asbestos and smoking: $5.2 \times 10.9 = 56.7$ expected and 53.2 observed, so no multiplicative interaction. The additive expectation is 15.1, so there is strong additive interaction. Either way, people exposed to asbestos really should not smoke (L11 s15).
+- Smoking and alcohol for oral cancer: 1.53 and 1.23 apart, 5.71 together, far above both 1.88 (multiplicative) and 1.76 (additive) (L11 s14).
+
+### Controlling confounding
+
+In the design: randomization, restriction, and matching (L9 s21, s23; RS s17). In the analysis: stratification with M-H, regression, and propensity scores (L9 s23 to s34; L16 s40).
+
+Matching has costs (L10 s28 to s31; Gordis p. 171). Case-control studies don't have to be matched. Once you match on a variable you can't study its effect, though you can stratify by it to look for interaction. In 1:1 matched pairs only discordant pairs carry information, and the OR is $b/c$ (18/7 = 2.57 in L10 s31).
+
+## What makes a confidence interval wide or narrow {#sec-ci}
+
+A CI's width shows random error, and for ratio measures it depends mostly on how many outcome events the study has.
+
+- RR: precision depends on the number of events in each exposure group (cells a and c), not on the total enrolled (L9 s26; L10 s27). The higher the proportion who develop disease, the more precise the estimate (L8 s11).
+- OR: precision depends on every cell, and one small cell greatly increases the standard error (L10 s27).
+- The course's example of a tiny cell is L11 s21 to s23. In the HBV-positive stratum only one control had HCV, so the OR of 25.9 had a CI of 3.4 to 198. That is why 25.9 versus 6.0 was not a significant difference (homogeneity p = 0.15).
+- More participants means more events and a narrower CI. Sample size and power for a binary outcome are driven by the expected number of cases, not the number enrolled (L7 s24). In a cohort, power grows over time as events accumulate (RS s14).
+- Stratifying splits the data, so each stratum's CI is wider than the crude CI. Studies designed to test interaction must be larger (L11 s27).
+- In a 1:1 matched study only the discordant pairs count (L10 s31), so fewer informative pairs means a wider CI.
+- A 99% CI is wider than a 95% CI ($z = 2.58$ versus 1.96). This is general statistics; the slides only use 1.96 (L8 s11).
+- Ratio CIs are calculated on the natural-log scale and converted back, so they are not symmetric around the estimate (L8 s11; L11 s22).
+
+Reading a CI the course's way:
+
+- The definition the keys use: if you repeated the study many times, 95% of the intervals would contain the true value (HW1 Q2d; HW1 Q5b, answer d). "There is a 95% chance the true value is in this interval" was a wrong option in HW1 Q5b.
+- For a ratio, a 95% CI that excludes 1 goes with p < 0.05. HW5's arsenic OR of 1.58 (0.95 to 2.61) includes 1, so it is not significant at 0.05.
+- A narrow CI says nothing about bias. A large biased study gives a precise wrong answer, and "everything is significant in a large sample" (L17 s56).
+
+## Choosing a study design {#sec-designs}
+
+The course's rule of thumb is L12 s33.
+
+| Question | Best design |
+|:--------|:----------|
+| Distribution or prevalence of a condition, exposure, or behavior | Cross-sectional survey, ideally a nationally representative one like NHANES |
+| Risk factors for a relatively common disease | Cohort study, if a feasible sample gives enough power |
+| Risk factors for a relatively rare disease, or an urgent investigation | Case-control study |
+| Effect of something potentially beneficial that isn't yet recommended | Experiment, when ethical and feasible; otherwise an observational design with attention to selection bias |
+| Developing or testing survey questions | Qualitative study |
+
+: Course guidelines for picking a design (L12 s33) {#tbl-design-rule}
+
+| Design | How it starts | Usual measure | Strengths | Main weaknesses |
+|:---|:-----|:---|:------|:------|
+| Randomized trial | Investigator assigns exposure by chance | RR, efficacy | Removes confounding by known and unknown factors (RS s20) | Expensive, selected participants, can't assign anything harmful (RS s20) |
+| Cohort | People without the outcome, grouped by exposure or drawn from a general population, followed forward | RR, incidence rate, survival curves | Temporality, many outcomes, power grows over time (RS s14) | Huge for rare outcomes, loss to follow-up, exposure groups differ (RS s15) |
+| Case-control | People with and without the disease, asked about past exposure | OR | Efficient for rare disease, many exposures, quick and cheap (RS s8) | Control selection, recall bias, unclear temporality, poor for rare exposures (RS s8) |
+| Cross-sectional | Everyone measured at one time | Prevalence, prevalence ratio, prevalence OR | Describes the population cheaply (L12 s18, s20) | Can't tell which came first; cases are prevalent (RS s5) |
+| Ecologic | Groups are the units | Correlation of group rates | Uses existing public data; generates hypotheses (L12 s13) | Ecological fallacy and confounding (RS s5; Gordis p. 154) |
+
+: The five designs side by side (RS s4 to s20; L8 s4; L12 s11 to s20) {#tbl-designs}
+
+More design vocabulary:
+
+- Cohort timing: prospective (people enrolled when the study starts), historical (exposure and outcomes come from existing records; "retrospective" is a confusing name for it), or mixed (L8 s8).
+- Cohort enrollment: by exposure status (radium dial painters, Dutch Hunger Winter) or from a general population (Framingham, British Doctors) (L8 s19, s26). Fixed cohorts follow everyone over the same calendar time; dynamic cohorts enroll people for different lengths of time (L8 s6).
+- In a cohort, call the comparison group "unexposed," never "controls" (L8 s19).
+- Case-control variants: case-crossover, where each case is its own control, for transient exposures and acute events (L12 s5; Gordis p. 176); nested case-control inside a cohort, with less information and selection bias because exposure data or samples come from before the disease (L12 s7 to s9; Gordis p. 190); and GWAS (L12 s4).
+- Natural experiment: exposure is set by outside circumstances rather than by the person or the investigator. Snow's water companies are the classic case (L3 s35; L16 s22).
+- Strength of causal evidence: cohort, then case-control, then cross-sectional (L16 s9).
+- Target population: who the results should apply to. Defined population: who was eligible. Study population: who consented (L4 s12).
+- Population-based: participants drawn from a defined general population rather than a clinic, which helps generalizability (L4 s11; L10 s17).
+
+The midterm's design question (Q21) had three parts. Cold temperatures and falls in older adults: cohort, since you can't assign weather. Avoiding screens at night: experiment, since it's harmless and easy to assign. B vitamins and stomach cancer: case-control, since stomach cancer is rare.
+
+## Bias {#sec-bias}
+
+Bias is systematic error that damages internal validity. Selection bias comes from who is in the study; information bias comes from the quality of the data (L10 s36; RS s16).
+
+Selection bias:
+
+- Case-control: the way cases or controls were found is related to exposure (RS s9; L10 s37). The course's examples are controls from a different social class than cases (primary care versus a free clinic); diagnosis tied to exposure (attentive mothers get daughters with bulimia diagnosed, so a close relationship looks like a risk factor); and low control response, which makes predictors of taking part look protective.
+- Prevalent cases in a case-control study are survivors, a biased subset of incident cases (L10 s14).
+- Cohort studies, in the course's usage: people with and without the exposure differ in other ways that predict the outcome (RS s15, s16; L8 s45). Loss to follow-up that differs by exposure and outcome can bias the RR in either direction (RS s15). L8 s45 and L9 s6 call the first kind "selection bias" and say those differing characteristics are confounders. Gordis indexes selection bias (p. 288) and confounding (p. 270) as separate entries. On the exam, use the course's term and name the confounder.
+- Volunteers differ from refusers. In the Salk trial, refusers' children had lower paralytic polio rates than placebo recipients (L4 s35, s36).
+- Treatment choice (confounding by indication): when doctors or patients choose who gets a treatment, the reasons for the choice can predict the outcome. Assignment by physician choice is a pitfall the course shows with BCG vaccination before alternating allocation (L4 s7, s8). Propensity scores are the course's tool for this in clinical data (L16 s40).
+
+Information bias:
+
+- Recall bias: cases recall or report past exposure differently, because they try harder or because the disease or treatment changes memory (RS s10; L10 s38). To reduce it, use controls with another disease, interview cases soon after diagnosis, validate exposures with records, and add "dummy" risk factors to the questionnaire.
+- Observer (interviewer) bias: investigators who know disease status ask or interpret differently (RS s10; L10 s39 calls it observation bias). To reduce it, use standardized questionnaires with no room for prompting, and blind interviewers to case status and to the hypothesis.
+- In trials, knowing the arm can change how outcomes are reported or judged, which is why trials blind (L4 s17).
+- Misclassification: nondifferential misclassification (equal in both groups) usually biases toward the null; differential misclassification can push either way (Gordis p. 291). The aluminum discussion question asks whether exposure misclassification always biases toward the null. It does not; that holds for nondifferential errors in a two-level exposure.
+
+Other distortions:
+
+- Reverse causation: the disease, or its early phase, changes the exposure (L16 s4, s9).
+- Ecological fallacy: a group-level association that doesn't hold for individuals (L12 s13).
+- Lead-time and length bias in screening (@sec-screening).
+
+## Randomized trials {#sec-trials}
+
+- Randomization gives the arms the same average risk, balancing known and unknown risk factors, and it does this more reliably in larger samples. That removes confounding by measured and unmeasured variables (L4 s9; RS s17, s20). Assignment is also unpredictable, which keeps investigators from steering particular patients into an arm (RS s17; L4 s7, s10). Randomization can be stratified within subgroups such as sex (L4 s9), and Table 1 of a trial shows whether it worked (L4 s16).
+- Ethics: you can't assign anything thought to be harmful, and experts must be in equipoise. The control arm gets the standard of care or, if that's consistent with standard care, nothing, a placebo or sham, or an alternative activity (L4 s5; RS s20).
+- Blinding, in the course's wording (L4 s17): single-blind means the participant doesn't know the arm; double-blind means the person giving the intervention doesn't know either; triple-blind means the data analyst doesn't know either. RS s18 words double-blind as "participants and investigators," and the midterm key's triple-blind is subject, study personnel, and analyst. Gordis covers blinding on pp. 210 to 211. Placebos and alternative treatments make blinding possible and give more accurate side effect estimates (L4 s17).
+- Intention to treat compares everyone as randomized ("once randomized, always analyze") and keeps randomization's protection. Per protocol compares only those who completed treatment, so participation becomes self-selected and selection bias creeps in. If the treatment works, per protocol usually shows the larger effect, because noncompliance dilutes the ITT estimate (L4 s18; Gordis p. 213).
+- Internal validity threats: low compliance, crossovers, low follow-up, and too small a sample. External validity threats: eligibility criteria and who agrees to take part. Trials maximize internal validity, which may limit external validity (L4 s13; L7 s13).
+- Crossover trial: each person is randomly assigned to one treatment first and switched to the other after a washout, serving as their own control. It only works for symptom control, not for surgery or cures (L7 s7; midterm Q20e).
+- Factorial trial: tests two treatments with independent effects at once, as the Physicians' Health Study did with aspirin and beta carotene (L7 s9, s10).
+- Cluster (community) trial: randomizes groups such as schools or villages when the intervention works at the group level or would spill over (L4 s11; L7 s11, s12).
+- Trial phases (L4 s20): Phase I asks how much is safe (10 to 50 people). Phase II looks for signs that it works (100 to 300). Phase III is a large randomized trial against placebo or standard care for efficacy and side effects. Phase IV is post-marketing observational surveillance, which measures effectiveness.
+- Vaccine efficacy is the share of the expected disease that the vaccine prevents: $VE = (R_{\text{placebo}} - R_{\text{vaccine}})/R_{\text{placebo}}$, which is (expected minus observed) over expected (L7 s3). It equals $1 - RR$. Efficacy describes results under trial conditions; effectiveness describes real-world results.
+- Number needed to treat: $NNT = 1/(R_{\text{placebo}} - R_{\text{vaccine}})$, the number you must vaccinate to prevent one case (L7 s5). For paralytic polio in the Salk placebo areas it is about 2,439 (L7 s6).
+- Sample size (L7 s16 to s24): you choose the risk of wrongly rejecting a true H0 (usually 5%), the risk of wrongly accepting a false H0 (10 to 20%), the allocation ratio, and the expected difference. Power, the chance of rejecting a false H0, should be at least 80% (L7 s23). MRFIT was underpowered because falling heart disease rates meant fewer events in the usual-care arm than expected (L8 s37).
+- An independent data safety monitoring board watches interim data and applies stopping rules (L7 s15).
+
+## Measures of disease and association {#sec-measures}
+
+- A count is a raw number. A proportion runs from 0 to 1, has no units, and includes the numerator in the denominator. A rate has time in the denominator. A ratio divides one kind of quantity by another (L2 s4).
+- Odds are $p/(1-p)$. When an event is rare, odds and probability are close; when it is common, they are not (L2 s5).
+- Cumulative incidence is new cases divided by people at risk at the start. It estimates risk, assumes everyone is followed for the whole period, and must state the period, as in "10% over 5 years" (L2 s14). Someone who recovered is no longer at risk of a first event (L2 s15).
+- Incidence rate is new cases divided by person-time. Use it when follow-up varies. A person stops adding person-time when they get the disease, are lost to follow-up, or the study ends (L2 s16, s17; Gordis p. 48). The rate is valid only if censored people have the same ongoing risk as those still followed (L2 s17).
+- Prevalence is all cases, new and old, divided by the population at one time (L2 s20). The course counts anyone who has ever been a case (L2 s13), so a cured cancer is still a prevalent case (Quiz 1 key, Q4b). Prevalence rises when incidence rises or when people live longer with the disease (HW1 Q1 key; HW3 Q4h).
+- The Quiz 1 Q4 pattern: cumulative incidence needs only the new cases and the number at risk at the start. Prevalence at the end needs to know who died from any cause or left, to fix the denominator. An incidence rate needs person-time, meaning when each person's follow-up ended.
+- Mortality rate: deaths in a year over the midyear population (L2 s21). Variants are cause-specific death rates, the infant mortality rate (deaths under age 1 over live births), and proportionate mortality, which has no population denominator (L2 s24).
+- Case-fatality rate: people with the disease who die of it, over people with the disease. It measures severity and is a proportion even though it's called a rate (L2 s22; Gordis p. 71).
+- Attack rate: ill people among the exposed over all the exposed (L3 s21; Gordis p. 32). The attack rate ratio is the attack rate in eaters over the attack rate in non-eaters (Quiz 1).
+- Relative risk: incidence in the exposed over incidence in the unexposed. It has no units, equals 1 when risks are the same, and isn't symmetric around 1, since 2 and 0.5 say the same thing with the groups swapped (L8 s9). An interpretation must state the size and who is compared with whom (L8 s10).
+- Odds ratio: $AD/BC$. In a case-control study the exposure OR equals the disease OR (L10 s21). You can't get incidence or an RR from a case-control study, because the investigators choose how many cases and controls to enroll (L10 s20, s41, s42). The OR approximates the RR when the disease is rare (under about 10%) and the cases and controls are representative (L10 s24). It is always farther from 1 than the RR, and much farther for a common outcome (L10 s25, s26).
+- Attributable risk: $AR = I_{\text{exp}} - I_{\text{unexp}}$, the incidence among the exposed that's due to the exposure, assuming the exposure is causal (L8 s15; Gordis p. 260). AR percent: $(I_{\text{exp}} - I_{\text{unexp}})/I_{\text{exp}} = (RR - 1)/RR$ (L8 s16). Population attributable risk: $PAR = I_{\text{total}} - I_{\text{unexp}} = AR \times P_e$ (L8 s17). PAR percent: $PAR / I_{\text{total}}$ (HW4). Midterm Q5's "proportion of lung cancer deaths prevented" calls for the population attributable risk.
+- Herd immunity threshold: $1 - 1/R_0$, assuming random mixing (L3 s19; Gordis p. 28).
+
+One-sentence templates:
+
+- RR: "People who [exposure] had [RR] times the risk of [outcome] over [period] compared with people who didn't." For RR = 0.38, say "62% lower risk."
+- OR: "The odds of [outcome] among [exposed] were [OR] times the odds among [unexposed]." A case-control version: "Cases had [OR] times the odds of prior exposure that controls had" (HW5 Q2c key). Say "odds," not "risk" (Quiz 2 key, part c; L10 s25).
+- Adjusted estimate: add "after adjusting for [confounder]" (Quiz 2 key, part f).
+
+## Age adjustment and the SMR {#sec-adjust}
+
+- Adjust when you want one summary rate for populations with different age structures and risk varies by age (L2 s33; HW1 Q3d).
+- Direct adjustment applies each population's age-specific rates to one standard population, adds up the expected events, and gives the adjusted rate. Only compare rates adjusted to the same standard. It is meant for large populations whose age-specific rates are stable (L2 s33 to s35; Gordis p. 85). The current US standard is the 2000 Census (L2 s36).
+  - Standard given as proportions that sum to 1: adjusted rate $= \sum (\text{rate}_i \times \text{proportion}_i)$, already in the rate's units (Quiz 1 Q2).
+  - Standard given as counts: expected events $= \text{rate}_i \times \text{count}_i$ (divide by 1,000 or 100,000 to match the rate's units), then the adjusted rate is total expected over the total standard population, rescaled (HW1 Q3; 2025 melanoma question).
+- The adjusted rate's value depends on the standard you pick, so it's only meaningful for comparison (L2 s33, s37).
+- Crude and adjusted rates differ when age structures differ. Florida's crude death rate is far above Alaska's because Florida is older; adjusted, the two are close (midterm Q17). Hepatitis C deaths in 2020 were 4.48 per 100,000 crude and 3.42 adjusted, because the 2020 population is older than the 2000 standard (HW1 Q3f; your pset answer gave the age shares behind this).
+- Indirect adjustment, the SMR, is for small study groups whose age-specific rates are unstable, as in occupational and environmental cohorts (L2 s38; Gordis p. 87). Apply a standard population's age-specific rates to the study group's age structure to get the expected events; then $SMR = \text{observed}/\text{expected}$ (L2 s39: 45 observed, 14.7 expected, SMR 3.06). L2 s38 writes this upside down (@sec-errors).
+- An SMR sentence: "The region had 1.8 times as many TB deaths as expected if it had the national age-specific TB death rates" (Quiz 1 Q3). SMRs from different study groups can't be compared directly, because their age structures differ (L2 s38).
+- Framingham reported standardized morbidity ratios, a method now considered dated (L8 s33; week 4 reading notes).
+
+## Screening {#sec-screening}
+
+- Screening sorts people without symptoms into groups with higher and lower probability of disease. Diagnosis confirms disease in people with symptoms. The same test can do both, but a positive result means less when the pre-test probability is low (L6 s3).
+- With true status in the columns and the test result in the rows (L6 s8, s9): sensitivity $= a/(a+c)$, specificity $= d/(b+d)$, false negative rate $= c/(a+c) = 1 - \text{Se}$, false positive rate $= b/(b+d) = 1 - \text{Sp}$, PPV $= a/(a+b)$, and NPV $= d/(c+d)$ (L6 s14, s15).
+- Sensitivity and specificity belong to the test and stay the same whatever the prevalence (L6 s6, s14). PPV rises quickly with prevalence while NPV falls slowly (L6 s18). PPV also rises with specificity (Bayes' rule, L6 s19, s20; Gordis p. 111).
+- In midterm Q1 (Se 85%, Sp 95%), PPV is 14.7% at 1% prevalence. At 4% prevalence it rises to 41%, and sensitivity and specificity don't change.
+- Moving the cutoff on a continuous test trades sensitivity for specificity (L6 s21 to s23).
+- A reliable test gives the same result on repeat, and it can be reliably wrong (L6 s24). Kappa measures agreement beyond chance: $\kappa = (\text{observed} - \text{chance})/(1 - \text{chance})$. Above 75% is good and below 40% is poor (L6 s25 to s27; Gordis p. 116).
+- Primary prevention prevents onset; secondary prevention, which includes screening, detects disease before symptoms; tertiary prevention limits harm after diagnosis (L6 s28).
+- Screening is most useful when the disease has a long preclinical phase, the test is cheap and low-risk, positives can be confirmed, and early treatment improves outcomes (L6 s29). Harms include complications from the test, false positives (cost, anxiety, biopsies), and false negatives (false reassurance) (L6 s30).
+- Programs can be evaluated with a randomized trial or with observational designs: following screened and unscreened people, a case-control study of screening history in deaths versus non-deaths, or an ecologic comparison (L6 s33).
+- Lead-time bias: screening finds the disease earlier, so survival after diagnosis looks longer even when death comes at the same time (L6 s35; Gordis p. 361).
+- Length bias: slow-growing cancers spend longer in the detectable preclinical phase, so screening finds more of them, and screen-detected cases look like they do better (L6 s36; Gordis p. 359).
+- Because of these biases, judge a screening program by deaths from the disease, not by survival after diagnosis (L6 s37; midterm Q18). Overdiagnosis adds to the apparent benefit (your HW3 Q4h answer).
+- HW3's PSA example has a PPV of 1.17%, so about 99 of every 100 positive screens are false.
+
+## Survival analysis and life expectancy {#sec-survival}
+
+- Survival analysis captures both whether and when an event happens, which matters when risk changes over time (L5 s6, s7). The event can be good or bad (L5 s9).
+- Censoring means follow-up ended without the event: lost to follow-up, death from an unrelated cause (no longer at risk), or the end of the study, which is administrative censoring (L5 s8; L2 s17). Having the event is not censoring.
+- You can spot censoring on a K-M plot when the number at risk drops much more than the deaths explain (only 20% are still followed, but nowhere near 80% died), or when people are still alive at the end, which means administrative censoring (midterm Q15 key).
+- Kaplan-Meier is a step function. At each event time, $S(t) = S(\text{previous}) \times (1 - d/n)$, where $d$ is the number of events at that time and $n$ is the number at risk just before. Censored people leave the risk set without causing a step. At a tie, list the event before the censoring (L5 s14 to s18; HW3 note; Gordis p. 136).
+- Median survival is the first time $S(t)$ falls to 0.5 or below (HW3: 20 weeks). Survival at a time is read off the curve, and cumulative incidence is $1 - S(t)$ (L5 s9, s18).
+- K-M assumes that censored people have the same outlook as those still followed, and that outcomes don't drift across the years of enrollment (L5 s19).
+- The log-rank test's null hypothesis is that the survival curves are the same; p < 0.05 rejects it (L5 s20; midterm Q13).
+- Cox proportional hazards regression adjusts for confounders and gives hazard ratios, read like an RR (L5 s22). The aluminum study used it (discussion questions).
+- Life tables group events into intervals. You need to interpret one, not calculate it (L5 s22 to s24).
+- Period life expectancy is the mean age at death of a hypothetical birth cohort that lives its whole life at one calendar year's age-specific death rates (L5 s25, s26; Gordis p. 5). It isn't a forecast: "a handy statistical summary of death rates in one year, not a crystal ball" (L17 s56). That is midterm Q2's answer (c).
+- Life expectancy at 65, plus 65, is more than life expectancy at birth, because 65-year-olds have already survived the risks of earlier ages (HW3 Q3a).
+
+## Guest lecture: global burden of disease (Bhalla) {#sec-gbd}
+
+- Non-communicable diseases cause most deaths worldwide. Richer countries die mostly of NCDs; poorer countries still have more infectious, maternal, neonatal, and nutritional deaths; and the profile is shifting toward NCDs and injuries (L13 s2, s18, s24). Middle-income countries are moving to NCDs quickly, and every country with under half its DALYs from NCDs is in sub-Saharan Africa (L13 s42).
+- The epidemiologic transition (Omran, 1971) has three ages: pestilence and famine; receding pandemics; and degenerative and man-made diseases. It describes life expectancy rising and also a change in what kills people (L13 s8, s9, s15; RS s27; Gordis p. 91).
+- The Global Burden of Disease study, run by IHME, makes comparable estimates for all countries over time (L13 s25).
+- Death counts are a poor way to compare conditions. They ignore age at death (road injuries kill young adults, lung cancer kills older people), and they give zero to conditions that disable without killing, like low back pain (L13 s29 to s35).
+- Years of life lost: each death counts the life expectancy remaining at that age, so $YLL = N \times LE$ (L13 s32, s50).
+- Years lived with disability: $YLD = \text{incident cases} \times \text{disability weight} \times \text{duration}$ (L13 s37, s50).
+- $DALY = YLL + YLD$. DALYs combine mortality and morbidity in one measure (L13 s39, s40; RS s27; Gordis p. 91), and one DALY is one lost year of healthy life (L17 s11).
+- The ranking changes with the measure. By deaths, lung cancer is ahead of road injuries and back pain has none. By YLL, road injuries lead. By DALYs, low back pain is the largest of the three (L13 s29 to s39). You won't need the numbers.
+- Disability weights are value judgments, which raises the question of who should rate a health state: clinicians, people living with it, or the general public (L13 s38).
+- In information-poor settings, estimates are pieced together from death registration, forensic and mortuary data, hospital registries, household surveys, verbal autopsy, and demographic surveillance sites. Police statistics undercount road deaths (L13 s46 to s49, s61, s65 to s70).
+- The lecture's reading: "Too often, no estimate of a problem is interpreted as an estimate of no problem" (L13 s26).
+
+## Guest lecture: genetic epidemiology (Pierce) {#sec-genetics}
+
+- The field studies how inherited genetic variation affects health, alongside environmental factors (GEN s2).
+- A SNP (single nucleotide polymorphism) is a site where people differ by one DNA letter, usually with two alleles. There are about 10 million common ones (GEN s7).
+- Heritability is the share of variation in a trait due to genetic factors. Twin studies compare identical (MZ) and fraternal (DZ) twins: if MZ pairs are more alike, some causes are genetic, assuming shared environment matters equally for both. Falconer's estimate is $h^2 = 2(r_{\text{MZ}} - r_{\text{DZ}})$, so $2(0.9 - 0.6) = 0.6$ (GEN s10, s11).
+- The method depends on the kind of variant: linkage analysis in families for rare mutations with big effects (like BRCA1 and BRCA2), GWAS for common variants with weak effects, and sequencing with gene-level burden tests for rare variants (GEN s9, s13 to s15, s45, s77).
+- A GWAS is a case-control study. Cases and controls are chosen by disease status, the "exposure" is genotype, and each SNP is tested separately (GEN s16, s18; RS s29; Gordis p. 331). In the lecture's example the OR is 1.25 for genotype AT and 1.5 for TT, with AA as the reference (GEN s18). The steps: get DNA from a case-control or cohort study, measure about a million SNPs, test each one, account for multiple testing, and replicate in an independent sample (GEN s18).
+- Multiple testing: with a million tests at p < 0.05, you'd expect 50,000 false positives by chance. The Bonferroni correction divides 0.05 by the number of tests, which gives the GWAS threshold of $5 \times 10^{-8}$ (GEN s20).
+- Population stratification is confounding by ancestry: ancestry affects allele frequencies and also diet, environment, and other risk factors. Studies adjust with principal components, and Q-Q plots show the inflation it causes (GEN s21 to s26).
+- Biobanks such as UK Biobank and All of Us are large prospective cohorts with DNA (GEN s33 to s36).
+- A polygenic risk score combines many GWAS variants into one predictor: $PRS = \beta_1 SNP_1 + \beta_2 SNP_2 + \dots + \beta_n SNP_n$. It must be built in one data set and tested in another. Because most GWAS samples are of European ancestry, PRSs predict worse in people of other ancestries (GEN s37 to s41).
+- Gene-environment interaction is effect modification: the effect of an exposure depends on genotype. Variants that slow arsenic metabolism (near AS3MT and in FTCD) changed the effect of arsenic on skin lesions, with an additive interaction test p = 0.03 (GEN s52, s55, s66 to s69).
+- In the return-of-results trial, urine arsenic fell in all three arms, with no clear difference between them (GEN s73 to s76).
+
+## Guest lecture: microbiome (Gonsalves) {#sec-microbiome}
+
+- The microbiota are the bacteria, fungi, archaea, and viruses living on and in the body. They vary by body site, person, population, and life stage (MIC s5 to s7; RS s28). They help with metabolism, protect against infection (colonization resistance), and train the immune system, and disturbed communities are linked to disease (MIC s8, s9).
+- 16S amplicon sequencing copies one target gene, the bacterial 16S rRNA gene, and identifies taxa at about the genus level. It answers "who is there?" Shotgun metagenomic sequencing reads fragments of all the DNA in a sample and identifies species and strains. It answers "who is there, and what can they do?" (MIC s10; RS s28).
+- Alpha diversity is diversity within one sample: richness (how many taxa) and evenness (how evenly they are spread). Beta diversity compares whole communities between samples using distance or dissimilarity measures (MIC s13; RS s28).
+- Relative abundance is each taxon's share of a sample's reads, summing to 1 (100%). It is compositional: when one taxon goes up, the others look lower, and absolute amounts are unknown (MIC s14).
+- Differential abundance tests which taxa differ between groups, and how, with covariates in the model. Many taxa mean many tests, so results need correction for multiple comparisons (MIC s14; RS s28).
+- Confounders include biological factors (age, sex, BMI, diet, medications, smoking, geography) and technical ones (sample collection, handling, extraction, reagents, sequencing batch). Adjust for the true confounders, not every variable (MIC s15).
+- Study 1 was a prospective cohort (FRESH) of young HIV-negative South African women. 16S sequencing of cervical swabs taken before infection, with K-M analysis of time to HIV, showed higher HIV acquisition with high-diversity, low-Lactobacillus communities; women with L. crispatus were underrepresented among those infected (MIC s19 to s22). The design gives temporal order (MIC s26).
+- Study 2 was a case-control study of colorectal cancer. Newly diagnosed, histologically confirmed cases were compared with controls awaiting elective surgery for something other than cancer or GI disease, matched on sex and BMI. Fecal 16S showed lower diversity in cases, fewer fiber-fermenting Clostridia, and higher odds of CRC with carriage of Fusobacterium, Atopobium, or Porphyromonas (MIC s23 to s25). It can't separate cause from consequence (MIC s26).
+- The lecture's takeaways (MIC s26): the design decides what you can conclude; whether diversity is good depends on the body site (high vaginal diversity went with HIV risk, low gut diversity with CRC); and who counts as a healthy control depends on the population.
+- Microbiota can serve as markers or predictors of disease for prevention or screening (RS s28).
+
+## Required readings {#sec-readings}
+
+The final asks about design, strengths, weaknesses, main findings, and significance, with no numbers (Final_Exam_Information item 3). The reading notes in the project cover weeks 1 to 6; anything assigned after that isn't in the project and isn't covered here. Three required articles aren't in the project either (Salk, Framingham, and the aluminum cohort), so those summaries rely on the slides, reading notes, and discussion questions.
+
+### Semmelweis, childbed fever (week 2 section; article in project; Gordis pp. 11 to 13)
+
+| Aspect | Notes |
+|:----|:--------------------|
+| Design | More than one study (discussion questions). First, an observational comparison of the hospital's two clinics, with women assigned by day of arrival, which works as a natural experiment. Second, a before-after intervention: chlorine hand washing in the first clinic from mid-May 1847, with no concurrent control. |
+| Main findings | The first clinic, staffed by physicians and students, had far higher childbed fever mortality than the second, staffed by midwives. Women who gave birth on the way to the hospital ("street births") did better, and women whose labor stretched past a day did worse. After his colleague Kolletschka died with the same findings following a cut during an autopsy, Semmelweis blamed "cadaverous particles" on the hands of students and physicians coming from autopsies. Chlorine washing cut first clinic mortality sharply. |
+| His reasoning | He rejected the "epidemic" explanation of atmospheric-cosmic-terrestrial influences. Fear and offended modesty couldn't explain the deaths of newborns from the same disease. He redefined who counts as a case: newborns with the same findings, and Kolletschka, whose death showed the disease wasn't limited to childbirth. |
+| Strengths | Assignment by day rather than by choice limits selection bias; the differences were large; competing explanations were tested one at a time; the intervention was a direct test. |
+| Weaknesses | The intervention had no randomization and no concurrent control, so other changes over time could explain the drop; it came from one hospital; there was no germ theory yet to explain the mechanism. |
+| Significance | Early evidence that clinicians carried infection between patients, and a model of epidemiologic reasoning: careful case definition, a natural comparison, and testing rival hypotheses. The discussion file warns that the common summary ("the midwives washed their hands and the doctors didn't") is wrong; the difference was autopsy work. |
+
+### Salk polio vaccine field trial, 1954 (week 2; required; article not in project)
+
+| Aspect | Notes |
+|:----|:--------------------|
+| Design | Two studies at once, in different states (week 2 notes; L4 s34). In the observed-control areas, second graders whose parents agreed were vaccinated, and first and third graders were the unvaccinated comparison, with no randomization or blinding. In the placebo areas, children of volunteering families were randomized to vaccine or placebo, double-blind. |
+| Why two | The National Foundation for Infantile Paralysis chose the observed-control plan as more acceptable to the public; scientists objected, and Thomas Francis directed an independent placebo-controlled evaluation (L4 s34). |
+| Main findings | The vaccine prevented paralytic polio and had no effect on nonparalytic polio. The placebo-controlled part gave the higher efficacy estimate (L7 s4). |
+| Why the estimates differ | The observed-control comparison group included children from families who wouldn't have volunteered, and those children had lower paralytic polio rates. The unvaccinated rate was therefore lower in the observed areas than in the placebo arm, which shrank the efficacy estimate (L4 s35, s36; midterm Q10, answer d). |
+| Strengths | A very large randomized, placebo-controlled, double-blind arm, with laboratory-confirmed outcomes (L4 s37). |
+| Weaknesses | The observed-control arm is open to selection bias and to diagnosis by doctors who knew who was vaccinated; volunteers differ from the general population. |
+| Significance | A landmark prevention trial that showed why randomization and placebo controls matter, and it led to use of the inactivated vaccine from 1955 (L4 s39). The US later went back to the inactivated vaccine only (ACIP 1999, L4 s41). |
+
+### BNT162b2 (Pfizer/BioNTech) COVID-19 vaccine trial (week 3 section; article in project)
+
+| Aspect | Notes |
+|:----|:--------------------|
+| Design | A multinational, placebo-controlled, observer-blinded efficacy trial in people 16 and older, randomized 1:1 to two doses, 21 days apart, of vaccine or placebo (abstract). It was a phase 2/3 trial (discussion questions). |
+| Endpoints | Two primary endpoints: efficacy against laboratory-confirmed COVID-19, and safety (abstract). A case needed symptoms plus a positive test (discussion questions). |
+| Main findings | About 95% efficacy against COVID-19 from 7 days after the second dose, similar across subgroups of age, sex, race, ethnicity, BMI, and coexisting conditions. Severe cases were almost all in the placebo group. Side effects were short-term and mild to moderate (injection-site pain, fatigue, headache), and serious adverse events were rare and similar in both arms (abstract). |
+| Strengths | Randomized, placebo-controlled, blinded, large, multinational, with subgroup results. |
+| Weaknesses | Short follow-up at publication, so rare or long-term harms couldn't be measured; industry funding (the discussion questions ask why that matters). |
+| Significance | The report that let the FDA grant emergency authorization (week 3 notes). It resembles the randomized placebo arm of the Salk trial, without an observational arm (discussion questions). |
+
+### Framingham Heart Study (week 4; required; article not in project)
+
+| Aspect | Notes |
+|:----|:--------------------|
+| Design | A geographically defined, general-population prospective cohort. A random sample of two-thirds of Framingham adults aged 30 to 62, plus some volunteers, were examined every two years and followed to death, with new measures added over time (L8 s29, s30). The response rate was 69% (L8 s31). |
+| Why | Cardiovascular disease was a growing share of deaths, and chronic disease needs long observation, since onset is hard to date and there are probably many causes (L8 s28; week 4 notes). |
+| Main findings | Smoking, high cholesterol, high blood pressure, and ECG abnormalities raised heart disease risk; obesity raised it and physical activity lowered it; high blood pressure raised stroke risk; later work produced the Framingham Risk Score (L8 s36). The reading used standardized morbidity ratios and cumulative incidence over eight years, and looked at combinations of risk factors (week 4 notes). |
+| Strengths | Exposure measured before the outcome; many exposures and outcomes; repeated exams. |
+| Weaknesses | One New England town with no racial variation, which limits generalizability; some volunteers; dated methods, with SMRs instead of models that adjust for many factors at once (week 4 notes; L8 s33). |
+| Significance | It founded modern cardiovascular risk factor epidemiology. The reading itself says that an association between a factor's level and disease doesn't prove that changing the factor would cut risk by the same amount (week 4 notes). The MRFIT trial later found no benefit from a multifactor intervention, partly because it lacked power (L8 s37). |
+
+### LEAP peanut trial (week 4 section; article in project)
+
+| Aspect | Notes |
+|:----|:--------------------|
+| Design | A randomized behavioral prevention trial. High-risk infants (severe eczema, egg allergy, or both), aged 4 to under 11 months, were assigned to eat or avoid peanut until 60 months. Randomization was done separately in two cohorts defined by the skin-prick test (no wheal, or a 1 to 4 mm wheal). The primary outcome was the proportion with peanut allergy at 60 months, assessed in each cohort (abstract). |
+| Inspiration | Ecologic observations about peanut allergy in Israel and the UK (L12 s11; discussion questions). |
+| Main findings | Eating peanut early greatly reduced peanut allergy in both cohorts, with no significant difference in serious adverse events, and it changed immune responses to peanut (abstract). |
+| Analysis | Intention to treat and per protocol. Infants in the consumption arm who reacted at the start were taken off the intervention but stayed in the ITT analysis ("once randomized, always analyze," L4 s18). The relative reduction is calculated like vaccine efficacy (discussion questions). |
+| Weaknesses | It couldn't be blinded; its long duration leaves more room for loss to follow-up, informative censoring, and nonadherence (discussion questions); only high-risk infants were enrolled, which limits generalizability. |
+| Significance | Evidence that early introduction prevents peanut allergy in high-risk infants, reversing the advice to avoid peanut (the week 4 popular press readings cover its impact). Funded by NIAID and others (abstract). |
+
+### Danish aluminum-adsorbed vaccine cohort (week 5 section; article not in project)
+
+| Aspect | Notes |
+|:----|:--------------------|
+| Design | A nationwide Danish cohort built from registers, which makes it a historical cohort: the records existed before the study (L8 s8). The authors call it a "natural quasi-experiment" (discussion questions; L16 s22). |
+| Exposure and outcomes | Aluminum received from vaccines in the first two years of life, and 50 chronic conditions; children who had an outcome before age 2 were excluded from that outcome's analysis (discussion questions). |
+| Analysis | Cox proportional hazards for each outcome, adjusted for confounders, with sensitivity analyses that represent aluminum exposure three ways (discussion questions). Survival analysis fits because follow-up time varies (L5 s22). |
+| Strengths | National registers cover the whole population, record exposure at the time (no recall bias), and lose few people to follow-up. |
+| Weaknesses | Observational, so residual confounding is possible; the exclusions could bias results; 50 outcomes mean many tests. The authors argue that exposure misclassification would bias toward the null, which holds only for nondifferential errors (Gordis p. 291). |
+| Main findings | The article isn't in the project, so this can't be checked here. The published paper concluded there was no increased risk for the conditions studied; confirm this with your section notes. The HHS Secretary asked the journal to retract the study, and the journal refused (discussion questions). |
+
+### HPV and oropharyngeal cancer case-control study (week 6 section; article in project)
+
+| Aspect | Notes |
+|:----|:--------------------|
+| Design | A hospital-based case-control study at one academic center: newly diagnosed oropharyngeal cancer cases and clinic control patients without cancer, analyzed with multivariable logistic regression (abstract). |
+| Exposures | Lifetime numbers of vaginal-sex and oral-sex partners; oral HPV-16 infection; HPV-16 antibodies; HPV-16 DNA in tumors (abstract). |
+| Main findings | Strong associations between oropharyngeal cancer and both oral HPV-16 infection and HPV-16 antibodies; risk rose with the number of sex partners (significant trend tests); HPV-16 DNA was found in most tumors (abstract). The HPV association held among patients with and without tobacco and alcohol use (discussion question 9). |
+| Reasoning | Sexual behavior lost significance after adjusting for HPV, because HPV is on the causal pathway from sexual behavior to cancer: a mediator (discussion question 10; L9 s15). |
+| Strengths | Biological measures of exposure that don't depend on memory; several HPV measures that agree; dose-response (L16 s14). |
+| Weaknesses | Hospital clinic controls may not represent the population that produced the cases, and cases came from outside Maryland more often, which suggests a different referral area (discussion question 3). Lifetime sexual, smoking, and drinking histories are open to recall bias (discussion question 5); antibodies were measured after diagnosis; the sample was small. |
+| Significance | It showed that HPV causes a cancer affecting men, which supported vaccinating boys and could raise their uptake (background file). |
+
+### Lecture examples worth one line each
+
+- Pellagra (L1; optional reading): Goldberger's case series, a before-after diet experiment in orphanages, a cohort of mill villages with age adjustment, and ecologic and qualitative work on food availability. Individual and contextual factors both mattered (L1 s43).
+- Dutch Hunger Winter: an exposure-based historical cohort and natural experiment on starvation in different trimesters of pregnancy (L8 s23, s24).
+- British Doctors Study: an "opportunistic" general-population cohort showing a dose-response between smoking and lung cancer (L8 s39 to s43).
+- SIDS and sleeping position: case-control studies gave strong, consistent ORs independent of confounders, so campaigns went ahead without a trial (L10 s33).
+- Zika and microcephaly: a case series, then a case-control study comparing infection in the mothers of cases and controls (L10 s4 to s22).
+
+## Causation {#sec-causation}
+
+- An association is consistent with causation but doesn't prove it; confounding and reverse causation must be ruled out (L16 s4). Wrong causal conclusions usually come from selection or information bias (L16 s3).
+- Koch's postulates are deterministic: the agent is found in every case and in no healthy person, can be grown in pure culture, causes the disease when introduced, and can be recovered again. They don't fit chronic diseases such as lung cancer from smoking (L16 s5 to s7).
+- Hill's nine criteria: strength, consistency, specificity, temporality, biological gradient (dose-response), plausibility, coherence, experiment, and analogy (L16 s12; Gordis p. 397). The course's four most important are strength, consistency, temporality (required), and dose-response (L16 s13; RS s26).
+- Strength: a large RR or OR is less likely to be explained by confounding or bias (L16 s13). Heavy drinking could plausibly confound the smoking and heart disease RR of about 1.5, but not the RR of about 30 for heavy smoking and lung cancer (L9 s5).
+- Dose-response: a trend across ordered exposure levels is unlikely to be due entirely to confounding (L16 s14; Gordis p. 276).
+- The test for trend asks whether there is a linear trend in the log odds across ordered categories. Its null hypothesis is no linear trend, tested with a 1-df chi-square test or a Wald test on an ordinal variable (L16 s16; RS s26). The significance of single categories depends on the reference group, the cut points, and the number of categories; the trend test is less sensitive to those choices (L16 s18). It usually picks up any steady (monotonic) trend, but it can miss a U-shaped or J-shaped one (L16 s19).
+- Natural experiments come in three designs: comparing groups with different exposures (Snow), before and after in one group, and difference-in-differences across groups (L16 s22). The examples are the Welsh birthdate cutoff for shingles vaccine and dementia (L16 s25 to s28), and births to Arab American women after September 2001 (L16 s29 to s39).
+- A propensity score is each person's probability of receiving the treatment given everything known before treatment. It is used to match, adjust, or weight, which mimics a trial for measured confounders only (L16 s40, s41).
+
+## Infectious disease and outbreaks {#sec-outbreaks}
+
+- Endemic: always present at a usual level. Sporadic: occasional, with no usual level. Epidemic: more than expected. Pandemic: a worldwide epidemic. Outbreak: a sudden rise, usually from one common exposure. Seasonal patterns repeat every year; a secular trend runs across years (L3 s3).
+- The epidemiologic triad is host, agent, and environment, sometimes with a vector (L3 s12). Inapparent infections (the iceberg) can drive transmission (L3 s14); most polio infections caused no symptoms, and paralysis was rare (L4 s31).
+- $R_0$ is the average number of secondary cases from one infected person in an unprotected population. It isn't fixed: it changes with mixing, the number of susceptibles, and the pathogen. Infection grows when R is above 1 and declines when it's below 1 (L3 s18).
+- The herd immunity threshold, $1 - 1/R_0$, is the share immune that pushes R below 1, assuming random mixing (L3 s19).
+- Outbreak steps: define a case; describe cases by time and place; gather information on likely exposures; calculate attack rates for each; compare attack rates to test hypotheses; recommend control measures (L3 s21).
+- In a food outbreak, the culprit has a high attack rate among eaters and a low one among non-eaters (Quiz 1; HW2). A food can look protective because people who ate it ate less of the contaminated food (Quiz 1 Q1c; HW2 Q1f). A few cases among non-eaters can come from misreported eating or cross-contamination (HW2 Q1e).
+- Snow's comparison of two water companies was a natural experiment (L3 s34 to s37).
+
+## US health in global perspective {#sec-us}
+
+- By almost every measure, the US has the worst health among high-income countries: lower life expectancy, higher death rates, and more DALYs. The gap opened around 1980, affects all ages up to about 75, and is smaller for cancer, where the US does relatively well (L17 s5, s19).
+- Infant and maternal mortality are much worse, and firearms drive very high homicide rates and add to suicide (L17 s19).
+- This happens even though the US spends the most on health care relative to GDP (L17 s21).
+- Possible explanations (L17 s24, s55): access to care plays some role; quality of care looks fine, and cancer care is good; obesity, drug use, firearms, and driving contribute, while tobacco use is relatively low and alcohol is average; racial disparities, large regional differences, and low social spending also contribute.
+- Upstream factors (social and economic context, inequality, policy) shape downstream ones (behaviors and health care use). Downstream interventions worked for smoking but may do little for some behaviors (L17 s43).
+- Ecologic studies linking income inequality (the Gini index, 0 to 1) to health are suggestive but controversial, partly because unequal countries also have more poor people (L17 s44, s47).
+- International comparisons rely on death data, which are nearly complete in OECD countries; cause-of-death and survey data are less comparable (L17 s3).
+- The instructor's closing list includes: life expectancy summarizes one year's death rates; everything is significant in a large sample; more screening isn't always better (L17 s56).
+
+# Past-question bank {#sec-bank}
+
+Each question has the key's answer, a short reason, and any problem with the key. Every calculation was rechecked in Python. All errors and typos are collected in @sec-errors.
+
+## Quiz 1 (October 19) {#sec-quiz1}
+
+### Q1. Oswego church supper outbreak
+
+Key: the attack rate ratios (attack rate in eaters over attack rate in non-eaters) are ham 1.07, potato 1.0, vanilla ice cream 5.71, and chocolate ice cream 0.72. Vanilla ice cream is the likely cause, with the highest ratio, far above 1. Chocolate ice cream looks protective (ratio below 1), probably because many people chose only one flavor.
+
+Why: each attack rate is ill eaters over all eaters. For vanilla it's 43/54 = 0.80 among eaters and 3/21 = 0.14 among non-eaters.
+
+::: {.callout-warning title="Rounding in the key"}
+The key's 5.71 comes from the rounded rates (0.80/0.14). Without early rounding the ratio is 5.57, and ham is 1.08. The key says rounding didn't matter for grading, but divide before you round.
+:::
+
+### Q2. Age adjustment, Country A versus Country B
+
+Key: A = (15 × 0.36) + (2 × 0.49) + (40 × 0.15) = 12.38 per 1,000, and B = (16 × 0.36) + (2 × 0.49) + (50 × 0.15) = 14.24 per 1,000. The adjusted rate is one number per country; not adding up the age groups lost half credit.
+
+Why: the standard is given as proportions, so multiply and add, with no rescaling. The crude rates put A ahead (20 versus 15 per 1,000), but the adjusted rates put B ahead, because A's population is older.
+
+::: {.callout-warning title="Typos in the key"}
+Both standard-population columns are labeled "Country A"; the second is Country B. The key writes "40 x 15" and "50 x 15" where it means 0.15. The final answers are right.
+:::
+
+### Q3. SMR of 1.8 for TB mortality
+
+Key: full credit for saying the risk of TB death was 1.8 times what would be expected from national data. The key admits the question was poorly worded.
+
+A sharper sentence: the region had 1.8 times as many TB deaths as expected if its population had the national age-specific TB death rates (L2 s38, s39).
+
+### Q4. Cohort of 100 adults aged 65+, 10 new cancers in 5 years
+
+Key: cumulative incidence is 0.1 or 10%, a proportion without units. For prevalence at 5 years you need deaths from any cause during the 5 years, to fix the denominator, and losses to follow-up count too; a cured cancer is still a prevalent case. For the incidence rate you need person-time, meaning when each person's follow-up ended (cancer diagnosis, loss to follow-up, or death).
+
+::: {.callout-warning title="Two small problems with the key"}
+L2 s14 says a cumulative incidence must state its period, so write "0.10 over 5 years." For prevalence, the key says the numerator is 10, which is only true if none of the 10 died; deaths from any cause change both the numerator and the denominator.
+:::
+
+## Quiz 2 (November 16) {#sec-quiz2}
+
+### Carbon monoxide and Parkinson's disease, case-control study
+
+a. The 2x2 table: highest tertile 204 cases and 216 controls; lowest tertile 242 cases and 343 controls.
+b. $OR = (204 \times 343)/(216 \times 242) = 1.34$.
+c. The odds of PD among people in the highest CO tertile were 1.34 times (34% higher than) the odds among people in the lowest tertile. The key requires "odds," not "risk."
+d. Smoking would have to be a cause of PD, not just associated with it. Listing all three criteria doesn't answer this question directly.
+e. Smokers: 102 and 86 exposed, 68 and 67 unexposed, so OR = 1.17. Nonsmokers: 102 and 130 exposed, 174 and 276 unexposed, so OR = 1.24.
+f. With M-H 1.22: the odds of PD were 1.22 times as high in the highest versus the lowest tertile, adjusted for smoking.
+g. Crude 1.34 against adjusted 1.22, so smoking looks like a modest confounder. There is no rule-of-thumb percentage, and saying there was no confounding cost only 2 of 15 points. Comparing the strata with the M-H isn't informative, because the M-H is a weighted average of the strata and always falls between them.
+h. The strata (1.17 and 1.24) are similar, so there's probably no effect modification. Saying you'd need the homogeneity test also got full credit.
+
+::: {.callout-warning title="Notes on the key"}
+Typos: "tertitle," "could confounded," "casual pathway." The key says "almost a third" of the 34% excess was explained by confounding; on that scale it's 12 of 34 points, or 35%. On the log scale it's 32%.
+:::
+
+## Midterm {#sec-midterm}
+
+Questions are numbered as in version A, with version B's number in parentheses. The key text doesn't show which option is marked for Q2, Q10, and Q11 (the highlighting didn't survive the export), so those answers come from the lectures.
+
+### Q1 (B11). Self-reported non-melanoma skin cancer
+
+Key: sensitivity 0.85 and specificity 0.95. For 100,000 people at 1% prevalence there are 850 true positives, 4,950 false positives, 150 false negatives, and 94,050 true negatives, so PPV = 850/5,800 = 14.7%. At 4% prevalence, sensitivity and specificity stay the same and PPV is higher. For case fatality the key accepted higher, the same, or impossible to anticipate.
+
+Why: sensitivity and specificity belong to the question, and PPV rises with prevalence (L6 s6, s18). At 4%, PPV works out to 3,400/8,200 = 41%. Case fatality is a property of the disease, so "impossible to anticipate" is the most defensible choice.
+
+### Q2 (B12). California life expectancy fell from 79.0 to 78.3
+
+Answer: (c), "No, because the 2021 life expectancy only includes death rates from 2021." Period life expectancy follows a hypothetical cohort living at one year's death rates, so it doesn't predict how long babies born in 2021 will live (L5 s26; L17 s56).
+
+### Q3 to Q9 (B13 to B19). Matching a measure to a question
+
+| Question | Key | Why |
+|:----------|:----|:------|
+| Share of the population to vaccinate against measles to prevent an outbreak | e, herd immunity | $1 - 1/R_0$ (L3 s19) |
+| Share of 2025 influenza cases that were fatal | c, case-fatality rate | Deaths among cases (L2 s22) |
+| Share of lung cancer deaths that no smoking would prevent | b, population attributable risk | Excess in the whole population (L8 s17) |
+| Share of the population that has had a stroke | i, prevalence | Ever a case, at one time (L2 s13) |
+| Median days from starting daycare to an infection | g, Kaplan-Meier | Median time to an event (L5 s9) |
+| Poultry plant work and respiratory death | j, SMR | Observed versus expected from general population rates (L2 s38) |
+| Food item most strongly linked to E. coli illness | a, attack rate | Attack rates by food (L3 s21) |
+
+: Midterm matching questions {#tbl-matching}
+
+### Q10 (B20). Why the Salk placebo-controlled estimate was higher
+
+Answer: (d), the rate of paralytic polio was lower in the unvaccinated arm of the observational study than in the placebo arm. L4 s36 shows paralytic polio at 57 per 100,000 in the placebo group and 46 in the observed-control first and third graders, against 16 and 17 in vaccinated children, so efficacy came out at 72% versus 63% (L7 s4). The observed controls included children of families that wouldn't volunteer, who had lower rates (L4 s35, s36).
+
+### Q11 (B21). Pfizer vaccine efficacy of 95%
+
+Answer: (c), the vaccine prevents 95% of the disease that would be expected without it (L7 s3). It doesn't mean 95% of vaccinated people stay well (a), and it isn't a difference in rates (b). The 95% figure alone says nothing about a p-value (d), and the NNT depends on the absolute difference in rates (e).
+
+### Q12 to Q15 (B1 to B4). K-M curves, complementary medicine and survival
+
+Key: survival at 60 months in the complementary medicine group is about 82%. Don't accept the null hypothesis, since the log-rank p < 0.01 rejects it. There is censoring. The evidence: only about 20% as many people are followed at the end as at the start, but nowhere near 80% died; or some people are alive at the end, which means administrative censoring.
+
+The 82% reading comes from a figure that isn't in the project files, so it can't be checked here.
+
+### Q16 (B5). Unmeasured confounding
+
+Key: yes. Examples are cancer site or stage, how well standard therapy works for that cancer, age, sex, and education, and the explanation should use the three criteria. For instance, stage could affect whether patients try complementary medicine (associated with the exposure), stage causes death (a cause of the outcome), and complementary medicine doesn't change the stage at diagnosis (not on the pathway).
+
+### Q17 (B6). Florida versus Alaska
+
+Key: their age distributions differ; Florida's population is older. One short sentence is enough.
+
+### Q18 (B7). Screen-detected blood cancer patients live two years longer
+
+Key: lead-time bias, with length bias also accepted; the key thinks lead time is more likely here. Survival after diagnosis can grow with earlier detection even if death isn't delayed (L6 s35, s36).
+
+### Q19 (B8). First falls after hip replacement, 50 adults, up to 2 years
+
+Key: censoring reasons are no longer being at risk (died, or "experienced a fall," either accepted), the end of the study (administrative censoring), and declining further participation or loss to follow-up. The maximum person-time is 50 × 2 = 100 person-years.
+
+::: {.callout-warning title="Key versus lecture"}
+The key accepts "experienced a fall" as a reason for censoring. L2 s17 and L5 s8 list having the event separately from censoring, so on the final give death from another cause instead.
+:::
+
+### Q20 (B9). Dark versus milk chocolate trial, triple-blind
+
+Key: triple-blind means the participant, study personnel, and analyst are all blind to group assignment. Randomizing spreads individuals' risk factors for depressive symptoms equally between groups. Per protocol has 29 dark chocolate and 30 milk chocolate participants (from a CONSORT diagram that isn't in the project files). The null hypothesis is that the change in score from baseline to 8 weeks is the same in both groups: the p = 0.003 tests the difference in the change (-2.3), not the difference at 8 weeks (-2.8), and it is rejected at alpha 0.05. In a crossover version, each person is randomized to one chocolate for 8 weeks and then, after a washout, gets the other, serving as their own control. Finally, $RR = (12/30)/(7/30) = 1.71$: the chance of an improved depression score was 1.7 times as high (about 70% higher) with dark chocolate as with milk chocolate.
+
+The last part says "light chocolate" where it means milk chocolate.
+
+### Q21 (B10). Best design for three questions
+
+Key: cold temperatures and falls, cohort; skipping screens at night and total sleep, experimental; B vitamins and stomach cancer, case-control. You can't assign weather, a screen ban is harmless to assign, and stomach cancer is rare (L12 s33).
+
+## 2025 sample midterm questions (no official key) {#sec-sample}
+
+The course didn't post a key for these (Midterm_question_examples). These answers come from the lectures, with calculations checked in Python.
+
+Vitamin D3 plus calcium trial (JAMA 2017):
+
+- Double-blind (course wording, L4 s17): neither the participants nor the people giving the pills know the arm. Purpose: keep knowledge of the arm from shaping reports and assessments.
+- Placebo-controlled: the control arm gets an inactive look-alike. Purpose: allows blinding, separates out the placebo effect, and gives fair side effect comparisons (L4 s5, s17).
+- Population-based: participants come from a defined general population (here, 31 rural counties) rather than a clinic. Purpose: generalizability (L4 s11; L10 s17). The slides don't define this term for trials directly; L4 s11 uses it for the Salk placebo arm.
+- Randomized: assignment by chance. Purpose: balance known and unknown risk factors (L4 s9).
+- Censored: follow-up ended without cancer. Reasons: lost to follow-up, withdrew, died of something else, or the study ended (L5 s8).
+- Excluding 2,843 of the 5,146 people assessed is a concern for external validity, since eligibility criteria limit who the results apply to (L4 s13).
+- The figure would be a Kaplan-Meier curve (L5 s13), and the log-rank null hypothesis is that the two groups' cancer-free curves are the same (L5 s20). The intention-to-treat and per-protocol counts, median survival, and 4-year cancer-free probability need figures that aren't in the project.
+
+Malignant melanoma, Madison versus Orlando (per 100,000 per year):
+
+- Madison, ages 55 to 64: 100/72,000 = 138.9. Orlando, ages 25 to 34: 38/146,000 = 26.0.
+- Crude: Madison 518/647,000 = 80.1; Orlando 1,242/734,600 = 169.1.
+- Age-adjusted to the table's standard population: Madison 77.3; Orlando 173.4.
+- Crude and adjusted rates tell the same story (Orlando about twice Madison), because the two cities' age structures are similar.
+
+Other items:
+
+- Phase III: "a full scale clinical trial is performed to determine the efficacy of a drug" (L4 s20).
+- NNT: the number who must be treated to prevent one bad outcome, $1/(R_{\text{control}} - R_{\text{treated}})$ (L7 s5). Salk vaccine: an injected, formaldehyde-inactivated polio vaccine that prevented paralysis but not infection (L4 s34).
+- Pap versus HPV test: Pap sensitivity is 55/100 = 55%, and HPV specificity is 9,306/9,900 = 94.0%. Pap has the higher PPV (55/352 = 15.6% versus 95/689 = 13.8%). Prevalence is 100/10,000 = 1%. The HPV test would prevent more deaths, because it misses 5 cancers instead of 45 and early treatment works.
+
+## Homework: what the keys and your answers add {#sec-hw}
+
+Your submitted problem sets are in the project as pset1 to pset5. Comparing them with the keys:
+
+| Homework | Question types | Where it lives here | What to take from it |
+|:---|:----------|:------|:----------|
+| HW1 | How a cure changes incidence, prevalence, mortality, and case fatality; person-time; SMR; CI interpretation; age adjustment with a count standard; incidence rates and RR; p-value, CI, and regression multiple choice (answers c, d, d) | @sec-measures, @sec-adjust, @sec-ci | Your one real miss. You said incidence would stay the same and prevalence would fall. The key says a cure lowers incidence, because cured people can't pass HCV on, and raises lifetime prevalence, because more people with HCV survive. |
+| HW2 | Attack rates, risk ratios, protective foods, effect modification by sex | @sec-outbreaks | The sample was 59 ill and 59 well people, a case-control design, so the OR (12.8 for gaajar halwa) is the valid measure (L10 s20). |
+| HW3 | Trial design (SKY breathing), K-M table and median, life expectancy, PSA screening metrics | @sec-trials, @sec-survival, @sec-screening | Your target and study population answer was better than the key's. |
+| HW4 | RR, AR, AR%, PAR, PAR%, confounding, confounder criteria | @sec-measures, @sec-confounding | Your point that prenatal visits may be a result of anemia, and so fail criterion 3, is the mediator logic the course wants. |
+| HW5 | Cohort versus case-control design (RSV vaccine); arsenic ORs and CI; M-H by age | @sec-design-q, @sec-ci, @sec-confounding | The closest model for the final's design question. Your test-negative case-control design and your check that age wasn't linked to hearing loss among men who never served were both strong. |
+| HW6 | Four stratified tables (no confounding, positive confounding, negative confounding, interaction); WHI smoking by obesity interaction | @sec-confounding | Studies C and D are RS s23 and s25. In WHI, smoking raised breast cancer risk only among non-obese women (homogeneity p = 0.02). |
+
+: Homework coverage and lessons {#tbl-hw}
+
+## Errors found in slides and keys {#sec-errors}
+
+| Source | What it says | Correct version |
+|:----|:--------|:--------|
+| L2 s38, step 5 | SMR = expected/observed | SMR = observed/expected, as in s39: 45/14.7 = 3.06 |
+| L2 s6 | BMI under 18.5 labeled "overweight" | Underweight |
+| L5 s18 | Cumulative event probability is "1 - cumulative event probability" | 1 minus the cumulative survival probability |
+| L6 s13 | False negative rate 0.05% | 14/312 = 4.5% |
+| L6 s15 | NPV = 2,743/2,806 | 2,743/2,757 = 99.5% (the 99% shown is right) |
+| L6 s27 | Kappa 51% | Exactly 0.50; 51% comes from rounding to 77% and 53% first |
+| L7 s3 | Efficacy described as on the "additive scale" | Algebraically $1 - RR$, a ratio-based measure; use the slide's formula |
+| L8 s10 | Rate labeled "all smokers," interpreted as "heavy smokers" | One label is wrong; the RR is 12.9 either way |
+| L8 s18 | PAR of 0.01 means "1% of cases ... are due to GD" | 1 excess case per 100 births; as a share of all cases (PAR%) it's 0.0102/0.0902 = 11% |
+| L9 s30 | Hypertensive total at age 70+ is 415 | 425 (108 + 317), which the crude total of 1,430 requires; M-H becomes 2.34, not 2.4 |
+| L10 s26 | RR 2.68 | 2.67 exactly (rounding) |
+| L11 s4 | Non-obese incidence 381/4,434 | 381/3,860 = 9.9% |
+| L11 s18 versus s25 | Crude OR 9.19, then 9.17 | 9.19 |
+| L11 s24 | "hull hypothesis" | Null hypothesis |
+| Quiz 1 Q1 | Vanilla ratio 5.71 | 5.57 without early rounding (ham 1.08) |
+| Quiz 1 Q2 | Both columns "Country A"; "40 x 15" | The second column is Country B; 0.15 |
+| Quiz 1 Q4a | 0.1 accepted without a time period | "0.10 over 5 years" (L2 s14) |
+| Quiz 1 Q4b | The numerator is 10 | Only if none of the 10 died |
+| Quiz 2 | "tertitle," "could confounded," "casual pathway" | Typos |
+| Quiz 2 g | "Almost a third" explained | 35% of the excess (12 of 34 points) |
+| Midterm Q19a | "Experienced a fall" accepted as censoring | The event isn't censoring (L2 s17; L5 s8) |
+| Midterm Q2, Q10, Q11 | No marked answer in the text | c, d, c (L5 s26, L4 s36, L7 s3) |
+| Midterm Q12 to Q16 | "Complimentary medicine" | Complementary |
+| Midterm Q20f | "Light chocolate" | Milk chocolate |
+| Midterm Q12, Q20c | 82%; 29 + 30 per protocol | Can't check: the figure and CONSORT diagram aren't in the files |
+| HW1 Q3 | Table titled "drug overdose deaths"; 14,863 deaths in the text | Hepatitis C deaths; the table sums to 14,862 |
+| HW1 Q4d | Fish versus meat RR 0.49 | 0.48 exactly (your pset had 0.48) |
+| HW1 Q5 | No marked answers in the text | c, d, d |
+| HW2 | Attack rates and RRs from 59 ill and 59 well people | A case-control sample, so use the OR (12.8 for gaajar halwa) |
+| HW3 Q1c | Target and study population: "Physicians" | Target: physicians at risk of burnout. Study: the 129 consenting physicians (your answer) |
+| HW3 Q1 abstract | Insomnia difference -0.3, 95% CI -2.3 to 1.7, P = .01 | Inconsistent in the source: a CI crossing 0 can't go with P = .01 for the same comparison |
+| HW3 | Two questions numbered 3; K-M row 11 listed twice | Numbering only |
+| HW3 Q4e, Q4f | PPV 1.16%; NPV denominator 84,096 | 1.17%; 84,906 |
+| HW4 Q1a | RR 86.7 and 23.02 | 87.2 and 23.2 with unrounded incidences |
+| HW4 Q1d | RR "significantly different" after adjustment | There's no statistical test for confounding (L9 s24, s31) |
+| HW5 Q1 | "Whether they go the RSV vaccine"; garbled case-control null | "Got"; H0: OR = 1 |
+| HW5 Q2a | Missing parenthesis in the OR | $(25 \times 405)/(71 \times 141) = 1.01$ |
+| HW5 Q2c | CI interpretation doesn't mention that 0.95 to 2.61 includes 1 | Not significant at 0.05 (your pset said so) |
+| HW6 Q1 | "The odds ... is 0.65 for those exposed" | "0.65 times the odds" |
+| HW6 Q5c | Confounders "associated with" breast cancer | The course requires a cause of the outcome (RS s21; L9 s14; Quiz 2 key d) |
+
+: Errors and typos in the course materials, checked against the lectures and in Python {#tbl-errors}
+
+# Design questions {#sec-design-q}
+
+Both prompts come from Final_Exam_Information item 4, and the exam may ask about suitable designs, strengths and limitations, likely biases, and analysis. The course's own template is HW5 Q1 (who is enrolled, exposure, outcome, data collection, dates, null hypothesis, and the main advantage and disadvantage of each design), so each answer covers those first. On the exam, a few lines per part is enough.
+
+## PFAS in beverage packaging and early-onset colorectal cancer {#sec-pfas}
+
+The prompt: colorectal cancer incidence in the US is about 35 per 100,000 a year and falling overall, but it is rising about 3% a year among adults 20 to 49. News stories suggest that PFAS ("forever chemicals") in some beverage packaging, including plastic bottles and aluminum can linings, might be a risk factor. The concern is the packaging, not the carbonation.
+
+| Part | Model answer |
+|:----|:--------------------|
+| Best design | A population-based case-control study, ideally nested in an existing cohort that stored blood before diagnosis. Early-onset CRC is rare, and the course's rule is case-control for risk factors of a rare disease (L12 s33; RS s8). A trial is out, because you can't assign an exposure that may be harmful (L4 s5; RS s20). |
+| Why not the others | Cohort: you'd need a huge number of young adults followed for years to get enough cases (RS s15; L8 s44), though it's possible inside a large existing cohort or biobank. Cross-sectional: you can't tell whether drinking habits came before the cancer, and the cases would be prevalent (L16 s9). Ecologic: comparing CRC trends with sparkling water sales can only generate hypotheses and invites the ecological fallacy (L12 s13). |
+| Who is enrolled | Target population: US adults 20 to 49. Cases: all newly diagnosed, pathology-confirmed colorectal cancers at ages 20 to 49 in a defined area and period, found through population-based cancer registries (L10 s14, s15). Controls: people from the same area, period, and age range who would have been registered as cases had they developed CRC (L10 s16), drawn from a population list such as driver's licenses or addresses (L10 s17) and frequency-matched on age and sex (L10 s29). Avoid hospital controls whose diseases relate to diet or drinks (L10 s18). |
+| Exposure | Beverages from PFAS-containing packaging. Use a standardized interview on drinks by container type (plastic bottle, can, glass, tap) for a set period before diagnosis, such as the 5 to 10 years before, with frequency and years of use to build dose categories. Also ask about other PFAS sources: drinking water, food packaging, nonstick cookware, and jobs. In the nested version, measure PFAS in blood drawn years before diagnosis (L12 s9). |
+| Outcome | Pathology-confirmed colorectal cancer diagnosed at ages 20 to 49, from registry records. |
+| Data collection and dates | Enroll cases as they are diagnosed over about three years (for example, 2027 to 2029), interview them soon after diagnosis (L10 s38), and sample controls over the same years. |
+| Null hypothesis | Cases and controls had the same odds of high past use of PFAS-lined beverage packaging (OR = 1). |
+| Confounders | Age, sex, race and ethnicity, income and education, obesity, diet (processed meat, fiber), alcohol, smoking, physical activity, sugary drink use, and other PFAS sources. Check each against the three criteria (RS s21). Diet, for example: sparkling water drinkers may eat differently (associated with the exposure), diet is a known CRC risk factor (a cause of the outcome), and packaging doesn't change diet (not on the pathway). Health-conscious people may choose sparkling water, which could make it look protective (negative confounding, L9 s18). |
+| Selection bias | Controls who agree to take part may be more health-conscious, with different habits (RS s9; L10 s37). Fast-progressing cases could be missed (L10 s14). People with better access to care get diagnosed sooner (RS s9). Use incident cases, rapid case finding, and a population roster with high response. |
+| Information bias | Recall bias: cases think harder about past habits, and news coverage could make them report more sparkling water (RS s10; L10 s38). Observer bias: interviewers who know case status probe differently (L10 s39). Reduce both with a standardized questionnaire, interviewers blind to case status and the hypothesis, "dummy" exposure questions, and pre-diagnosis blood in the nested version. People don't know which containers contain PFAS, so some exposure misclassification will be nondifferential, which biases toward the null (Gordis p. 291). |
+| Measure of association | The OR, which approximates the RR because CRC is rare (L10 s24). Report ORs by increasing intake category with a test for trend (L16 s14 to s16). |
+| Analysis | Crude OR from the 2x2 table. Stratify by each likely confounder and compare the M-H OR with the crude (L10 s32; L9 s24). Check for interaction, for example by sex, with the test of homogeneity (L11 s16). Use logistic regression for many confounders at once (L9 s34), or a matched analysis if controls are individually matched (L10 s29). Survival analysis doesn't apply to a case-control study, since nobody is followed forward; a cohort version would use incidence rates, K-M curves, and Cox models (L5 s22). If many PFAS compounds or drink types are tested, correct for multiple testing (GEN s20). |
+| Precision | The CI depends on the number of heavily exposed cases and the smallest cell (L10 s27); more cases or more controls per case narrow it. |
+
+: Model answer, PFAS and early-onset colorectal cancer {#tbl-pfas}
+
+Exam-length version: "Case-control, because early-onset CRC is rare and PFAS can't ethically be assigned. Cases: newly diagnosed CRC at ages 20 to 49 from population cancer registries. Controls: population-based, same area, period, and ages, frequency-matched on age and sex. Exposure: standardized interview on drinks by container type and years of use before diagnosis, or PFAS in blood stored before diagnosis if the study is nested in a cohort. Main threats: recall bias (news coverage), low control response, and confounding by diet, obesity, alcohol, smoking, income, and other PFAS sources. Analysis: ORs, M-H or logistic regression for confounders, a trend test across intake levels, and a homogeneity test for interaction."
+
+## Oral versus injectable GLP-1s and nausea and vomiting {#sec-glp1}
+
+The prompt: about 15% of people who start a GLP-1 for weight loss stop because of side effects, most often nausea and vomiting. Oral GLP-1s for weight loss became available at the start of 2026. Is nausea and vomiting less common with the pills than with the injections?
+
+| Part | Model answer |
+|:----|:--------------------|
+| Best design | A randomized trial comparing pills with injections in adults starting a GLP-1 for weight loss. Both are approved options, so assigning either one harms no one (L4 s5; L12 s33). Randomization balances the reasons people end up on a pill or a shot, and unknown risk factors too (L4 s9; RS s17). Nausea is common, so a moderate-sized trial gets enough events (L7 s24). |
+| If a trial isn't feasible | A new-user cohort from health system or insurance records, comparing people who started a pill with people who started an injection (L12 s33: cohort for a common outcome). Its main threat is confounding by indication. |
+| Why not the others | Case-control: inefficient for a common outcome, and exposure is already in the records. Cross-sectional survey of current users: misses the people who quit because of nausea, and can't tell when symptoms began. Ecologic: says nothing about individuals (L12 s13). |
+| Who is enrolled | Adults starting a GLP-1 for weight loss for the first time (new users) at participating clinics. Exclude prior GLP-1 use and ongoing stomach illness. Define the target, eligible, and study populations (L4 s12). |
+| Exposure | The assigned form (pill or injection) at the usual starting dose and dose-increase schedule. To blind, give everyone a pill and an injection, one of them a placebo, so participants and assessors don't know the form (L4 s17). In the cohort, the form comes from pharmacy records at the start date. |
+| Outcome | Nausea or vomiting with a definition set in advance (for example, any vomiting, or nausea rated moderate or worse), recorded in a standardized symptom diary at fixed times, such as weekly through dose escalation. A second outcome is stopping the drug because of side effects. In the cohort: diagnosis codes, anti-nausea prescriptions, clinical notes, or a patient survey. |
+| Data collection and dates | For example, enroll through 2027 and follow each person for 12 to 24 weeks after starting. |
+| Null hypothesis | The cumulative incidence (or hazard) of nausea and vomiting is the same with pills and injections (RR = 1, HR = 1). |
+| Confounders (cohort) | Reasons for choosing a pill: fear of needles, earlier stomach problems or nausea, wanting to avoid side effects, insurance and cost (income), diabetes, BMI, age, sex, other drugs that cause nausea, the prescriber, and the starting dose and how fast it rises. Check each against the three criteria. Earlier stomach problems may steer people to pills (associated with the exposure), cause nausea (a cause of the outcome), and aren't caused by the pill (not on the pathway). In a trial, randomization handles these. |
+| Selection bias | Confounding by indication: when doctors or patients choose the treatment, the reasons for the choice predict the outcome (L4 s7, s8). Loss to follow-up: people who quit because of nausea may leave care, which biases the result if it differs by arm (RS s15) and breaks the K-M assumption that censored people have the same risk (L5 s19). Count stopping the drug as an outcome and keep follow-up high. |
+| Information bias | Without blinding, people expecting a gentler pill may report less nausea. Clinicians who know the form may ask about symptoms differently (observer bias, L10 s39). Health records miss mild nausea, and recording could differ by form if injection users have more visits. Asking months later invites recall bias (L10 s38). Use blinding, a standardized diary, and frequent check-ins. |
+| Measure of association | The RR of nausea and vomiting by a fixed time (for example, 12 weeks), pill versus injection, plus the risk difference; a hazard ratio from a Cox model (L5 s22). An RR below 1 means less nausea with pills. |
+| Analysis | Intention to treat as the main analysis and per protocol as secondary (L4 s18). K-M curves for time to first nausea or vomiting and for time to stopping because of side effects, with a log-rank test (L5 s20). Censor at loss to follow-up, death, or study end (L5 s8). Check effect modification, for example by sex or diabetes, with stratified RRs and a homogeneity test (L11 s16), which needs a larger sample (L11 s27). In the cohort, adjust with stratification (M-H), regression, or propensity scores (L9 s34; L16 s40). |
+| Precision | Nausea is common, so there will be many events and a fairly narrow CI for a moderate sample (L9 s26; L7 s24). |
+
+: Model answer, oral versus injectable GLP-1s {#tbl-glp1}
+
+Exam-length version: "Randomized trial of new GLP-1 users assigned to a pill or an injection. Both are approved, so it's ethical, and randomization removes confounding by the reasons people choose a form. Blind with a placebo pill and a placebo injection. Outcome: nausea or vomiting in a weekly standardized diary for 12 weeks, plus stopping because of side effects. Analyze by intention to treat: RR of nausea by 12 weeks, K-M curves with a log-rank test, and a Cox hazard ratio. If a trial isn't feasible, use a new-user cohort from health records and adjust for confounding by indication (prior stomach problems, needle fear, diabetes, BMI, insurance) with stratification, regression, or propensity scores, watching for loss to follow-up among people who quit."
+
+# Recall drill {#sec-drill}
+
+Each answer is folded. Say your answer out loud, then click the question to check it.
+
+## Confounding and interaction
+
+::: {.callout-tip collapse="true" title="Name the three criteria for a confounder."}
+Associated with the exposure; a cause of the outcome; not on the causal pathway (RS s21; L9 s14).
+:::
+
+::: {.callout-tip collapse="true" title="Strata ORs 3.58 and 3.16, homogeneity p = 0.72, crude 2.34, M-H 3.24. What is going on, and what do you report?"}
+Confounding with no interaction. The confounding is negative, since the crude is closer to 1. Report 3.24 (RS s23).
+:::
+
+::: {.callout-tip collapse="true" title="Strata ORs 2.74 and 1.09, homogeneity p = 0.04, crude 1.72, M-H 1.71. What do you report?"}
+Interaction. Report both stratum ORs with the homogeneity p-value instead of one summary (RS s25; L11 s17).
+:::
+
+::: {.callout-tip collapse="true" title="Can the M-H estimate fall outside the range of the stratum estimates? Can the crude?"}
+The M-H can't, because it's a weighted average of the strata. The crude can: in RS s23 it is below both strata.
+:::
+
+::: {.callout-tip collapse="true" title="Is there a statistical test for confounding? For interaction?"}
+Not for confounding; that's a judgment call (L9 s24, s31). For interaction, yes: the M-H test of homogeneity (L11 s16).
+:::
+
+::: {.callout-tip collapse="true" title="Crude OR 4.00, M-H OR 3.29. What kind of confounding?"}
+Positive: the crude is farther from 1 than the adjusted estimate (L9 s18; HW6 Study B).
+:::
+
+::: {.callout-tip collapse="true" title="Cirrhosis lies between chronic HBV and liver cancer. Should you adjust for it?"}
+No. It's a mediator on the causal pathway, which fails confounder criterion 3 (L9 s15).
+:::
+
+::: {.callout-tip collapse="true" title="Smoking RR 10.9, asbestos RR 5.2, both together 53.2. Is there interaction?"}
+Not on the multiplicative scale (expected 56.7). On the additive scale there is strong interaction (expected 15.1) (L11 s15).
+:::
+
+::: {.callout-tip collapse="true" title="What is n_i in the M-H formula?"}
+The full stratum total, all four cells (L10 s32).
+:::
+
+::: {.callout-tip collapse="true" title="Why can't you study the matched variable as a risk factor in a matched case-control study?"}
+Matching makes it equally common in cases and controls by design. You can still stratify on it to look for interaction (L10 s30).
+:::
+
+## Confidence intervals and hypothesis tests
+
+::: {.callout-tip collapse="true" title="What sets the precision of an RR? Of an OR?"}
+RR: the number of events in each exposure group (cells a and c). OR: all four cells, and the smallest cell most (L9 s26; L10 s27).
+:::
+
+::: {.callout-tip collapse="true" title="Why wasn't 25.9 versus 6.0 a significant difference in the HCV and HBV example?"}
+One cell had a single control, so the HBV-positive stratum's CI ran from 3.4 to 198 (L11 s21 to s23).
+:::
+
+::: {.callout-tip collapse="true" title="An OR of 1.58 has a 95% CI of 0.95 to 2.61. Do you reject H0 at 0.05?"}
+No. The interval includes 1 (HW5 Q2).
+:::
+
+::: {.callout-tip collapse="true" title="What does a 95% CI mean, in the course's words?"}
+If the study were repeated many times, 95% of the intervals would contain the true value (HW1 Q2d, Q5b).
+:::
+
+::: {.callout-tip collapse="true" title="What does p = 0.03 mean?"}
+If H0 were true, there would be a 3% chance of results at least as extreme as these (HW1 Q5a).
+:::
+
+::: {.callout-tip collapse="true" title="Name two ways a study can get a narrower CI."}
+More events (a bigger study or longer follow-up) and bigger small cells (for example, more controls per case). A lower confidence level also narrows it (L9 s26; L10 s27).
+:::
+
+## Designs and bias
+
+::: {.callout-tip collapse="true" title="Best design for risk factors of a rare disease?"}
+Case-control (L12 s33).
+:::
+
+::: {.callout-tip collapse="true" title="Best design for the prevalence of a condition?"}
+A cross-sectional survey, ideally a nationally representative one like NHANES (L12 s33).
+:::
+
+::: {.callout-tip collapse="true" title="Why can't you calculate an RR from a case-control study?"}
+The investigators choose how many cases and controls to enroll, so the risks in each exposure group aren't real. The sampling fractions cancel only in the OR (L10 s20, s42).
+:::
+
+::: {.callout-tip collapse="true" title="When is the OR a good estimate of the RR?"}
+When the outcome is rare (under about 10%) and the cases and controls are representative of exposure history (L10 s24).
+:::
+
+::: {.callout-tip collapse="true" title="Name two information biases in case-control studies and a fix for each."}
+Recall bias: validate exposures with records, add dummy exposures, interview soon after diagnosis. Observer bias: blind the interviewers and use a standardized questionnaire (L10 s38, s39).
+:::
+
+::: {.callout-tip collapse="true" title="What does a nested case-control study gain?"}
+Exposure data or samples from before the disease, and controls from the same cohort, so less information bias and less selection bias (L12 s9).
+:::
+
+::: {.callout-tip collapse="true" title="What is the ecological fallacy?"}
+A relationship seen for groups that doesn't hold for individuals (L12 s13).
+:::
+
+::: {.callout-tip collapse="true" title="What should you call the comparison group in a cohort study?"}
+The unexposed, never the controls (L8 s19).
+:::
+
+::: {.callout-tip collapse="true" title="What is a case-crossover design for?"}
+Transient exposures and acute events, with each case serving as its own control (L12 s5).
+:::
+
+::: {.callout-tip collapse="true" title="Name two sources of selection bias in a case-control study."}
+Any two of: controls from a different source or social class than cases, low response among controls, or diagnosis that depends on the exposure (RS s9; L10 s37).
+:::
+
+## Trials
+
+::: {.callout-tip collapse="true" title="Give the course's definitions of single, double, and triple blinding."}
+Single: the participant doesn't know the arm. Double: the person giving the intervention doesn't know either. Triple: the data analyst doesn't know either (L4 s17).
+:::
+
+::: {.callout-tip collapse="true" title="Which keeps randomization's protection, intention to treat or per protocol? Which usually shows the bigger effect?"}
+ITT keeps it. Per protocol usually shows a bigger effect if the treatment works, but self-selection brings bias back (L4 s18).
+:::
+
+::: {.callout-tip collapse="true" title="What does 95% vaccine efficacy mean?"}
+The vaccine prevented 95% of the cases expected without it: VE = (placebo rate - vaccine rate)/placebo rate (L7 s3).
+:::
+
+::: {.callout-tip collapse="true" title="Why was the Salk observed-control efficacy estimate lower?"}
+Its unvaccinated group had a lower paralytic polio rate than the placebo group (46 versus 57 per 100,000), because it included children of families who wouldn't volunteer (L4 s36; L7 s4).
+:::
+
+::: {.callout-tip collapse="true" title="When can you use a crossover design?"}
+For reversible conditions or symptom control, with a washout between treatments. It doesn't work for surgery or cures (L7 s7).
+:::
+
+::: {.callout-tip collapse="true" title="What drives the sample size of a trial with a binary outcome?"}
+The expected number of cases in each arm, not the number enrolled (L7 s24).
+:::
+
+::: {.callout-tip collapse="true" title="What is a Phase III trial?"}
+A large randomized trial against placebo or standard care that tests efficacy and side effects (L4 s20).
+:::
+
+::: {.callout-tip collapse="true" title="What does a factorial design let you do?"}
+Test two treatments with independent effects in one trial, as the Physicians' Health Study did with aspirin and beta carotene (L7 s9, s10).
+:::
+
+## Measures and adjustment
+
+::: {.callout-tip collapse="true" title="What goes in the denominator of a cumulative incidence? Of an incidence rate?"}
+People at risk at the start, with the period stated; person-time (L2 s14, s16).
+:::
+
+::: {.callout-tip collapse="true" title="Cohort of 100, 10 new cancers in 5 years. What else do you need for prevalence at 5 years? For an incidence rate?"}
+For prevalence, deaths from any cause and losses during follow-up. For the rate, person-time: when each person's follow-up ended (Quiz 1 Q4).
+:::
+
+::: {.callout-tip collapse="true" title="How do you calculate an SMR?"}
+Observed events over expected events, where expected comes from applying standard age-specific rates to the study group's age structure (L2 s39).
+:::
+
+::: {.callout-tip collapse="true" title="When do you use indirect rather than direct adjustment?"}
+When the study group is small and its age-specific rates are unstable, as in occupational cohorts (L2 s38).
+:::
+
+::: {.callout-tip collapse="true" title="The standard population is given as proportions. How do you get the adjusted rate?"}
+Multiply each age-specific rate by its proportion and add them up, with no rescaling (Quiz 1 Q2).
+:::
+
+::: {.callout-tip collapse="true" title="Write AR percent in terms of the RR."}
+$(RR - 1)/RR$ (L8 s16).
+:::
+
+::: {.callout-tip collapse="true" title="What is the herd immunity threshold if R0 = 4?"}
+75%, from $1 - 1/R_0$ (L3 s19).
+:::
+
+::: {.callout-tip collapse="true" title="Which measure answers: what share of flu cases were fatal?"}
+The case-fatality rate (midterm Q4).
+:::
+
+::: {.callout-tip collapse="true" title="How does a cure for an infectious disease change incidence and prevalence?"}
+Incidence falls, since fewer people can pass it on. Lifetime prevalence rises, since more people with it survive (HW1 Q1).
+:::
+
+::: {.callout-tip collapse="true" title="Why are the Florida and Alaska age-adjusted death rates close when the crude rates aren't?"}
+Florida's population is much older (midterm Q17).
+:::
+
+## Screening and survival
+
+::: {.callout-tip collapse="true" title="Do sensitivity and specificity change with prevalence? Does PPV?"}
+Sensitivity and specificity don't. PPV rises with prevalence (L6 s6, s18).
+:::
+
+::: {.callout-tip collapse="true" title="What is lead-time bias?"}
+Earlier detection makes survival after diagnosis look longer even though death isn't delayed (L6 s35).
+:::
+
+::: {.callout-tip collapse="true" title="What is length bias?"}
+Slow-growing cancers are easier to catch by screening, so screen-detected cases look like they do better (L6 s36).
+:::
+
+::: {.callout-tip collapse="true" title="What outcome should you use to judge a screening program?"}
+Deaths from the disease, not survival after diagnosis (L6 s37).
+:::
+
+::: {.callout-tip collapse="true" title="Give three reasons a person is censored."}
+Lost to follow-up, death from another cause, and the end of the study (L5 s8).
+:::
+
+::: {.callout-tip collapse="true" title="How can you tell from a K-M plot that there was censoring?"}
+The number at risk falls much more than the events explain, or people are still alive at the end (midterm Q15).
+:::
+
+::: {.callout-tip collapse="true" title="What is the null hypothesis of the log-rank test?"}
+The survival curves are the same (L5 s20).
+:::
+
+::: {.callout-tip collapse="true" title="Does life expectancy at birth predict how long babies born this year will live?"}
+No. It summarizes this year's age-specific death rates for a hypothetical cohort (L5 s26; L17 s56).
+:::
+
+::: {.callout-tip collapse="true" title="What does kappa measure?"}
+Agreement between two readings beyond what chance alone would produce (L6 s25).
+:::
+
+## Guest lectures
+
+::: {.callout-tip collapse="true" title="DALYs equal what?"}
+YLL + YLD (L13 s39).
+:::
+
+::: {.callout-tip collapse="true" title="How are YLL and YLD calculated?"}
+YLL: deaths times the life expectancy remaining at the age of death. YLD: incident cases times disability weight times duration (L13 s50).
+:::
+
+::: {.callout-tip collapse="true" title="Why use DALYs instead of death counts?"}
+Death counts ignore age at death and nonfatal illness; DALYs combine mortality and morbidity (L13 s30 to s35; RS s27).
+:::
+
+::: {.callout-tip collapse="true" title="What are Omran's three ages of the epidemiologic transition?"}
+Pestilence and famine; receding pandemics; degenerative and man-made diseases (L13 s15).
+:::
+
+::: {.callout-tip collapse="true" title="Why is a GWAS a case-control study?"}
+Cases and controls are chosen by disease status, and the exposure is genotype, tested one SNP at a time (RS s29; GEN s16).
+:::
+
+::: {.callout-tip collapse="true" title="What is the GWAS significance threshold, and where does it come from?"}
+$5 \times 10^{-8}$, a Bonferroni correction of 0.05 for about a million tests (GEN s20).
+:::
+
+::: {.callout-tip collapse="true" title="What is population stratification?"}
+Confounding by ancestry, which affects both allele frequencies and disease risk. Adjust with principal components (GEN s22, s25).
+:::
+
+::: {.callout-tip collapse="true" title="What is a polygenic risk score, and what is its main limitation?"}
+A weighted sum of risk alleles using GWAS effect sizes, built in one data set and tested in another. It predicts worse in people of non-European ancestry (GEN s37 to s41).
+:::
+
+::: {.callout-tip collapse="true" title="How does 16S sequencing differ from shotgun metagenomics?"}
+16S copies one bacterial gene and identifies genera: who is there. Metagenomics reads all the DNA and identifies species and strains: who is there and what they can do (MIC s10).
+:::
+
+::: {.callout-tip collapse="true" title="Alpha versus beta diversity?"}
+Alpha is diversity within one sample (richness and evenness). Beta compares whole communities between samples with distance measures (MIC s13).
+:::
+
+::: {.callout-tip collapse="true" title="Why do differential abundance analyses need multiple-comparison corrections?"}
+Each taxon is a separate test, and many tests produce false positives by chance (MIC s14).
+:::
+
+::: {.callout-tip collapse="true" title="What is the main limitation of relative abundance?"}
+It is compositional: shares sum to 1, so when one taxon rises the others look lower, and absolute amounts are unknown (MIC s14).
+:::
+
+::: {.callout-tip collapse="true" title="Is high microbial diversity always healthy?"}
+No. High vaginal diversity went with higher HIV risk, while low gut diversity went with colorectal cancer (MIC s26).
+:::
+
+## Readings
+
+::: {.callout-tip collapse="true" title="What were the two main studies in Semmelweis's report?"}
+A comparison of two clinics with women assigned by day of arrival (a natural experiment), and a before-after chlorine hand washing intervention (discussion questions).
+:::
+
+::: {.callout-tip collapse="true" title="Why did Semmelweis's first clinic have higher mortality?"}
+Physicians and students came from autopsies and examined women, carrying cadaverous particles on their hands (article).
+:::
+
+::: {.callout-tip collapse="true" title="Give LEAP's design and main finding."}
+A randomized, unblinded trial in high-risk infants assigned to eat or avoid peanut until age 5. Eating peanut early greatly reduced peanut allergy (abstract).
+:::
+
+::: {.callout-tip collapse="true" title="Give the BNT162b2 trial's design and main finding."}
+A multinational, placebo-controlled, observer-blinded randomized trial. About 95% efficacy, with short-term mild to moderate side effects (abstract).
+:::
+
+::: {.callout-tip collapse="true" title="In the HPV study, why did sexual behavior lose significance after adjusting for HPV?"}
+HPV is on the causal pathway from sexual behavior to cancer, so it's a mediator (discussion question 10; L9 s15).
+:::
+
+::: {.callout-tip collapse="true" title="Give Framingham's design and one limitation."}
+A geographically defined, general-population prospective cohort. One limitation is generalizability: one town with no racial variation (L8 s29, s30; week 4 notes).
+:::
+
+::: {.callout-tip collapse="true" title="Give the aluminum study's design and analysis."}
+A nationwide Danish register-based cohort, analyzed with Cox models for 50 outcomes (discussion questions).
+:::
+
+::: {.callout-tip collapse="true" title="Why did the Salk trial have two parts?"}
+The foundation ran an observed-control design it thought more acceptable, and scientists insisted on a randomized placebo-controlled trial (L4 s34).
+:::
+
+## Causation
+
+::: {.callout-tip collapse="true" title="Which Hill criterion is required?"}
+Temporality (L16 s13; RS s26).
+:::
+
+::: {.callout-tip collapse="true" title="Why is a dose-response trend strong evidence?"}
+A steady gradient across ordered exposure levels is unlikely to come entirely from confounding (L16 s14, s16).
+:::
+
+::: {.callout-tip collapse="true" title="What is the null hypothesis of a trend test?"}
+No linear trend in the log odds across ordered categories (L16 s16).
+:::
+
+::: {.callout-tip collapse="true" title="Name the three natural experiment designs."}
+Comparing groups with different exposures, before and after in one group, and difference-in-differences (L16 s22).
+:::
+
+# Practice problems {#sec-practice}
+
+New problems with made-up numbers. The answers are folded and were checked in Python.
+
+## Attack rates
+
+At a church picnic, 130 people were interviewed and 70 got sick.
+
+| Food | Ate, ill | Ate, not ill | Didn't eat, ill | Didn't eat, not ill |
+|:---|:---|:---|:---|:---|
+| Potato salad | 60 | 20 | 10 | 40 |
+| Chicken | 50 | 40 | 20 | 20 |
+| Lemonade | 30 | 45 | 40 | 15 |
+
+: Picnic food histories {#tbl-picnic}
+
+1. Find the attack rate in eaters and non-eaters, and the attack rate ratio, for each food.
+2. Which food most likely caused the outbreak?
+3. Lemonade's ratio is below 1. Does lemonade protect against illness?
+
+::: {.callout-note collapse="true" title="Answer"}
+1. Potato salad: 60/80 = 75% versus 10/50 = 20%, ratio 3.75. Chicken: 50/90 = 56% versus 20/40 = 50%, ratio 1.11. Lemonade: 30/75 = 40% versus 40/55 = 73%, ratio 0.55.
+2. Potato salad, with the highest ratio, a high attack rate in eaters, and a low one in non-eaters (L3 s21).
+3. Probably not. Lemonade drinkers may have eaten less potato salad, the same reason chocolate ice cream looked protective in Oswego (Quiz 1 Q1c). A cross-tabulation of lemonade by potato salad would show it.
+:::
+
+## Direct age adjustment
+
+| Age | Town X rate per 1,000 | Town X population | Town Y rate per 1,000 | Town Y population | Standard proportion |
+|:---|:---|:---|:---|:---|:---|
+| Under 40 | 2 | 6,000 | 3 | 2,000 | 0.50 |
+| 40 to 64 | 8 | 3,000 | 10 | 3,000 | 0.35 |
+| 65 and older | 40 | 1,000 | 50 | 5,000 | 0.15 |
+
+: Two towns and a standard population {#tbl-towns}
+
+1. Compute each town's crude death rate.
+2. Compute each town's age-adjusted rate using the standard proportions.
+3. Redo part 2 with the standard given as counts instead: 50,000, 35,000, and 15,000 people.
+4. Why do the crude and adjusted rates tell different stories?
+
+::: {.callout-note collapse="true" title="Answer"}
+1. X: (12 + 24 + 40)/10,000 = 7.6 per 1,000. Y: (6 + 30 + 250)/10,000 = 28.6 per 1,000.
+2. X: (2 × 0.50) + (8 × 0.35) + (40 × 0.15) = 9.8 per 1,000. Y: (3 × 0.50) + (10 × 0.35) + (50 × 0.15) = 12.5 per 1,000.
+3. X: expected deaths are 100 + 280 + 600 = 980 per 100,000, or 9.8 per 1,000. Y: 150 + 350 + 750 = 1,250 per 100,000, or 12.5 per 1,000. The answers match; with counts you divide by the standard total.
+4. The crude rates make Y look almost four times worse, mostly because half of Y's population is 65 or older. After adjustment, Y's rate is about 28% higher than X's (L2 s33).
+:::
+
+## Sensitivity, specificity, and predictive value
+
+A rapid test has sensitivity 90% and specificity 95%.
+
+1. Fill in a 2x2 table for 10,000 people with 2% prevalence, and find the PPV and NPV.
+2. Repeat for a clinic where prevalence is 20%.
+3. Back at 2% prevalence, what is the PPV if specificity rises to 99%?
+
+::: {.callout-note collapse="true" title="Answer"}
+1. 200 have the disease: 180 true positives and 20 false negatives. 9,800 don't: 490 false positives and 9,310 true negatives. PPV = 180/670 = 26.9%; NPV = 9,310/9,330 = 99.8%.
+2. 2,000 diseased: 1,800 true positives and 200 false negatives. 8,000 healthy: 400 false positives and 7,600 true negatives. PPV = 1,800/2,200 = 81.8%; NPV = 7,600/7,800 = 97.4%. Higher prevalence raised the PPV a lot and lowered the NPV a little (L6 s18).
+3. False positives drop to 98, so PPV = 180/278 = 64.7%. Higher specificity raises the PPV (L6 s19).
+:::
+
+## Odds ratio and stratification
+
+A case-control study of a rare cancer has 200 cases and 400 controls; 80 cases and 80 controls were exposed. Stratified by sex:
+
+| Stratum | Exposed cases | Exposed controls | Unexposed cases | Unexposed controls |
+|:---|:---|:---|:---|:---|
+| Men | 60 | 50 | 40 | 80 |
+| Women | 20 | 30 | 80 | 240 |
+
+: Case-control data stratified by sex {#tbl-ccsex}
+
+The M-H OR is 2.23.
+
+1. Compute the crude OR and the two stratum ORs.
+2. Is sex a confounder? In which direction?
+3. Is there interaction?
+4. Write one sentence reporting the result.
+
+::: {.callout-note collapse="true" title="Answer"}
+1. Crude: (80 × 320)/(80 × 120) = 2.67. Men: (60 × 80)/(50 × 40) = 2.40. Women: (20 × 240)/(30 × 80) = 2.00.
+2. Yes, modestly. The strata are similar to each other, and the M-H (2.23) is closer to 1 than the crude (2.67), which is positive confounding (L9 s18). Sex fits the first two criteria in these data: men were more often exposed (38% of male controls versus 11% of female controls), and men made up more of the cases than of the controls (50% versus 33%).
+3. Probably not, since 2.40 and 2.00 are similar, though you'd want the homogeneity test to be sure (Quiz 2 key, part h).
+4. "Adjusted for sex, the odds of cancer among the exposed were 2.23 times the odds among the unexposed."
+:::
+
+## Cumulative incidence, incidence rate, and prevalence
+
+500 adults without diabetes are followed for 4 years. 40 develop diabetes, 30 die of other causes, and 20 are lost to follow-up; the other 410 are followed the whole time. Total person-time is 1,800 person-years. Of the 40 people with diabetes, 4 die before the end.
+
+1. What is the cumulative incidence?
+2. What is the incidence rate?
+3. What is the prevalence of diabetes at the end of year 4?
+4. Why might the cumulative incidence be too low?
+
+::: {.callout-note collapse="true" title="Answer"}
+1. 40/500 = 8% over 4 years (L2 s14).
+2. 40/1,800 person-years = 22.2 per 1,000 person-years (L2 s16).
+3. Among people alive and still followed at the end, 36 have diabetes out of 446 (410 + 36), so 8.1% (L2 s20).
+4. It treats the 50 people who died or were lost early as if they had stayed free of diabetes for all 4 years. Person-time or a K-M estimate handles that (L2 s17; L5 s8).
+:::
+
+## Person-time
+
+A 3-year study follows five people.
+
+| Person | Enters at (years) | Leaves at (years) | Why they leave |
+|:---|:---|:---|:---|
+| A | 0 | 1.5 | Develops the disease |
+| B | 0 | 3.0 | Study ends |
+| C | 1.0 | 2.0 | Lost to follow-up |
+| D | 0 | 2.5 | Dies of another cause |
+| E | 0.5 | 2.0 | Develops the disease |
+
+: Five people's follow-up {#tbl-persontime}
+
+1. What are the total person-time and the incidence rate?
+2. What is the maximum possible person-time?
+3. Who is censored, and what kind of censoring is it?
+
+::: {.callout-note collapse="true" title="Answer"}
+1. 1.5 + 3.0 + 1.0 + 2.5 + 1.5 = 9.5 person-years. Rate = 2/9.5 = 0.21 per person-year, or 21 per 100 person-years.
+2. 5 × 3 = 15 person-years, if everyone started on day one and stayed to the end (midterm Q19b).
+3. B is administratively censored, C is lost to follow-up, and D died of another cause. A and E had the event, which isn't censoring (L5 s8).
+:::
+
+## Kaplan-Meier
+
+Eight patients have events at 2, 3, 3, 6, and 9 months and are censored at 5, 8, and 10 months.
+
+1. Calculate the K-M estimates.
+2. What is the median survival?
+
+::: {.callout-note collapse="true" title="Answer"}
+1. At 2 months: 8 at risk, 1 event, $S = 7/8 = 0.875$. At 3: 7 at risk, 2 events, $S = 0.875 \times 5/7 = 0.625$. The person censored at 5 leaves, so 4 are at risk at 6: $S = 0.625 \times 3/4 = 0.469$. The person censored at 8 leaves, so 2 are at risk at 9: $S = 0.469 \times 1/2 = 0.234$.
+2. 6 months, the first time $S$ falls to 0.5 or below.
+:::
+
+## Efficacy, NNT, SMR, and DALYs
+
+1. In a vaccine trial, 40 per 1,000 placebo recipients and 10 per 1,000 vaccine recipients got sick. What are the efficacy and the NNT?
+2. A factory cohort had 30 lung cancer deaths, and national age-specific rates predict 20. What is the SMR, in one sentence?
+3. Condition A causes 10 deaths at an age with 50 years of life expectancy left, plus 1,000 nonfatal cases with disability weight 0.1 lasting 2 years. Condition B kills no one but has 20,000 cases with weight 0.05 lasting 1 year. Which has the larger burden?
+4. What is the herd immunity threshold for $R_0 = 4$?
+
+::: {.callout-note collapse="true" title="Answer"}
+1. VE = (40 - 10)/40 = 75%. NNT = 1/(0.04 - 0.01) = 33.3, so you vaccinate 34 people to prevent one case (L7 s3, s5).
+2. SMR = 30/20 = 1.5: the workers had 1.5 times the lung cancer deaths expected if they had the national age-specific rates (L2 s39).
+3. A: YLL = 10 × 50 = 500, YLD = 1,000 × 0.1 × 2 = 200, so 700 DALYs. B: YLD = 20,000 × 0.05 × 1 = 1,000 DALYs. B is larger even with no deaths (L13 s39).
+4. $1 - 1/4 = 0.75$, or 75% (L3 s19).
+:::
+
+# Formula sheet and traps {#sec-formulas}
+
+## Formulas you may need to compute
+
+For a 2x2 table, a is exposed cases, b is exposed non-cases (or controls), c is unexposed cases, and d is unexposed non-cases. For screening, the rows are the test result and the columns are true disease status.
+
+| Measure | Formula | Source |
+|:------|:-----------|:---|
+| Attack rate | $\text{ill exposed} / \text{all exposed}$ | L3 s21 |
+| Attack rate ratio | attack rate in eaters / attack rate in non-eaters | Quiz 1 |
+| Cumulative incidence | new cases / people at risk at the start (state the period) | L2 s14 |
+| Incidence rate | new cases / person-time | L2 s16 |
+| Prevalence | all cases / population at that time | L2 s20 |
+| Case-fatality rate | deaths from the disease / people with the disease | L2 s22 |
+| Odds | $p / (1 - p)$ | L2 s5 |
+| Relative risk | $\dfrac{a/(a+b)}{c/(c+d)}$ | L8 s9 |
+| Odds ratio | $ad / bc$ | L10 s21 |
+| Matched-pair OR | discordant pairs, $b / c$ | L10 s31 |
+| Attributable risk | $I_{\text{exp}} - I_{\text{unexp}}$ | L8 s15 |
+| Attributable risk percent | $(I_{\text{exp}} - I_{\text{unexp}}) / I_{\text{exp}} = (RR - 1)/RR$ | L8 s16 |
+| Population attributable risk | $I_{\text{total}} - I_{\text{unexp}} = AR \times P_e$ | L8 s17 |
+| PAR percent | $PAR / I_{\text{total}}$ | HW4 |
+| Vaccine efficacy | $(R_{\text{placebo}} - R_{\text{vaccine}}) / R_{\text{placebo}}$ | L7 s3 |
+| Number needed to treat | $1 / (R_{\text{placebo}} - R_{\text{vaccine}})$ | L7 s5 |
+| Herd immunity threshold | $1 - 1/R_0$ | L3 s19 |
+| Direct adjustment, proportions | $\sum \text{rate}_i \times w_i$ | L2 s33; Quiz 1 |
+| Direct adjustment, counts | $\sum (\text{rate}_i \times N_i) / \sum N_i$ | L2 s33; HW1 |
+| SMR | observed / expected | L2 s39 |
+| Sensitivity | $a/(a+c)$ | L6 s9 |
+| Specificity | $d/(b+d)$ | L6 s9 |
+| PPV | $a/(a+b)$ | L6 s14 |
+| NPV | $d/(c+d)$ | L6 s14 |
+| Kappa | $(P_o - P_e) / (1 - P_e)$ | L6 s25 |
+| K-M step | $S(t) = S(\text{previous}) \times (1 - d/n)$ | L5 s17 |
+| Heritability (Falconer) | $2(r_{\text{MZ}} - r_{\text{DZ}})$ | GEN s11 |
+| YLL | deaths × life expectancy remaining at that age | L13 s50 |
+| YLD | incident cases × disability weight × duration | L13 s50 |
+| DALY | YLL + YLD | L13 s39 |
+| Bonferroni threshold | 0.05 / number of tests | GEN s20 |
+| Polygenic risk score | $\sum \beta_i \, SNP_i$ | GEN s37 |
+
+: Formulas you may need to compute {#tbl-formulas}
+
+## Formulas to understand but not compute
+
+| Formula | What to know | Source |
+|:--------|:---------|:---|
+| $OR_{\text{MH}} = \dfrac{\sum a_i d_i / n_i}{\sum b_i c_i / n_i}$ | A weighted average of the stratum ORs; $n_i$ is the full stratum total; it always lands between the strata | L10 s32 |
+| $RR_{\text{MH}}$ | The same idea for risks, weighting strata with more events more | L9 s25, s27 |
+| $\ln(RR) \pm 1.96 \sqrt{\dfrac{n_1 - x_1}{x_1 n_1} + \dfrac{n_2 - x_2}{x_2 n_2}}$ | Precision comes from the event counts $x_1$ and $x_2$ | L8 s11 |
+| $\ln(OR) \pm 1.96 \sqrt{1/a + 1/b + 1/c + 1/d}$ | The smallest cell dominates | L10 s27; L11 s23 |
+| Test of homogeneity | H0: the association is the same in every stratum | L11 s16 |
+
+: Formulas to understand but not compute (Final_Exam_Information item 5) {#tbl-understand}
+
+## Traps {#sec-traps}
+
+- ln versus log: the CI formulas use the natural log (ln) and $e^x$. A calculator's log key is base 10, and taking ln and then $10^x$ gives a wrong answer. The slides write "Ln" (L8 s11), while the HW5 key writes "log(OR)" for the same natural log. You won't compute a CI on the final, but you may need to read one.
+- Rate versus count standard populations: proportions that sum to 1 mean multiply and add, with no rescaling (Quiz 1 Q2). Counts mean multiply, add, divide by the standard total, and rescale (HW1 Q3; 2025 melanoma). HW1's standard was in thousands, so its "expected deaths" look 1,000 times too big, and the rate still comes out at 3.42 per 100,000.
+- $n_i$ in the M-H formula is the full stratum total, all four cells (L10 s32).
+- Confounding versus interaction: strata alike but different from the crude means confounding, so report the M-H; strata different from each other means interaction, so report each stratum (@tbl-patterns). There is no test for confounding; the homogeneity test is for interaction (L9 s31; L11 s16).
+- Compare the M-H estimate with the crude, never with the strata (Quiz 2 key, part g).
+- Accept versus fail to reject: the course itself says "accept" (L7 s17), and midterm Q13 asked "Do you accept the null hypothesis?", so use its wording on the exam. "Fail to reject" is the more precise version, because a non-significant result doesn't prove H0 is true.
+- Say "odds" for an OR and "risk" for an RR (Quiz 2 key, part c; L10 s25).
+- Give a cumulative incidence its time period (L2 s14).
+- The event isn't censoring (L2 s17; L5 s8).
+- An SMR is observed over expected, even though L2 s38 writes it upside down.
+- Sensitivity and specificity don't change with prevalence; PPV and NPV do (L6 s6, s18).
+- 95% efficacy doesn't mean 95% of vaccinated people stay well (midterm Q11).
+- Period life expectancy summarizes one year's death rates and isn't a forecast (L17 s56).
+- Confounder criterion 2 is "a cause of the outcome," which is stricter than "associated with" (Quiz 2 key, part d). The HW6 key uses the looser wording.
+- Mediators aren't confounders, so don't adjust for them (L9 s15 to s17).
+- In a cohort, the comparison group is "unexposed," never "controls" (L8 s19).
+- Divide before you round (Quiz 1: 5.57, not 5.71).
+- A cure for an infectious disease lowers incidence and raises lifetime prevalence (HW1 Q1).
+- When investigators pick ill and well people, attack rates aren't real attack rates, so use the OR (HW2; L10 s20).
+- In the chocolate trial, the p-value tested the difference in change (-2.3), not the difference at 8 weeks (-2.8) (midterm Q20d).
+- In 1:1 matched pairs, the OR is discordant pairs, $b/c$ (L10 s31).
+- The course calls baseline differences between exposure groups "selection bias" (L8 s45), so name the confounder as well.
+- Population attributable risk is about the whole population; attributable risk is about the exposed only (L8 s15 to s17).
