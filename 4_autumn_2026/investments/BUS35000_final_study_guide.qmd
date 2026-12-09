@@ -1,0 +1,513 @@
+---
+title: "BUS 35000 final exam study guide"
+subtitle: "Investments, Autumn 2026, Professor Bastianello. Final exam: Wednesday, December 9, 8:30 AM."
+date: "December 8, 2026"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    embed-resources: true
+---
+
+# The exam and tonight
+
+The final is in person, with pen, paper, and a calculator only (syllabus). W9 slides 51 and 52 fill in the rest: it runs three hours in the midterm's format, with a handful of true/false questions and about six analytical questions; it covers both halves of the course; and the questions are written to resemble the problem sets, with the practice questions as the guide to style. The example questions say true/false answers are graded on the justification, so give each one a reason or a two-line calculation.
+
+Your section (35000-02) takes the exam in its Wednesday lecture slot, 8:30 to 11:30 AM. At about 25 minutes per analytical question and 3 to 4 minutes per true/false, you finish with 10 to 15 minutes to recheck arithmetic.
+
+The formula sheet for the final is the December 1, 2026 version (`formulas_final_investments_1.pdf`). Its forward price line has a typo: it reads $F_0 = S_0(1+r)^T + FV(\text{costs}) = FV(\text{benefits})$, and the second equals sign should be a minus. The 2023 copy in the project (`formulas_final_investments_2.pdf`) has a different error, in the duration line. Section 8 lists the formulas the sheet leaves out, and section 10 lists the errors in slides and posted solutions.
+
+A plan for the evening, if you have about four hours:
+
+1. Read sections 2 and 9.1 (30 minutes). Between them they cover most true/false material.
+2. Work drills D1 to D16 (section 12) on paper with only the formula sheet and your calculator, then check them against section 13 (2 hours).
+3. Redo the example final questions that chain the most steps, without looking at the solutions: Q3, Q6, Q7, Q8, and Q10 (1 hour).
+4. Skim section 7 for the first half, then stop and sleep.
+
+Slide references use the number printed on each slide. W5a and W5b are `LectureWeek5_part1` and `part2`; W7 is `LectureWeek7`; W8a, W8b, and W8c are `LectureWeek8_part1`, `part2`, and `part3`; W9 is `LectureWeek9`; and Summary is `LectureWeek9_SummaryOfCourse`. TA5 and TA6 are the Week 7 and Week 8 TA session decks, and PS7 is `problem_set_7_solutions`. Final Q3 means question 3 of `example_final_questions`, and First-half Q12 means question 12 of `example_exam_questions_first_half`.
+
+# One pricing formula, two pricing logics
+
+Every price in the course comes from the present value formula (Summary slides 2 and 10):
+
+$$P_0 = E\left[\frac{D_1}{1+r} + \frac{D_2}{(1+r)^2} + \frac{D_3}{(1+r)^3} + \cdots\right], \qquad r = r_f + \text{risk premium}.$$
+
+The first half explains the risk premium with the CAPM and factor models. Fixed income pins down $r_f$ at each maturity from zero-coupon bond prices. Derivatives are priced off an asset whose price you already know, so nobody has to estimate their risk premium.
+
+That split gives two ways of pricing, and many exam questions test whether you know which one applies.
+
+|  | Risk-based pricing | No-arbitrage pricing |
+|:-------------|:-----------------------------|:-----------------------------|
+| Where | CAPM, multifactor models, performance evaluation | Bonds priced off zeros, forward rates, forwards and futures, options |
+| Method | Expected return comes from exposure to priced risk ($\beta$ or factor loadings) | Build the same cash flows from traded assets; the cost of that portfolio is the price |
+| Inputs | Expected returns, betas, factor premia | Today's prices of the underlying asset and of bonds |
+| Irrelevant | Total volatility and diversifiable risk | Real probabilities, expected returns, betas, alphas, analyst views, risk aversion |
+| Exam examples | Final Q2; First-half Q6, Q7, Q11, Q13 | Final Q1(a) and (b); Q3 (the 90% chance of a decline); Q8(c) (the research view); TA6 Q7 |
+
+# Performance evaluation (Week 6)
+
+The Week 6 material sits at the end of the W5a deck (slides 22 to 29). Passive funds track an index at low fees; active funds pick a benchmark and try to beat it. Comparing a fund's average return with its benchmark ignores risk, since a manager can beat the index by taking more of it (slide 23), so the course measures performance relative to risk:
+
+| Measure | Formula | Risk it charges for | Right yardstick when |
+|:--------------|:---------------------------|:--------------|:-------------------------|
+| Sharpe ratio | $\dfrac{\bar r_p - r_f}{\sigma_p}$ | Total volatility | The fund is your whole risky portfolio |
+| Treynor measure | $\dfrac{\bar r_p - r_f}{\beta_p}$ | Market beta only | The fund is one small piece of a large diversified portfolio |
+| CAPM alpha | $\bar r_p - \left[r_f + \beta_p(\bar r_m - r_f)\right]$ | Market beta | You ask whether the fund beat the SML; it is the CAPM regression intercept |
+| Three- or four-factor alpha | Intercept from regressing excess returns on MKT, SMB, HML (plus momentum for Carhart) | Factor exposures | You want to avoid paying active fees for factor tilts you could buy cheaply (slide 24) |
+| Information ratio | $\dfrac{\alpha_p}{\sigma(\varepsilon_p)}$ | Idiosyncratic risk | You are deciding how much a fund adds to an index position |
+
+The slides give the definitions; the last column follows BKM chapter 24, the Week 6 reading. Drill D7 has two funds whose ranking flips with the measure.
+
+The evidence (slide 29): the average active mutual fund underperforms after fees, some managers do outperform, and it is hard to tell in advance which ones will. W5a gives three accounts of why active funds survive anyway. Berk and Green (2004, slide 26) argue that when a manager's skill is known, money flows in until decreasing returns to scale erode the alpha and the manager collects the rest through fees, so investors earn zero alpha net of fees. Garleanu and Pedersen (2018, slide 27) argue that when finding a skilled manager takes research, inflows leave the alpha intact and the manager shares the profits with investors who did the searching ("efficiently inefficient" markets). Gennaioli, Shleifer, and Vishny (2015, slide 28) describe managers as money doctors: investors pay for the comfort of handing their savings to a trusted professional.
+
+When a question gives only average excess returns and volatilities, as First-half Q9 does (10% and 25% against 12% and 32%, Sharpe ratios of 0.40 and 0.375), say what is missing: each fund's beta and alpha, and how it co-moves with what you already hold. A short track record also mixes skill with luck, and the question to ask is whether the performance will persist after fees (Summary slide 13).
+
+# Fixed income (Weeks 7 and 8)
+
+W7 slide 60 lists what to know: calculating prices, understanding the yield, computing forward rates and telling them apart from spot rates, the expectations hypothesis, and duration and interest rate risk.
+
+## Discount factors, spot rates, and bond prices
+
+A zero that pays \$100 at date $t$ and costs $P_t$ gives a discount factor and a spot rate:
+
+$$d_t = \frac{P_t}{100}, \qquad r_t = \left(\frac{100}{P_t}\right)^{1/t} - 1 .$$
+
+Any riskless cash flows are priced by $P = \sum_t d_t C_t$ (W7 slide 17). Work with the discount factors directly, since that is exact and takes fewer keystrokes than converting to rates and back. TA5's quarterly-coupon bond comes out at \$91.09 through rates rounded to four decimals, and at exactly \$91.10 through discount factors: $0.98(2.5) + 0.94(2.5) + 0.90(2.5) + 0.82(102.5) = 91.10$.
+
+A coupon bond trades at a premium when its coupon rate exceeds its yield, at par when the two are equal, and at a discount when the coupon is lower (TA5 slide 17). To check a quoted price, as in Final Q4(a), price the bond off the zeros: $0.98(30) + 0.96(30) + 0.90(1{,}030) = 985.20$, so a \$1,000 quote is wrong.
+
+Once the shorter discount factors are known, a coupon bond gives you the next one (Final Q8). From $83.5 = 10 d_1 + 110 d_2$ with $d_1 = 0.85$, $d_2 = 75/110 = 0.6818$ and $r_2 = 21.11\%$.
+
+## Yield to maturity
+
+The yield to maturity is the single rate that reproduces the price when it discounts every cash flow. For a zero it equals the spot rate, and for a par bond it equals the coupon rate. It is also the return you earn if you hold to maturity and reinvest every coupon at $y$ (TA5 slide 15).
+
+W7 slide 20 says you will not be asked to compute a yield, though you may be asked to verify one. Discount every cash flow at the candidate $y$ and compare with the price. If your number comes out above the market price, the true yield is higher than the candidate. The slide's own example works this way: at 3% the 5-year 8% bond is worth \$1,228.99, above its \$1,217.35 price, so its yield is above 3%.
+
+## Forward rates and forward loans
+
+The forward rate $f_{j-1,j}$ is the rate you can lock in today for lending from date $j-1$ to date $j$:
+
+$$1 + f_{j-1,j} = \frac{(1+r_j)^j}{(1+r_{j-1})^{j-1}} = \frac{P_{j-1}}{P_j}, \qquad (1+f_{i,j})^{\,j-i} = \frac{(1+r_j)^j}{(1+r_i)^i}.$$
+
+Long spot rates are compounded averages of today's 1-year rate and the forwards, $(1+r_j)^j = (1+r_1)(1+f_{1,2})\cdots(1+f_{j-1,j})$ (W7 slide 31). With $r_1 = 5\%$ and $r_2 = 6\%$, $f_{1,2} = 1.06^2/1.05 - 1 = 7.01\%$ (slide 30).
+
+To lend $N$ forward from year 1 to year 2 (Final Q4(c) and Q5(a)):
+
+1. Buy 1-year zeros with face value $N$. They cost $N d_1$ today and pay $N$ at year 1, which you lend to the customer.
+2. Pay for them by shorting 2-year zeros worth $N d_1$ today. Their face value is $N d_1/d_2 = N(1 + f_{1,2})$, which you owe at year 2 and cover with the customer's repayment.
+
+The net cost today is zero. If the customer pays a rate $k$ above $f_{1,2}$, you keep $N(k - f_{1,2})$ at year 2. In Final Q5(a), $f_{1,2} = 3.01\%$ and the customer pays 7% on \$100 million, so you keep \$3.99 million at year 2, worth \$3.69 million today. To borrow forward, reverse both legs.
+
+When a quoted forward rate differs from the implied one, borrow forward at the lower of the two rates and lend forward at the higher. On W7 slides 32 and 33 the implied $f_{3,4}$ is 8.51% and the quote is 8.0%. Borrow \$100 million forward at 8% (receive it at year 3, owe \$108 million at year 4), short 3-year zeros with \$100 million of face value (bringing in \$82.78 million today), and buy 4-year zeros with \$108 million of face value (costing \$82.39 million). You keep \$0.39 million today.
+
+## The expectations hypothesis and the shape of the curve
+
+The pure expectations hypothesis says forward rates equal expected future spot rates; for example, $f_{1,2}$ is the expected 1-year rate one year from now. An upward-sloping curve then means rates are expected to rise (W7 slides 34 and 35). The slope can also come from a liquidity premium, since investors want extra pay for tying money up longer, so that $f = E[\text{future spot}] + \text{premium}$; from a term premium, since long bonds carry more inflation and real-rate risk (slide 41); or from segmentation, with different investors in different maturities.
+
+The evidence is mixed. Curves sloped upward on average for 40 years while rates fell, but since 1990 steep curves have predicted rising rates and flat curves falling ones (slide 35). Inverted curves have preceded recessions, which could reflect expectations, a causal effect, or chance (slide 40).
+
+Under the expectations hypothesis every bond's expected one-year return equals today's 1-year spot rate. That gives a check on questions like TA6 Q4 and PSet 5 Q4(c): discount the remaining cash flows at the forward rates to get the expected price a year from now, add the coupon, and the expected return should come out at $r_1$ (drill D15).
+
+## Holding-period returns
+
+$$\text{HPR} = \frac{P_1 + C_1}{P_0} - 1,$$
+
+where $P_1$ is priced off the date-1 curve using the bond's remaining maturities. A 3-year bond bought today is a 2-year bond next year. In Final Q5(c) the new curve is 6%, 7%, and 8%, and the remaining cash flows are discounted at 6% and 7%: $P_1 = 50/1.06 + 1{,}050/1.07^2 = 964.28$, so the return is $(964.28 + 50)/927.37 - 1 = 9.37\%$. Discounting at 7% and 8% would give \$946.93 and 7.50%. TA5 Q1 is the same calculation: \$77.40 at a 12% yield, \$88.48 a year later at 10%, a 24.65% return.
+
+## Duration and price sensitivity
+
+Duration is the present-value-weighted average time to a bond's cash flows, with present values computed at the yield to maturity (W7 slide 45):
+
+$$D = \sum_{t=1}^{T} t \cdot \frac{C_t/(1+y)^t}{P}, \qquad \Delta P \approx -\frac{D}{1+y}\, P\, \Delta y .$$
+
+A zero's duration equals its maturity, and a portfolio's duration is the value-weighted average of its bonds' durations. Duration falls when the coupon rises or the yield rises, because both shift present value toward early payments (slide 53), and it generally rises with maturity. The price formula is a straight-line approximation for a parallel shift in yields.
+
+W7 slide 52 is a worked check: a 3-year 2% note priced off spot rates of 1%, 1.3%, and 1.5% costs \$1,014.74, has $y = 1.4939\%$ and $D = 2.942$, and loses about \$29.41 ($2.942/1.0149 \times 1{,}014.74 \times 0.01$) if its yield rises one percentage point. TA6 Q1 runs the formula backward: a \$23 change on a \$1,000 par 12% bond for 50 basis points implies $D = 23 \times 1.12/(1{,}000 \times 0.005) = 5.15$.
+
+## Hedging and immunization
+
+Two setups look alike and use different conditions.
+
+Hedging a position you already own means offsetting its dollar duration, $D \times P$. Choose the hedge so that $D_{\text{old}}P_{\text{old}} + D_{\text{new}}P_{\text{new}} = 0$, which gives $P_{\text{new}} = -P_{\text{old}}\,D_{\text{old}}/D_{\text{new}}$ (W7 slides 54 to 57). With \$91,575 of 5-year 4% bonds ($D = 4.611$) hedged with 10-year zeros, $P_{\text{new}} = -91{,}575 \times 4.611/10 = -42{,}222$: sell \$42,222 of zeros, which is 75.6 zeros at \$558.39. A one-point rise then costs the bonds \$3,983.18 and earns the short position the same amount.
+
+Funding a liability means matching two things, $PV(\text{assets}) = PV(\text{liabilities})$ and $D_{\text{assets}} = D_{\text{liabilities}}$. With two bonds of durations $D_1$ and $D_2$, put weight $w$ on the first, where
+
+$$w D_1 + (1-w) D_2 = D_L \quad\Longrightarrow\quad w = \frac{D_2 - D_L}{D_2 - D_1}.$$
+
+In both setups the requirement is equal dollar duration. Matching durations is enough only once the present values are equal, which the funding setup guarantees and the hedging setup does not.
+
+Final Q6 puts $2/3$ in the 2-year zero and $1/3$ in the 8-year zero, Final Q9 puts 62.5% in the 2-year zero, and TA6 Q3 puts 55% in a 5-year zero next to a 3-year coupon bond with $D = 2.777$. With a single zero (Final Q7, TA6 Q2), buy a zero whose maturity equals the liabilities' duration and whose price equals their present value; TA6 Q2 gives 1.58 years and \$106.43 million.
+
+Immunization holds only for small parallel shifts and only at one moment (TA5 slide 20). Durations drift as time passes and rates move, so the hedge needs rebalancing. W7 slides 58 and 59 apply this to banks, whose assets have longer durations than their deposits (SVB in 2022 and 2023), and to pension funds, whose liabilities have longer durations than their assets. Final Q1(c) is the household version: someone buying a house in five years should hold a 5-year zero or a bond portfolio with duration 5, because a 10-year zero would have to be sold at an unknown price in year 5.
+
+## Convexity
+
+Bond prices are convex in yields, and the duration formula ignores that curvature. When assets and liabilities have the same present value and duration, the side whose cash flows are spread out (a barbell) is more convex than the side whose cash flows are bunched together (a bullet). After any parallel shift, up or down, the barbell side ends up worth more.
+
+|  | Assets | Liabilities | Yields move to | Result |
+|:---------|:------------------|:------------------|:-------|:--------------------------|
+| Final Q6 | 2-year and 8-year zeros (barbell) | \$10M at year 4 (bullet) | 6% or 4% | Surplus of \$3,571 or \$3,687, valued at year 4 |
+| Final Q7 | One 7.20-year zero (bullet) | \$50M at years 5 and 10 (barbell) | 6% or 4% | Loss of \$0.018M or \$0.021M, valued today |
+
+A gain in both directions is the mark of convexity, and convexity is the cleaner way to explain Final Q6(b) than the reinvestment argument in the posted solution. Final Q7(b) also shows why precision matters, since the equity change is a small difference between large numbers: with the duration rounded to 7.20 years and the face value to \$99.26 million you get a loss of \$0.034 million, and the posted \$0.018 million needs the unrounded 7.1966 years and \$99.2643 million.
+
+# Forwards and futures (Week 8)
+
+## Contracts and payoffs
+
+A long forward commits you to buy the underlying at $F_0$ on date $T$, and the short commits to sell. At maturity the long receives $S_T - F_0$ and the short receives $F_0 - S_T$ (W8b slide 10). No money changes hands when the contract is written, and that condition pins down $F_0$ (slide 12). Futures are standardized, exchange traded, marked to market daily, and guaranteed by a clearinghouse; forwards are customized, traded over the counter, settled at maturity, and exposed to counterparty risk (W8b slide 8, TA6 slide 16). For pricing, the course treats futures as forwards (W9 slide 61).
+
+Hedgers take the side that offsets their exposure. A farmer selling a crop shorts futures, a company that will convert foreign earnings into dollars sells the foreign currency forward, and a bond portfolio can be hedged by shorting Treasury futures (W8a slide 27).
+
+## Cost-of-carry pricing
+
+A long forward has the same payoff as buying the asset today with borrowed money, paying the costs of holding it, and collecting its benefits. The two must cost the same:
+
+$$F_0 = S_0(1+r)^T + FV(\text{costs}) - FV(\text{benefits}) = \big[S_0 + PV(\text{costs}) - PV(\text{benefits})\big](1+r)^T .$$
+
+Costs are financing, storage, insurance, and transport. Benefits are dividends, coupons, and the convenience yield of having the physical commodity on hand. For a stock index with dividend yield $d$ over one period, $F_0 = S_0(1 + r - d)$ (W8b slide 23).
+
+Compound each cost or benefit from the date it is paid to $T$; one paid at $T$ enters as is. In the W8b oil example (slides 20 to 22), oil costs \$60, the rate is 1% a month, and storage costs \$3 every three months starting at month 3, so the 9-month futures price is
+
+$$F_0 = 60(1.01)^9 + 3(1.01)^6 + 3(1.01)^3 + 3 = 74.90 .$$
+
+Gold at \$343.10 with an 8-month rate of 5% a year gives $343.10 \times 1.05^{8/12} = 354.44$, and the quoted \$354.60 is higher because storage is a cost the formula left out (slide 16). PS7 Q1 sets an option's strike equal to the 1-year futures price, $F_0 = 1.1 \times 50 = 55$.
+
+## Arbitrage when the quote is off
+
+If the market forward price is above the cost-of-carry value, do a cash-and-carry: borrow, buy the asset, pay its costs, short the forward, and deliver at $T$. You keep the difference between the two prices at $T$.
+
+If the market forward price is below fair value, reverse it: short the asset, invest the proceeds, go long the forward, take delivery at $T$, and return the asset. A short seller owes any dividends, which is why dividends lower the fair forward price.
+
+In Final Q1(a) the stock is \$44 and the 1-year forward is \$42, with no dividends. The fair forward is $44(1+r)$, above \$44, so the \$42 quote is too low whatever the market expects. Short the stock at \$44 and invest the proceeds; in a year, buy the stock through the forward at \$42 and close the short. You keep $44(1+r) - 42$ at $T$, or $44 - 42/(1+r)$ in today's money. A forward below spot can be fair only if the benefits of holding the asset (dividends, a convenience yield) exceed the financing cost.
+
+## What the forward price ignores
+
+The expected future spot price, beta, volatility, alpha, and analyst forecasts do not enter $F_0$, because expectations about the asset are already in $S_0$. That is the whole argument in Final Q1(b): Merck and Disney both trade at \$37 with no dividends in the next month, so both one-month forwards are $37(1+r)$, however different their risks and alphas.
+
+# Options (Weeks 8 and 9)
+
+## Payoffs, profits, and common positions
+
+A call gives the right to buy at the strike $K$, and a put the right to sell at $K$. The buyer pays a premium up front, which a forward never requires, and the writer collects it in exchange for the obligation (W8c slides 4 and 5). At expiration
+
+$$C_T = \max(S_T - K,\ 0), \qquad P_T = \max(K - S_T,\ 0),$$
+
+and the writer's payoff is the negative of these. Profit is payoff minus the premium paid; the course examples ignore interest on the premium (TA6 Q6). A call is in the money when $S > K$ and a put when $S < K$. A listed contract covers 100 shares (TA6 Q6, Final Q8).
+
+![Payoff (solid) and profit (dashed) at expiration. The stock panels subtract the \$100 purchase price, so the protective put has the shape of a long call and the covered call the shape of a short put, as put-call parity says they should.](payoff_diagrams.png){width=100%}
+
+TA6 Q6 is a bull call spread: long the \$100 call at \$5, short the \$105 call at \$3, with the stock at \$103 at expiration. The payoff is \$3 per share and the net premium \$2, so the profit is \$1 per share, or \$100 per contract. A straddle, a call and a put at the same strike, pays off when the stock moves far in either direction, so it is a bet on volatility.
+
+## American options and early exercise
+
+American options can be exercised any time up to expiration and European options only at expiration, so an American option is worth at least as much as its European twin (W8c slides 15 and 16). An American call on a stock that pays no dividends is never exercised early: exercising pays $S - K$, the call is always worth more than that, and you would sell it instead, so its price equals the European call's (PS7 Q4, W8c slide 42). A dividend can make early exercise optimal just before the stock goes ex-dividend. In the W8c IBM example with a \$5 dividend (slides 43 to 45), exercising at the up node pays \$14 against \$13.14 for keeping the option alive, and the call is worth \$10 today. An American put can be worth exercising early even without dividends, because deep in the money, taking $K$ now and earning interest on it beats waiting (drill D10).
+
+## Put-call parity
+
+For European options on the same stock with the same strike and maturity, and no dividends (W8c slides 11 to 14):
+
+$$C_0 + \frac{K}{(1+r)^T} = S_0 + P_0 .$$
+
+Rearranged, it gives the synthetic positions. A call is $S + P - PV(K)$ (buy the stock and the put, borrow the present value of the strike), a put is $C - S + PV(K)$, the stock is $C - P + PV(K)$, and a riskless bond paying $K$ is $S + P - C$. Use the rate as the question compounds it: at 12% a year compounded monthly over 8 months, $PV(100) = 100/1.01^8$, and the W8c slide 14 call is worth $110 + 5 - 100/1.01^8 = 22.65$.
+
+Final Q8 uses parity to price a call nobody trades. The bootstrapped 2-year discount factor is 0.6818, so $C = 50 + 5 - 48(0.6818) = 22.27$ per share, or \$2,227 for 100 shares. A customer offering \$2,000 is asking you to sell below the cost of replicating the call, so decline. The research department's view changes nothing, because the price comes from arbitrage. Section 9.2 shows how to write up a parity arbitrage.
+
+## One-period binomial pricing
+
+Replicate the option with $\Delta$ shares and $B$ dollars in the riskless bond (W8c slides 22 to 26):
+
+$$\Delta = \frac{C_u - C_d}{S_u - S_d}, \qquad B = \frac{C_u - \Delta S_u}{1+r}, \qquad C_0 = \Delta S_0 + B .$$
+
+A negative $B$ means borrowing. For a call, $\Delta$ is between 0 and 1 and $B \le 0$, so a call is a levered long position in the stock (W9 slide 16). For a put, $\Delta$ is between $-1$ and 0 and $B \ge 0$, which is short stock plus lending.
+
+Risk-neutral pricing gives the same number faster (W8c slides 29 to 32):
+
+$$\pi = \frac{S_0(1+r) - S_d}{S_u - S_d}, \qquad C_0 = \frac{\pi C_u + (1-\pi) C_d}{1+r} .$$
+
+$\pi$ is not the real probability, and the real probability never enters, which is why the 90% chance of a decline in Final Q3 and the 90% chance of \$75 in PS7 Q3 are distractions. A valid $\pi$ lies between 0 and 1, which requires $S_d < S_0(1+r) < S_u$; otherwise the stock and the bond alone offer an arbitrage. The W8c IBM example makes a quick self-test: \$90 moving to \$99 or \$72 with $r = 5\%$ and $K = 95$ gives $\Delta = 0.148$, $B = -10.16$, $C_0 = 3.16$, and $\pi = 0.833$.
+
+When the market price differs from the model price, trade against the replicating portfolio. If the option is too expensive, write it and buy the replicating portfolio (PS7 Q3(c), Final Q10(b)). If it is too cheap, buy it and sell the replicating portfolio (Final Q3(b)). A put's $\Delta$ is negative, so buying its replicating portfolio means shorting $|\Delta|$ shares and lending $B$, and selling it means buying $|\Delta|$ shares and borrowing $B$. In Final Q3(b) the put costs \$2 against a value of \$5.55: buy it, buy 0.3725 shares, borrow \$20.45, take in \$3.55 today, and rebalance at the next node.
+
+## Multi-period trees
+
+Build the stock tree forward, compute payoffs at the last date, then work backward one node at a time with the same $\pi$, which stays constant when $u$, $d$, and $r$ do (W8c slides 35 to 41). For a European option over two periods the backward steps collapse to
+
+$$C_0 = \frac{\pi^2 C_{uu} + 2\pi(1-\pi) C_{ud} + (1-\pi)^2 C_{dd}}{(1+r)^2} .$$
+
+The W8c two-period IBM call (up or down 10% each period, $r = 5\%$, $K = 85$) has $\pi = 0.75$ and is worth \$13.59. Its replicating portfolio changes at every node, from $\Delta_0 = 0.84$ to $\Delta_u = 1$ or $\Delta_d = 0.253$ (W9 slide 34). That rebalancing is delta hedging, and it fed the GameStop squeeze (W9 slides 39 to 43): dealers who had sold calls bought stock to hedge, then bought more as the price rose and their deltas grew.
+
+For an American option, value each node as the larger of exercising now and the continuation value. For a dividend, drop the stock price by the dividend at the ex-date before branching onward, as in the W8c IBM example. In Final Q3 an American put would be worth the same as the European one, since at the down node exercising pays $40 - 32 = 8$, below the continuation value of 8.94.
+
+## Black-Scholes: what you need
+
+W9 slide 62 says you do not need to know the Black-Scholes formula; you need its logic and the effect of the stock price and volatility on option prices. Black-Scholes prices European options, and American calls on stocks without dividends since those are never exercised early (slide 45), by the same replication argument as the binomial tree. Its inputs are $S_0$, $K$, $T$, $r_f$, and $\sigma$, and the expected return is not among them. A call's delta is $N(d_1)$, between 0 and 1, the number of shares in the replicating portfolio. On slide 49 an at-the-money call worth \$9.97 has $\Delta = 0.574$, so a \$1 rise in the stock to \$101 lifts it to about \$10.54.
+
+| An increase in | European call | European put |
+|:------------------------------|:-------------------------|:-------------------------|
+| Stock price $S_0$ (delta) | Rises; $\Delta$ between 0 and 1 | Falls; $\Delta$ between $-1$ and 0 |
+| Volatility $\sigma$ (vega) | Rises | Rises |
+| Maturity $T$ (theta, as the slide defines it) | Rises | Rises |
+| Interest rate $r_f$ (rho) | Rises | Falls |
+
+The table follows W9 slide 47. Volatility raises both prices because the holder keeps the upside while losses stop at zero, so a wider spread of outcomes raises the expected payoff. One textbook nuance: a deep in-the-money European put can be worth less at a longer maturity, because the strike arrives later. Raise it only if a statement claims something holds "always."
+
+# The first half in one pass (Weeks 1 to 5)
+
+Your midterm study guide has the long version. This section keeps the formulas and the traps that show up in the example questions.
+
+## Returns and present value
+
+The holding-period return is $(P_1 + D_1 - P_0)/P_0$, and expected return and variance come from probability-weighted states. A stock's price is the present value of its expected dividends; with constant growth, $P_0 = D_1/(r-g) = D_0(1+g)/(r-g)$. Prices move because expected cash flows change or the discount rate changes, through the riskless rate or the risk premium (Summary slide 2). Sample question 8 in the TA midterm review shows how much the premium matters: a \$3,000 perpetuity with $\beta = 0.8$ and $r_f = 6\%$ is worth \$35,714 at a 3% market premium and \$30,000 at 5%.
+
+## Portfolio math
+
+$$E(r_p) = w E(r_B) + (1-w)E(r_C), \qquad \sigma_p^2 = w^2\sigma_B^2 + (1-w)^2\sigma_C^2 + 2w(1-w)\rho_{BC}\sigma_B\sigma_C .$$
+
+Correlation divides covariance by the two standard deviations, $\rho = \text{cov}/(\sigma_B\sigma_C)$. Dividing by the variances is a common slip (drill D4).
+
+Mixing a risky portfolio $A$ with the riskless asset gives $E(r_p) = r_f + w[E(r_A) - r_f]$ and $\sigma_p = w\sigma_A$, a straight line (the CAL) whose slope is $A$'s Sharpe ratio. A weight above 1 means a negative position in the riskless asset, borrowing to lever up; in First-half Q4(b) you hold 202% in the MVE portfolio and $-102\%$ in T-bills. With the course's utility $U = E(r) - \gamma\sigma^2$, the best weight on $A$ is
+
+$$w^* = \frac{E(r_A) - r_f}{2\gamma\sigma_A^2},$$
+
+which was on the midterm sheet and is missing from the final one.
+
+By the separation principle, everyone holds the same mean-variance efficient (tangency) portfolio, the one with the highest Sharpe ratio, and risk aversion only sets how much goes into the riskless asset (Summary slide 3). The two-asset MVE weight is on the formula sheet.
+
+Diversification removes the risk specific to each stock and leaves the market-wide part (First-half Q5). A riskless portfolio of two risky assets needs $|\rho| = 1$; with $\rho = -1$ the weights are positive, $w_1 = \sigma_2/(\sigma_1 + \sigma_2)$. First-half Q2 builds one (20% and 80%) that earns 10% with no risk while T-bills pay 5%, an arbitrage. A 50/50 mix can be riskier than the safer stock alone: with $\sigma_1 = 0.1$, $\sigma_2 = 0.3$, and $\rho = 0$, the mix has $\sigma_p = 0.158$ (First-half Q1(g)).
+
+## CAPM
+
+If everyone runs mean-variance analysis with the same inputs, demand for risky assets is the tangency portfolio and supply is the market portfolio, so in equilibrium the market is the tangency portfolio (Summary slide 4). Then
+
+$$E(r_i) = r_f + \beta_i[E(r_m) - r_f], \qquad \beta_i = \frac{\text{cov}(r_i, r_m)}{\sigma_m^2} = \rho_{im}\frac{\sigma_i}{\sigma_m} .$$
+
+Total variance splits into $\sigma_i^2 = \beta_i^2\sigma_m^2 + \sigma_{\varepsilon_i}^2$, and the regression $R^2$ is $\beta_i^2\sigma_m^2/\sigma_i^2 = \rho_{im}^2$ (First-half Q7(b)). If idiosyncratic risks are uncorrelated across stocks, $\text{cov}(r_i, r_j) = \beta_i\beta_j\sigma_m^2$ (First-half Q13(b)). The efficient portfolio with a target volatility holds the market and the riskless asset with $w_m = \sigma_{\text{target}}/\sigma_m$ (First-half Q6(c), Q7(d)).
+
+Alpha is the gap between an asset's expected return and the SML. A positive alpha says to hold more than the market weight, though not everything, because concentrating adds idiosyncratic risk (Final Q2; First-half Q8, Q11, Q13(c)). Historical alphas are noisy estimates, which argues for a modest tilt (TA5 slide 10). A zero-beta portfolio should earn $r_f$, so Withit and Againstit earning 6% against a 5% riskless rate is a 1% alpha.
+
+## Multifactor models
+
+The Fama-French three-factor model adds size (SMB) and value (HML) to the market:
+
+$$E(r_i) - r_f = \alpha_i + \beta_{i,\text{MKT}}\lambda_{\text{MKT}} + \beta_{i,\text{SMB}}\lambda_{\text{SMB}} + \beta_{i,\text{HML}}\lambda_{\text{HML}},$$
+
+where each $\lambda$ is the factor's expected return. It explains the returns of small and value portfolios far better than the CAPM (PSet 4). An asset is worth adding only if its alpha relative to the factors you hold is nonzero (Summary slide 6). If a multifactor model describes returns better than the CAPM, the market portfolio is not mean-variance efficient, and a combination of factor portfolios beats it (First-half Q10). The unconstrained PSet 4 weights ($-126\%$ market, $-32\%$ small, $258\%$ value; W5a slide 20) show how hard that is to act on with estimated inputs. Whether the factors capture risk or mispricing is still debated (W5a slide 11). The five-factor model adds profitability (RMW) and investment (CMA).
+
+## Market efficiency
+
+Prices are weak-form efficient if they reflect all past prices, semi-strong if they also reflect all public information, and strong-form if they reflect private information too (W5b slide 7). Technical analysis fails under the weak form, fundamental analysis under the semi-strong form, and insider trading under the strong form, and in practice insider trading appears profitable. Grossman and Stiglitz point out that prices cannot be fully efficient, or nobody would pay for the research that makes them so.
+
+Shiller showed that prices move more than later dividends justify. That means expected returns vary over time, which fits rational, time-varying risk premia (Fama's reading) or irrational expectations, and the dividend-price ratio predicts returns (Cochrane). Because a test of efficiency is also a test of a model of expected returns, a rejection cannot say which one failed; this is the joint hypothesis problem (W5b slide 32).
+
+Value stocks earn more than growth stocks, which is risk on the rational view and overreaction to growth on the behavioral view (Lakonishok, Shleifer, and Vishny). Winners over the past 3 to 12 months keep winning, read as underreaction, while winners over 3 to 5 years later lag (W5b slides 35 to 40; TA midterm review sample question 3). Limits to arbitrage, such as noise-trader risk and funding constraints, let mispricing persist (W5b slide 41), and Samuelson called markets micro efficient and macro inefficient.
+
+The DFA case belongs here. DFA's funds capture the size and value premia, and its trading desk earns extra by supplying liquidity: it buys blocks at a discount from sellers who need to trade quickly and screens out sellers who may be trading on private information. DFA does not claim to have private information of its own.
+
+# Formulas the final sheet leaves out
+
+| Formula | Used in |
+|:------------------------------------------------|:--------------------------|
+| $\rho = \text{cov}/(\sigma_1\sigma_2)$ | Correlation from covariance (D4) |
+| $w_1 = \sigma_2/(\sigma_1 + \sigma_2)$ when $\rho = -1$ | Riskless two-stock portfolio (First-half Q2) |
+| $w^* = [E(r_A) - r_f]/(2\gamma\sigma_A^2)$ with $U = E(r) - \gamma\sigma^2$ | Optimal risky share (D11) |
+| $w = [E_{\text{target}} - r_f]/[E(r_A) - r_f]$, or $w = \sigma_{\text{target}}/\sigma_A$ | Hitting a target on the CAL (First-half Q3, Q6(c), Q7(d), Q12(b)) |
+| $\beta = \rho\,\sigma_i/\sigma_m$ and $R^2 = \beta^2\sigma_m^2/\sigma_i^2 = \rho^2$ | CAPM from correlations (First-half Q6, Q7, Q13) |
+| $\text{cov}(r_i, r_j) = \beta_i\beta_j\sigma_m^2$ | Single-index covariance (First-half Q13(b)) |
+| Treynor $(\bar r - r_f)/\beta$, information ratio $\alpha/\sigma(\varepsilon)$, CAPM alpha | Performance evaluation (D7) |
+| $\text{HPR} = (P_1 + C_1)/P_0 - 1$ | Bond returns (Final Q5(c), D2) |
+| $(1+f_{i,j})^{j-i} = (1+r_j)^j/(1+r_i)^i$ | Multi-year forward rates |
+| $D_{\text{zero}} = T$; portfolio duration is the value-weighted average | Immunization weights |
+| $P_{\text{new}} = -P_{\text{old}}D_{\text{old}}/D_{\text{new}}$ | Dollar-duration hedge (D5) |
+| $PV_A = PV_L$, $D_A = D_L$, and $w = (D_2 - D_L)/(D_2 - D_1)$ | Funding a liability (Final Q6, Q7, Q9) |
+| $F_0 = S_0(1 + r - d)$ | Index futures over one period |
+| $C_T = \max(S_T - K, 0)$, $P_T = \max(K - S_T, 0)$, $\text{profit} = \text{payoff} - \text{premium}$ | Payoff and profit diagrams |
+| $C_0 \ge S_0 - K/(1+r)^T > S_0 - K$ with no dividends | Why an American call is never exercised early |
+| Two-period closed form (section 6.5) | European options on a two-step tree |
+
+# Exam technique
+
+## True/false patterns
+
+| Statement | Verdict and the reason to write | Source |
+|:------------------------------|:----------------------------------------|:----------|
+| The forward is below spot because the market expects a fall, so there is no arbitrage. | False. With no dividends $F_0 = S_0(1+r)^T$; short spot, invest, and go long the forward. | Final Q1(a) |
+| A riskier stock (higher beta, more volatile, negative alpha) has a lower forward price. | False. Both forwards are $S_0(1+r)^T$, since risk is already in $S_0$. | Final Q1(b) |
+| To fund a purchase in 5 years, any bond maturing in 5 years or later will do. | False. A longer bond must be sold at an unknown price; match duration with a 5-year zero or a portfolio with $D = 5$. | Final Q1(c) |
+| Real probabilities, expected returns, or a favorable research view change an option's no-arbitrage price. | False. Replication uses only prices of the stock and the bond. | Final Q3, Q8(c); PS7 Q3; TA6 Q7 |
+| Never exercise an American option early. | True only for calls on stocks without dividends. Puts, and calls just before a dividend, can be worth exercising. | W8c slides 15 and 16 |
+| An immunized position is protected against any change in rates. | False. It covers small parallel shifts at one moment; convexity and drift call for rebalancing. | TA5 slide 20; Final Q6, Q7 |
+| An upward-sloping yield curve means rates will rise. | Only under the pure expectations hypothesis; liquidity and term premia also tilt the curve up. | W7 slides 34, 35, 41 |
+| Two securities with the same $\sigma$ have the same expected return. | False. Beta sets expected return, and diversifiable risk earns nothing. | First-half Q1(b) |
+| $\beta = 1$ means perfect correlation with the market, or perfect correlation means the market's expected return. | False both ways, since $\beta = \rho\,\sigma_i/\sigma_m$. | First-half Q1(a), (e) |
+| Negatively correlated assets admit a zero-variance portfolio. | False unless $\rho = -1$. | First-half Q1(f) |
+| A 50/50 mix of two imperfectly correlated stocks is less risky than either one. | False. With $\sigma$ of 0.1 and 0.3 and $\rho = 0$, the mix has $\sigma_p = 0.158 > 0.1$. | First-half Q1(g) |
+| Seasonal sales mean seasonal stock returns. | False. Predictable sales are already in the price. | First-half Q1(c) |
+| Small stocks regressed on the S&P 500 show a significantly negative intercept, so the S&P 500 is not mean-variance efficient. | True. Against an efficient (tangency) portfolio every intercept is zero. | First-half Q1(d) |
+| A portfolio with a higher expected return than the market contradicts the CAPM. | False. Any portfolio with $\beta > 1$ should earn more. | TA5 T/F 2 |
+| Combining two risky assets with equal variance always lowers variance. | False. With $\rho = 1$ the variance is unchanged, and short positions can raise it. | TA5 T/F 1 |
+| In the three-factor model, more volatile assets have higher expected returns. | False. Factor betas set expected returns. | TA5 T/F 3 |
+| You can always mix $r_f$ with asset B to match C's volatility at a higher return. | False. Only if B has the higher Sharpe ratio. | TA5 T/F 4 |
+| If cash flows cannot explain price moves, markets are inefficient. | Not necessarily. Discount rates can vary, and the joint hypothesis problem blocks a clean test. | TA5 T/F 5; W5b slide 32 |
+| Half of all pension funds beat the market each year, so markets are inefficient. | False. That is what efficiency predicts. | TA midterm review Q1(a) |
+| The fund with the higher Sharpe ratio is the better addition to my portfolio. | Not necessarily. Its contribution depends on its alpha and its correlation with what you already hold. | First-half Q9; section 3 |
+
+## Writing up an arbitrage
+
+Questions such as Final Q3(b), Q5(a), and Q10(b) and (c) ask what you would do in detail. A full answer has four parts:
+
+1. State the fair value and which side is mispriced, with the number.
+2. Buy what is cheap and sell what is expensive; one side may be a replicating portfolio.
+3. Show a cash-flow table: positive today, and zero or positive at every later date and in every state.
+4. Say that the trade scales up, and in a multi-period tree, that you rebalance at each node.
+
+Final Q10(c), where the put trades at \$8 and parity values it at \$10.29:
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+| Position | Today | $S_T = 65$ | $S_T = 45$ |
+|:---------------------------|---------:|---------:|---------:|
+| Buy the put ($K = 60$) | $-8.00$ | 0 | 15 |
+| Sell the call ($K = 60$) | 1.47 | $-5$ | 0 |
+| Buy one share | $-50.00$ | 65 | 45 |
+| Borrow $60/1.02$ | 58.82 | $-60$ | $-60$ |
+| Net | 2.29 | 0 | 0 |
+
+## Calculator habits
+
+Keep unrounded intermediate values in the calculator's memory and round only the final answer. Rounding mid-problem is where the posted solutions slip: Final Q3 reports \$5.51 instead of \$5.55 after rounding $\Delta$ to $-0.37$, First-half Q12 reports 9.74% instead of 9.57% after rounding $\sigma_p$ to 13%, and Final Q7's equity change doubles when the duration is rounded to 7.20. Fractional powers such as $1.05^{7.2}$ or $1.05^{8/12}$ go through the $x^y$ key.
+
+Before moving on, check that $\pi$ lies between 0 and 1, that a call's $\Delta$ lies between 0 and 1 and a put's between $-1$ and 0, that $F_0 > S_0$ when holding the asset has no benefits, that a coupon bond's duration is below its maturity, that portfolio weights sum to 1 (a negative riskless weight means borrowing), and that any correlation lies between $-1$ and 1.
+
+## The uncle question
+
+Final Q11 and First-half Q14 ask how to move an uncle out of T-bills while his friends push stock tips. The posted outlines look for these points, which fit in a paragraph: move part of the savings into stocks to earn the equity premium; hold a diversified index fund and skip the tips, because markets are close to efficient and the average active fund underperforms after fees; size the stock position to his tolerance for risk along the CAL (the $w^*$ formula above), showing him hypothetical good and bad years before he commits; match safe assets to dated goals by duration, since T-bills carry reinvestment risk and long bonds carry price risk; and, if you like, tilt toward small or value stocks, explained either as compensation for risk or as mispricing that limits to arbitrage let persist. The question asks you to say clearly what you advise, so end with a concrete split between an index fund and duration-matched bonds, tied to his horizon and his tolerance for losses.
+
+# Errors in the course materials
+
+| Where | What it says | Correct version |
+|:------------------|:-----------------------------|:-----------------------------------|
+| Final formula sheet (Dec 1, 2026), forwards line | $F_0 = S_0(1+r)^T + FV(\text{costs}) = FV(\text{benefits})$ | $F_0 = S_0(1+r)^T + FV(\text{costs}) - FV(\text{benefits})$ |
+| 2023 formula sheet, duration line | $\%\Delta\text{Price} \approx -\frac{1}{1+y}\,\text{Dur} \times P \times \Delta y$ | With the $\times P$ it is the dollar change $\Delta P$, and the percentage change drops the $P$. Use the 2026 sheet. |
+| W9 slide 2 | $F_0 = S_0(1+r)^T + FV(\text{cost}) - PV(\text{benefit})$ | The benefit enters as $FV(\text{benefit})$ |
+| W9 slide 17 | $C_0 = \Delta S_0 - B$ | $C_0 = \Delta S_0 + B$ with $B < 0$ for borrowing, as on W8c slide 26 and the formula sheet. The slide's version works only if $B$ is the amount borrowed. |
+| W7 slide 32 | $f_{3,4} = (1.065)^4/(1.07)^3 - 1 = 8.5\%$ | $(1.07)^4/(1.065)^3 - 1 = 8.51\%$. The answer is right; the plugged rates are swapped and would give 5.01%. |
+| Final Q3 | $P_0 = 5.51$; calls the option "the call"; writes $25.6\Delta_u$ | $P_0 = 5.55$ with $r = 2\%$ (5.54 with $r = 1000/980 - 1$). The 5.51 comes from rounding $\Delta$ to $-0.37$ before solving for $D$. The option is a put, and the equation should use $\Delta_d$. |
+| Final Q4(b) | $f_2 = 2\%$ | $98/96 - 1 = 2.08\%$; the 204,167 bonds in part (c) already embed 2.08%. |
+| Final Q6(b) | Explains the surplus through reinvestment | Convexity: barbell assets against a bullet liability gain for any parallel shift, and a fall to 4% also leaves a surplus (\$3,687). |
+| Final Q7(b) | Equity falls by 0.018 | Right, but only with unrounded inputs (7.1966 years, \$99.2643M). The rounded 7.20 and \$99.26M give 0.034. |
+| Final Q10(a) | $\max\{0, 65 - 60\} = 15$ | 5, as the equations that follow use |
+| First-half Q12 | $\sigma_p = 0.13$, Sharpe ratio 0.35, final return 9.74% | $\sigma_p = 0.1268$, Sharpe ratio 0.363, tangency weight 1.124, return 9.57%. Even with their rounded inputs the last line is 9.70%. |
+| First-half Q7(d) | $w_m = 2$, 22% | $\sigma_p = 0.394$, $w_m = 1.97$, 21.7% |
+| First-half Q3 | Gives weights only | The question asks for dollars: \$555,556 in fund B and \$444,444 in T-bills ($\sigma_p = 12.1\%$), or \$917,663 and \$82,337 (expected return 13.26%) |
+| First-half Q6(d) | $\rho_{12} = -0.7$ | Impossible alongside $\rho_{1m} = 0.4$ and $\rho_{2m} = 0.7$, which allow $\rho_{12}$ only between $-0.37$ and 0.93. The method is still the one to learn. |
+| TA5 Q3 | \$91.09 | \$91.10 through discount factors; the gap comes from rounded rates |
+| Small rounding | Final Q5(c) 9%; Final Q10(b) 0.54; First-half Q4 \$14.544M and \$5.656M; First-half Q13 8.72% and 17.6% | 9.37%; 0.53; \$14.46M and \$5.73M, borrowing \$10.19M; 8.73% and 17.7% |
+
+# Where each example question lives
+
+| Question | Topic | Section |
+|:--------------------------|:----------------------------------------|:--------|
+| Final Q1(a), (b) | Forward below spot; forward price ignores risk | 5.3, 5.4 |
+| Final Q1(c) | Matching a 5-year goal | 4.7 |
+| Final Q2, First-half Q8 | Zero-beta portfolio with an alpha | 7.3 |
+| Final Q3 | Two-period binomial put and arbitrage | 6.4, 6.5 |
+| Final Q4 | Pricing off zeros, forward rate, forward loan | 4.1, 4.3 |
+| Final Q5 | Forward loan, coupon bond, holding-period return | 4.3, 4.5 |
+| Final Q6, Q7, Q9 | Immunization and convexity | 4.7, 4.8 |
+| Final Q8 | Bootstrapping and put-call parity | 4.1, 6.3 |
+| Final Q10 | One-period binomial, arbitrage, parity arbitrage | 6.4, 9.2 |
+| Final Q11, First-half Q14 | The uncle | 9.4 |
+| First-half Q1 | True/false on CAPM, diversification, efficiency | 9.1 |
+| First-half Q2, Q3, Q4, Q5, Q12 | Portfolio math, the CAL, MVE weights, leverage | 7.2 |
+| First-half Q6, Q7, Q11, Q13 | CAPM, $R^2$, efficient portfolios | 7.3 |
+| First-half Q9 | Comparing managers | 3 |
+| First-half Q10 | Multifactor models and the market | 7.4 |
+
+# Drills
+
+Work these on paper with the formula sheet and a calculator; the answers are in section 13.
+
+D1. A stock trades at \$80 and pays a \$2 dividend in six months. The riskless rate is 4% a year, compounded annually. Find the 1-year forward price. If the quoted forward is \$82.50, describe the arbitrage and its profit per share.
+
+D2. Spot rates today are 4%, 5%, and 6% for 1, 2, and 3 years. You buy a 3-year bond with a 6% annual coupon and \$1,000 face value. A year later, just after the first coupon, the spot curve is 5%, 6%, and 7%. Find today's price, next year's price, and your holding-period return.
+
+D3. A stock at \$60 will rise 25% or fall 20% over one period, the riskless rate is 5% per period, and analysts put a 70% probability on the rise. Price a one-period European put with $K = 60$ by replication and by risk-neutral pricing. The put trades at \$6; lay out the arbitrage and show that it nets zero in both states.
+
+D4. Two stocks have variances of 0.04 and 0.09 and a covariance of 0.012. What is their correlation?
+
+D5. You hold \$5 million of bonds with duration 6 and will hedge with 2-year zeros (face \$1,000) on a flat 5% curve. What position do you take, in dollars and in number of zeros?
+
+D6. A stock trades at \$40. One-year European options with strike \$42 trade at \$4.00 for the call and \$5.50 for the put, and $r = 5\%$. Is there an arbitrage? Show the cash flows.
+
+D7. Over the same period, $r_f = 3\%$ and the market averaged 10% with 18% volatility.
+
+| Fund | Average return | Volatility | Beta | Residual volatility |
+|:-----|-----:|-----:|-----:|-----:|
+| A | 15% | 30% | 1.4 | 18% |
+| B | 10.5% | 14% | 0.9 | 5% |
+
+Compute each fund's Sharpe ratio, Treynor measure, CAPM alpha, and information ratio. Which fund would you hold as your only risky asset, and which adds more to an index fund?
+
+D8. Corn costs \$800 a ton. Storage costs \$50 a quarter, paid at the end of each quarter, and the rate is 6% a year compounded monthly. Find the 1-year futures price. (TA6 slides 19 and 20 set this up but stop before the number.)
+
+D9. A 2-year bond with a 10% annual coupon and \$1,000 face value trades at \$1,035.67. (a) Verify that its yield is 8%. (b) Find its duration. (c) Estimate the price change if the yield rises to 8.5%. (d) Compute the exact change and explain the gap.
+
+D10. A stock at \$100 moves up 20% or down 20% each period, and $r = 5\%$ per period. Price a two-period put with $K = 110$, first as a European option and then as an American one.
+
+D11. The market's expected return is 11% with 16% volatility, and $r_f = 3\%$. (a) Build an efficient portfolio with a 15% expected return and give its volatility. (b) Find the optimal market weight for an investor with $U = E(r) - 2\sigma^2$.
+
+D12. One- and two-year zeros (face \$100) cost \$96.00 and \$91.00. A client offers to lend your firm \$10 million one year from now, repayable a year after that at 4.5%. Should you accept, and how do you lock in the gain?
+
+D13. You must pay \$20 million in 6 years. The curve is flat at 4%, and you can buy 3-year and 10-year zeros. Fund and immunize the liability. Then suppose yields jump to 5%, or fall to 3%, right after you trade. Do you end up with a surplus or a deficit, and why?
+
+D14. A fund owes \$30 million in 2 years and \$30 million in 8 years, and the curve is flat at 6%. Immunize it with a single zero. After a parallel shift in yields, does the fund's equity rise or fall?
+
+D15. One-, two-, and three-year zeros (face \$100) cost \$99.46, \$97.23, and \$90.50 (TA6 Q4, PSet 5 Q4). Price a 3-year bond with a 9% annual coupon and \$100 face value, find the forward rates, and find the bond's expected price one year from now under the expectations hypothesis.
+
+D16. True or false, with a reason:
+
+(a) An upward-sloping yield curve means the market expects rates to rise.
+(b) A 10-year zero-coupon Treasury is riskless for someone who needs the money in exactly 10 years.
+(c) Tesla calls cost more than Ford calls with the same moneyness, so Tesla must have the higher expected return.
+(d) An American put on a stock that pays no dividends is worth the same as the European put.
+(e) A fund with a significantly positive three-factor alpha is worth adding to a portfolio of the market, SMB, and HML.
+(f) \$1 million of bond A and \$3 million of bond B, both with duration 5 and yield 5%, lose the same dollar amount when yields rise one percentage point.
+
+# Drill answers
+
+D1. $F_0 = (80 - 2/1.04^{0.5})(1.04) = 81.16$, the same as $80(1.04) - 2(1.04)^{0.5}$. At \$82.50 the forward is too expensive. Borrow \$80, buy the share, and short the forward. Invest the \$2 dividend for the last six months, so it is worth \$2.04 at $T$. At $T$ deliver the share for \$82.50 and repay \$83.20, keeping $82.50 + 2.04 - 83.20 = 1.34$ per share.
+
+D2. $P_0 = 60/1.04 + 60/1.05^2 + 1{,}060/1.06^3 = 1{,}002.11$. Next year the bond has cash flows at 1 and 2 years left, so $P_1 = 60/1.05 + 1{,}060/1.06^2 = 1{,}000.54$ and the return is $(1{,}000.54 + 60)/1{,}002.11 - 1 = 5.83\%$. Discounting at the new 2- and 3-year rates instead gives \$982.45 and 4.03%, which uses the wrong maturities.
+
+D3. $S_u = 75$ and $S_d = 48$, so $P_u = 0$ and $P_d = 12$. $\Delta = (0 - 12)/(75 - 48) = -0.444$, $B = (0 + 0.444 \times 75)/1.05 = 31.75$, and $P_0 = -0.444 \times 60 + 31.75 = 5.08$. Risk-neutrally, $\pi = (63 - 48)/27 = 0.556$ and $P_0 = 0.444 \times 12/1.05 = 5.08$; the 70% is irrelevant. At \$6 the put is too expensive: write it (+6.00), short 0.444 shares (+26.67), and lend \$31.75, which leaves +0.92 today. At $S_T = 75$ the position pays $0 - 33.33 + 33.33 = 0$, and at $S_T = 48$ it pays $-12 - 21.33 + 33.33 = 0$.
+
+D4. $\rho = 0.012/(0.20 \times 0.30) = 0.20$. Dividing by the variances gives 3.33, which no correlation can be.
+
+D5. $P_{\text{new}} = -5\text{M} \times 6/2 = -15\text{M}$: short \$15 million of 2-year zeros, about 16,538 zeros at \$907.03 each. For a one-point rise, the bonds lose \$285,714 and the short gains \$285,714. Shorting only \$5 million of zeros would hedge a third of the exposure.
+
+D6. $PV(K) = 42/1.05 = 40$, so parity requires $C - P = S - PV(K) = 0$. In the market $C - P = -1.50$, so the call is cheap relative to the put. Buy the call ($-4.00$), sell the put (+5.50), short the stock (+40), and lend \$40, which leaves +1.50 today. If $S_T > 42$ you get $(S_T - 42) - S_T + 42 = 0$; if $S_T < 42$ you get $-(42 - S_T) - S_T + 42 = 0$.
+
+D7. Fund A: Sharpe 0.40, Treynor 8.57%, alpha $15 - (3 + 1.4 \times 7) = 2.2\%$, information ratio 0.12. Fund B: Sharpe 0.54, Treynor 8.33%, alpha 1.2%, information ratio 0.24. The market's Sharpe ratio is 0.39 and its Treynor measure 7%, so both funds plot above the SML. As your only risky holding, choose B for its Sharpe ratio. As an addition to an index fund, B again: it delivers twice the alpha per unit of diversifiable risk, while A's larger alpha comes with 18% residual volatility. As one small piece of a large diversified fund, the Treynor measure slightly favors A.
+
+D8. $F_0 = 800(1.005)^{12} + 50[(1.005)^9 + (1.005)^6 + (1.005)^3 + 1] = 849.34 + 204.57 = 1{,}053.91$.
+
+D9. (a) $100/1.08 + 1{,}100/1.08^2 = 92.59 + 943.07 = 1{,}035.67$, so yes. (b) $D = (1 \times 92.59 + 2 \times 943.07)/1{,}035.67 = 1.911$. (c) $\Delta P \approx -(1.911/1.08) \times 1{,}035.67 \times 0.005 = -9.16$. (d) At 8.5% the price is \$1,026.57, a drop of \$9.10. The straight-line estimate overstates the drop because the price-yield curve is convex.
+
+D10. $\pi = (1.05 - 0.8)/0.4 = 0.625$. At the end: \$144 pays 0, \$96 pays 14, and \$64 pays 46. At the up node (\$120), continuation is $(0.375 \times 14)/1.05 = 5.00$ and exercise is worth 0, so 5.00. At the down node (\$80), continuation is $(0.625 \times 14 + 0.375 \times 46)/1.05 = 24.76$ and exercise pays $110 - 80 = 30$, so you exercise. The American put is worth $(0.625 \times 5 + 0.375 \times 30)/1.05 = 13.69$, above the \$10 from exercising today. The European put is worth $(0.625 \times 5 + 0.375 \times 24.76)/1.05 = 11.82$.
+
+D11. (a) $w = (15 - 3)/(11 - 3) = 1.5$: put 150% in the market and borrow 50% at $r_f$, for $\sigma = 1.5 \times 16\% = 24\%$. (b) $w^* = 0.08/(2 \times 2 \times 0.0256) = 0.78$, so 78% in the market and 22% in T-bills, with an expected return of 9.25% and a volatility of 12.5%.
+
+D12. $f_{1,2} = 96/91 - 1 = 5.49\%$, so borrowing forward at 4.5% is cheap; accept. Lock in lending at 5.49% by shorting 1-year zeros with \$10 million of face value (bringing in \$9.6 million today) and spending the \$9.6 million on 2-year zeros (\$10.549 million of face value). At year 1 the client's \$10 million covers the short. At year 2 you collect \$10.549 million, repay \$10.45 million, and keep \$99,451, worth \$90,500 today.
+
+D13. $PV = 20\text{M}/1.04^6 = 15.806\text{M}$. From $3x + 10(1 - x) = 6$, $x = 4/7$, so put \$9.032 million in 3-year zeros and \$6.774 million in 10-year zeros. If yields jump to 5%, the assets are worth \$14.932 million against a liability worth \$14.924 million, a surplus of about \$8,175; at 3% the surplus is about \$9,413. The barbell of assets is more convex than the single liability, so you gain either way, as in Final Q6.
+
+D14. $PV = 30/1.06^2 + 30/1.06^8 = 26.70 + 18.82 = 45.52$ million and $D = (2 \times 26.70 + 8 \times 18.82)/45.52 = 4.48$ years, so buy a 4.48-year zero for \$45.52 million (face value \$59.10 million). Equity falls after any parallel shift, by about \$16,700 if yields rise to 7% and \$18,700 if they fall to 5%, because the liabilities are now the barbell, as in Final Q7.
+
+D15. Price: $9(0.9946) + 9(0.9723) + 109(0.9050) = 116.35$. Forwards: $f_{0,1} = 100/99.46 - 1 = 0.54\%$, $f_{1,2} = 99.46/97.23 - 1 = 2.29\%$, and $f_{2,3} = 97.23/90.50 - 1 = 7.44\%$. Expected price in one year: $9/1.0229 + 109/(1.0229 \times 1.0744)$, which equals $9(97.23/99.46) + 109(90.50/99.46) = 107.98$. Check: $(107.98 + 9)/116.35 - 1 = 0.54\%$, today's 1-year rate.
+
+D16. (a) False as stated. It holds under the pure expectations hypothesis, but a liquidity or term premium can tilt the curve up even when rates are expected to stay flat. (b) True in nominal terms: the payoff at year 10 is fixed and its duration matches the need, so price swings along the way do not matter, though inflation risk remains. (c) False. Option prices depend on volatility, not on expected returns; Tesla is more volatile. (d) False. Early exercise can be optimal for a deep in-the-money put (D10), so the American put can be worth more. (e) True as the course frames it, since an alpha that is nonzero relative to the factors you already hold improves your portfolio, provided it survives fees and is likely to persist. (f) False. The losses are about \$47,619 ($5/1.05 \times 1{,}000{,}000 \times 0.01$) and \$142,857; equal durations give equal dollar changes only for equal market values.
