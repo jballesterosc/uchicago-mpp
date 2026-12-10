@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>mp04_quiz_study_guide</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="MP04_quiz_study_guide_files/libs/clipboard/clipboard.min.js"></script>
+<script src="MP04_quiz_study_guide_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="MP04_quiz_study_guide_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="MP04_quiz_study_guide_files/libs/quarto-html/popper.min.js"></script>
+<script src="MP04_quiz_study_guide_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="MP04_quiz_study_guide_files/libs/quarto-html/anchor.min.js"></script>
+<link href="MP04_quiz_study_guide_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="MP04_quiz_study_guide_files/libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="MP04_quiz_study_guide_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="MP04_quiz_study_guide_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="MP04_quiz_study_guide_files/libs/bootstrap/bootstrap-917079515d91bccb85b543faf8aa8bb6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+
+
+
+<section id="mp04-quiz-study-guide-svms-imputation-and-measurement-error" class="level1">
+<h1>MP04 quiz study guide: SVMs, imputation, and measurement error</h1>
+<p>Quiz 8, Thursday December 10. It covers Mini-Project 4 and the SVM lecture (Lecture 9, ISL Ch. 9).</p>
+<section id="how-these-quizzes-are-graded" class="level2">
+<h2 class="anchored" data-anchor-id="how-these-quizzes-are-graded">How these quizzes are graded</h2>
+<p>The question types have repeated all quarter: find the bug in a code snippet, read a table or plot and say what it means or what to do next, rank or circle options, read code and give the numbers, and count how many models get fit.</p>
+<p>The rubric gives full credit for the right answer plus the reason. One without the other usually earns half, and naming the wrong problem earns zero even when the writing is good. Your own point losses on earlier quizzes came from four habits, so here are the rules that fix them:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Habit that cost points</th>
+<th>Rule for tomorrow</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Describing what code does when the question asked for numbers</td>
+<td>Underline what the question asks for (a number, a model, a next step) and give it in your first sentence.</td>
+</tr>
+<tr class="even">
+<td>A vague reason (“same seed”) instead of the mechanism</td>
+<td>Finish the sentence “this happens because ___” with the lecture’s word for it.</td>
+</tr>
+<tr class="odd">
+<td>Reporting a bug that wasn’t there</td>
+<td>Only report a bug you can point to on a specific line.</td>
+</tr>
+<tr class="even">
+<td>Extra sentences that turned out to be wrong</td>
+<td>If you aren’t sure a sentence is true, leave it out.</td>
+</tr>
+<tr class="odd">
+<td>Conclusions that were hedged or implied</td>
+<td>Write the conclusion as a full sentence, with the number.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="the-whole-project-in-one-paragraph" class="level2">
+<h2 class="anchored" data-anchor-id="the-whole-project-in-one-paragraph">The whole project in one paragraph</h2>
+<p>ELI5: we want to know if people with flexible jobs vote more, but no one in our data was asked both questions. So we teach a computer to guess “flexible job, yes or no” from age, sex, race, and education, using the people who were asked about work. Then we use that guess for the people who were asked about voting. The guesses are wrong about 14% of the time, and wrong guesses make the relationship look weaker than it is, so at the end we scale the estimate back up.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What you did</th>
+<th>What can go wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Clean</td>
+<td>Map targets to 0/1, one-hot encode, align columns</td>
+<td>Typos in <code>.map()</code> give NaN; mismatched columns crash <code>predict</code></td>
+</tr>
+<tr class="even">
+<td>2. Scale</td>
+<td>MinMax on <code>df_work</code>, then transform <code>df_vote</code></td>
+<td>Refitting the scaler on <code>df_vote</code> changes what each number means</td>
+</tr>
+<tr class="odd">
+<td>3. Tune</td>
+<td>5FCV over 4 C values and 4 kernels</td>
+<td>Picking the max error instead of the min; using accuracy as if it were error</td>
+</tr>
+<tr class="even">
+<td>4. Impute</td>
+<td><code>svm.predict(X_vote_s)</code></td>
+<td>Predicting on unscaled data</td>
+</tr>
+<tr class="odd">
+<td>5. Regress</td>
+<td>OLS of vote on <code>work_hat</code>, age, age², sex</td>
+<td>Reading the coefficient as a causal effect, or as “percent” instead of percentage points</td>
+</tr>
+<tr class="even">
+<td>6. Correct</td>
+<td>Divide β by M(a, b)</td>
+<td>Multiplying instead of dividing; using training error for b</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="data-types-and-one-hot-encoding" class="level2">
+<h2 class="anchored" data-anchor-id="data-types-and-one-hot-encoding">1. Data types and one-hot encoding</h2>
+<p><code>prtage</code> is the only numeric (<code>int64</code>) variable. Everything else is stored as text (<code>object</code>), so it is categorical.</p>
+<p>One-hot encoding turns one categorical column with k categories into k columns of 0s and 1s. <code>pd.get_dummies()</code> keeps all k by default (<code>drop_first=False</code>).</p>
+<p>The two datasets have to end up with the same columns in the same order, because the SVM learns one weight per column position. If <code>df_vote</code> has a category that <code>df_work</code> doesn’t, the fix is to add an all-zero column to the dataset that’s missing it. You found this in both directions: citizenship and one race category were missing from <code>df_vote</code>, and three race categories were missing from <code>df_work</code>.</p>
+<p>A subtle consequence: a column that is all zeros in the training data gives the model no information, so a linear SVM puts a weight of zero on it. People in <code>df_vote</code> from those three race groups get no race adjustment at all in their prediction.</p>
+<p>Why the SVM can keep all k dummies while OLS can’t: OLS with an intercept plus a dummy for every category has perfect multicollinearity (the dummies always add up to 1, the same as the intercept column), so the coefficients aren’t identified. That is the dummy variable trap. The SVM solves an optimization problem with the constraint Σβⱼ² = 1 and doesn’t invert X’X, so the extra column causes no error. In your regression you used one <code>male</code> dummy, which avoids the trap.</p>
+</section>
+<section id="scaling" class="level2">
+<h2 class="anchored" data-anchor-id="scaling">2. Scaling</h2>
+<p>MinMax scaling: x_scaled = (x − min) / (max − min), where min and max come from the training data only.</p>
+<p>Worked example with different numbers. Suppose training ages run from 20 to 80. A 62-year-old becomes (62 − 20) / 60 = 0.70. If a person in the new data is 85, they become (85 − 20) / 60 = 1.08. That is fine: transformed test values can fall outside [0, 1], and that is not a bug.</p>
+<p>Why scale before an SVM: the SVM chooses the hyperplane from distances between observations (the margin, and the inner products or distances inside the kernel). The constraint Σβⱼ² = 1 treats every predictor’s coefficient the same, so a predictor measured in big units, like age in years, would dominate the distance while the 0/1 dummies barely count. Scaling puts everything on the same range so each predictor can matter.</p>
+<p>Why fit the scaler on <code>df_work</code> only and <code>transform</code> <code>df_vote</code>: the model learned “0.5 means age 50.” If you refit the scaler on <code>df_vote</code>, 0.5 would mean a different age, and the model would be reading the wrong numbers.</p>
+</section>
+<section id="svm-concepts-from-lecture" class="level2">
+<h2 class="anchored" data-anchor-id="svm-concepts-from-lecture">3. SVM concepts from lecture</h2>
+<p>ELI5: draw a line (or a flat sheet, in more dimensions) that puts flexible workers on one side and non-flexible on the other, and make the empty strip around the line as wide as you can. That strip is the margin.</p>
+<p>A hyperplane in p dimensions is β₀ + β₁X₁ + … + βₚXₚ = 0. It’s a line when p = 2 and a plane when p = 3. You classify a point by the sign of f(x): positive is one class, negative is the other.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>What it does</th>
+<th>Problem it fixes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Maximal margin classifier</td>
+<td>Widest margin with no point allowed on the wrong side</td>
+<td>(Needs perfectly separable data)</td>
+</tr>
+<tr class="even">
+<td>Support vector classifier (soft margin)</td>
+<td>Lets some points violate the margin or hyperplane, controlled by C</td>
+<td>Non-separable data, noisy data, tiny margins</td>
+</tr>
+<tr class="odd">
+<td>Support vector machine</td>
+<td>SVC with a kernel, which gives non-linear boundaries</td>
+<td>Data where no straight boundary works</td>
+</tr>
+</tbody>
+</table>
+<section id="slack-variables-εᵢ" class="level3">
+<h3 class="anchored" data-anchor-id="slack-variables-εᵢ">Slack variables εᵢ</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Where observation i sits</th>
+<th>εᵢ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Correct side of the margin</td>
+<td>εᵢ = 0</td>
+</tr>
+<tr class="even">
+<td>Wrong side of the margin, correct side of the hyperplane</td>
+<td>0 &lt; εᵢ ≤ 1</td>
+</tr>
+<tr class="odd">
+<td>Wrong side of the hyperplane (misclassified)</td>
+<td>εᵢ &gt; 1</td>
+</tr>
+</tbody>
+</table>
+<p>Support vectors are the observations on the margin or on the wrong side of it. Only they affect the boundary, which is why the SVM is robust to points far from the hyperplane.</p>
+</section>
+<section id="the-c-trap-isl-and-sklearn-use-c-in-opposite-directions" class="level3">
+<h3 class="anchored" data-anchor-id="the-c-trap-isl-and-sklearn-use-c-in-opposite-directions">The C trap: ISL and sklearn use C in opposite directions</h3>
+<p>This is the most likely trick question.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>ISL’s C (a “budget” for violations)</th>
+<th>sklearn’s <code>C</code> (a “cost” per violation)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>No violations allowed</td>
+<td>C = 0</td>
+<td>C → ∞</td>
+</tr>
+<tr class="even">
+<td>Bigger C means</td>
+<td>More violations allowed, wider margin</td>
+<td>Fewer violations allowed, narrower margin</td>
+</tr>
+<tr class="odd">
+<td>More support vectors when C is</td>
+<td>Larger</td>
+<td>Smaller</td>
+</tr>
+<tr class="even">
+<td>Bias and variance as C grows</td>
+<td>More bias, less variance</td>
+<td>Less bias, more variance</td>
+</tr>
+<tr class="odd">
+<td>More regularization means</td>
+<td>Larger C</td>
+<td>Smaller C</td>
+</tr>
+</tbody>
+</table>
+<p>In your notebook you used sklearn, so “C = 5 and C = 10 tie, I keep the smaller C because it is more regularized” is the sklearn direction.</p>
+</section>
+<section id="kernels" class="level3">
+<h3 class="anchored" data-anchor-id="kernels">Kernels</h3>
+<p>A kernel K(xᵢ, xᵢ’) measures how similar two observations are. The boundary becomes f(x) = β₀ + Σ αᵢ K(x, xᵢ), summing only over the support vectors (αᵢ is zero for every other point). That is the kernel trick: you get a non-linear boundary without building all the polynomial terms, and you only estimate parameters for the support vectors.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Kernel</th>
+<th>Formula</th>
+<th>Shape</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Linear</td>
+<td>Σⱼ xᵢⱼ xᵢ’ⱼ (the dot product)</td>
+<td>Straight boundary; this is just the SVC</td>
+</tr>
+<tr class="even">
+<td>Polynomial</td>
+<td>(1 + Σⱼ xᵢⱼ xᵢ’ⱼ)ᵈ</td>
+<td>Curved; sklearn’s default degree is 3</td>
+</tr>
+<tr class="odd">
+<td>Radial (rbf)</td>
+<td>exp(−γ Σⱼ (xᵢⱼ − xᵢ’ⱼ)²)</td>
+<td>Very local; larger γ gives a wigglier boundary and more variance</td>
+</tr>
+</tbody>
+</table>
+<p>Worked example with x = (1, 0) and x’ = (0.5, 1): the dot product is 1(0.5) + 0(1) = 0.5. The polynomial kernel with d = 2 is (1 + 0.5)² = 2.25. The squared distance is 0.5² + 1² = 1.25, so the radial kernel with γ = 1 is e^(−1.25) ≈ 0.29.</p>
+</section>
+<section id="more-than-two-classes" class="level3">
+<h3 class="anchored" data-anchor-id="more-than-two-classes">More than two classes</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Number of SVMs for K classes</th>
+<th>How it classifies</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>One vs.&nbsp;all (OVA)</td>
+<td>K</td>
+<td>Class with the largest f̂ₖ(x)</td>
+</tr>
+<tr class="even">
+<td>One vs.&nbsp;one (OVO)</td>
+<td>K(K − 1)/2</td>
+<td>Class that wins the most pairwise votes</td>
+</tr>
+</tbody>
+</table>
+<p>With K = 4: OVA fits 4, OVO fits 6.</p>
+</section>
+<section id="svm-or-logistic-regression" class="level3">
+<h3 class="anchored" data-anchor-id="svm-or-logistic-regression">SVM or logistic regression?</h3>
+<p>From the lecture: when classes are nearly separable, SVM and LDA beat logit. When they aren’t, logit and SVM perform about the same. If you need probabilities, use logit, because an SVM gives a class and a distance, not a probability. For non-linear boundaries, SVMs are popular. Let cross-validation decide.</p>
+</section>
+</section>
+<section id="cross-validation-and-choosing-the-model" class="level2">
+<h2 class="anchored" data-anchor-id="cross-validation-and-choosing-the-model">4. Cross-validation and choosing the model</h2>
+<p>Counting fits: 4 values of C × 4 kernels = 16 models, and each one is fit 5 times in 5FCV, so the grid search fits 80 SVMs. Refitting the winner on all of <code>df_work</code> adds 1, for 81.</p>
+<p><code>cross_val_score(..., scoring="accuracy")</code> returns 5 accuracies, one per fold. The CV error rate is 1 − (mean of those accuracies). Pick the combination with the lowest error, which is <code>idxmin</code> on error or <code>idxmax</code> on accuracy.</p>
+<p>Training accuracy vs.&nbsp;CV accuracy: training accuracy (your 0.866) is measured on data the model already saw, so it’s optimistic. The CV accuracy (0.862) is measured on held-out folds, so it estimates performance on new people. A small gap between them means little overfitting.</p>
+<p>Naive baseline: the dumbest classifier predicts the majority class for everyone. In <code>df_work</code>, 60.6% are flexible, so predicting “flexible” for everyone has an error rate of 1 − 0.606 = 0.394. The SVM’s 0.138 is far better than that, which is the comparison a grader wants when you say an error rate is “good.”</p>
+<p>How to read your CV table:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>kernel</th>
+<th>C = 0.1</th>
+<th>C = 1</th>
+<th>C = 5</th>
+<th>C = 10</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>linear</td>
+<td>0.1390</td>
+<td>0.1390</td>
+<td>0.1384</td>
+<td>0.1384</td>
+</tr>
+<tr class="even">
+<td>poly</td>
+<td>0.1554</td>
+<td>0.1470</td>
+<td>0.1474</td>
+<td>0.1492</td>
+</tr>
+<tr class="odd">
+<td>rbf</td>
+<td>0.1606</td>
+<td>0.1454</td>
+<td>0.1472</td>
+<td>0.1486</td>
+</tr>
+<tr class="even">
+<td>sigmoid</td>
+<td>0.2034</td>
+<td>0.3394</td>
+<td>0.3330</td>
+<td>0.3346</td>
+</tr>
+</tbody>
+</table>
+<p>The linear kernel wins at every C, so the extra flexibility of poly and rbf didn’t lower out-of-sample error. For rbf, C = 0.1 is too regularized (underfits), C = 1 is best, and error creeps up again at 5 and 10 as the boundary starts fitting noise. That U-shape is the bias-variance trade-off.</p>
+</section>
+<section id="imputation" class="level2">
+<h2 class="anchored" data-anchor-id="imputation">5. Imputation</h2>
+<p>You trained on one sample and predicted on another. That only works under two assumptions:</p>
+<ol type="1">
+<li>The relationship between demographics and flexible work is the same in both samples. The CPS supplements go to random subsets of the same survey, which makes this plausible.</li>
+<li>The SVM’s error rate in <code>df_vote</code> is about the same as its CV error in <code>df_work</code>. That is why b in M(a, b) comes from CV.</li>
+</ol>
+<p>Summary statistics of a 0/1 variable: the mean is the share of 1s; the median is 1 if more than half are 1s; and the standard deviation is about √(p(1 − p)). With p = 0.3, sd ≈ 0.46.</p>
+<p>The imputed share can differ from the share in the training data when the two samples have different demographics. Your <code>df_vote</code> sample is older on average than <code>df_work</code>.</p>
+</section>
+<section id="the-ols-regression" class="level2">
+<h2 class="anchored" data-anchor-id="the-ols-regression">6. The OLS regression</h2>
+<p>With a 0/1 outcome, OLS is a linear probability model. Each coefficient is a change in the probability of voting, so you interpret it in percentage points. A coefficient of 0.15 means “15 percentage points more likely to vote,” which is different from “15% more likely.”</p>
+<p>Quadratic in age: with vote = … + β₁·age + β₂·age², the effect of one more year is β₁ + 2β₂·age, and the curve turns at age* = −β₁ / (2β₂). Example with different numbers: β₁ = −0.03 and β₂ = 0.0003 give age* = 0.03 / 0.0006 = 50. If the turning point is outside the ages in your data, the relationship moves in one direction over the whole sample.</p>
+<p>Points the discussion should make:</p>
+<ul>
+<li>It’s an association, not a causal effect. People with flexible jobs differ in other ways (income, occupation) that also affect voting.</li>
+<li><code>work_hat</code> is built only from demographics, so it can’t carry any information about work that isn’t already in age, sex, race, citizenship, and education. The coefficient partly reflects whichever of those the SVM leans on most. You can check which by looking at <code>svm.coef_</code> (available for the linear kernel only).</li>
+<li><code>work_hat</code> is wrong for about 14% of people, which biases the coefficient toward zero. That leads into Q8 and Q9.</li>
+</ul>
+</section>
+<section id="measurement-error-and-ma-b" class="level2">
+<h2 class="anchored" data-anchor-id="measurement-error-and-ma-b">7. Measurement error and M(a, b)</h2>
+<p>ELI5: if some people labeled “flexible” are actually not flexible, and the reverse, the two groups you are comparing are partly mixed together. Mixed groups look more alike than the true groups, so the difference between them shrinks. That shrinking is attenuation bias.</p>
+<p>M(a, b) = [1 / (1 − 2b)] × [1 − (1 − b)b / a − (1 − b)b / (1 − a)]</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symbol</th>
+<th>Meaning</th>
+<th>Where it comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>a</td>
+<td>Share of imputed values that are flexible</td>
+<td>Mean of <code>work_hat</code> in <code>df_vote</code></td>
+</tr>
+<tr class="even">
+<td>b</td>
+<td>Misclassification rate</td>
+<td>CV error from Q3</td>
+</tr>
+</tbody>
+</table>
+<p>Corrected estimate = β̂ / M. Because M is below 1 whenever 0 &lt; b &lt; 0.5, dividing makes the estimate larger in magnitude. It’s divided because the estimate you observe is the true effect times M.</p>
+<p>How M behaves:</p>
+<ul>
+<li>If b = 0 (no errors), M = 1 and nothing changes.</li>
+<li>When a = 0.5, the formula simplifies to M = 1 − 2b. So b = 0.2 gives M = 0.6, and b = 0.25 gives M = 0.5.</li>
+<li>As b grows, M falls and the correction gets bigger. If b gets too large compared to a or 1 − a, M can go to zero or negative and the correction breaks down.</li>
+</ul>
+<p>Worked example with different numbers: a = 0.4, b = 0.1. Then (1 − b)b = 0.09. 0.09 / 0.4 = 0.225 and 0.09 / 0.6 = 0.15, so the bracket is 1 − 0.225 − 0.15 = 0.625. The first factor is 1 / 0.8 = 1.25. M = 1.25 × 0.625 = 0.781. If β̂ = 0.20, the corrected estimate is 0.20 / 0.781 = 0.256.</p>
+<p>Why b should be the CV error and not the training error: training error is too optimistic, so b would be too small, M would be too close to 1, and you’d under-correct.</p>
+</section>
+<section id="your-mp04-numbers-for-reference-only" class="level2">
+<h2 class="anchored" data-anchor-id="your-mp04-numbers-for-reference-only">8. Your MP04 numbers (for reference only)</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Quantity</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Best model</td>
+<td>linear kernel, C = 5 (tied with C = 10)</td>
+</tr>
+<tr class="even">
+<td>5FCV error</td>
+<td>0.1384</td>
+</tr>
+<tr class="odd">
+<td>Training accuracy</td>
+<td>0.866</td>
+</tr>
+<tr class="even">
+<td>Imputed share flexible (a)</td>
+<td>0.549 (2,747 of 5,000)</td>
+</tr>
+<tr class="odd">
+<td>Actual share flexible in <code>df_work</code></td>
+<td>0.606</td>
+</tr>
+<tr class="even">
+<td>β̂ on <code>work_hat</code></td>
+<td>0.321 (robust SE 0.022)</td>
+</tr>
+<tr class="odd">
+<td>M(a, b)</td>
+<td>0.717</td>
+</tr>
+<tr class="even">
+<td>Corrected β</td>
+<td>0.448</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="bug-hunt" class="level2">
+<h2 class="anchored" data-anchor-id="bug-hunt">9. Bug hunt</h2>
+<p>Each snippet has exactly one bug. Find the line, say what it breaks, and give the fix. Answers are in the practice quiz below.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Snippet A</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>scaler <span class="op">=</span> MinMaxScaler()</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>X_train_s <span class="op">=</span> scaler.fit_transform(X_train)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>X_new_s <span class="op">=</span> scaler.fit_transform(X_new)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Snippet B</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>train <span class="op">=</span> pd.get_dummies(df_train, columns<span class="op">=</span>CAT_VARS, dtype<span class="op">=</span><span class="bu">int</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>new <span class="op">=</span> pd.get_dummies(df_new, columns<span class="op">=</span>CAT_VARS, dtype<span class="op">=</span><span class="bu">int</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>model.fit(train.drop(columns<span class="op">=</span><span class="st">"y"</span>), train[<span class="st">"y"</span>])</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>new[<span class="st">"y_hat"</span>] <span class="op">=</span> model.predict(new)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Snippet C</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>results[<span class="st">"cv_acc"</span>] <span class="op">=</span> [cross_val_score(SVC(kernel<span class="op">=</span>k, C<span class="op">=</span>c), X, y, cv<span class="op">=</span>kf).mean()</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>                     <span class="cf">for</span> k, c <span class="kw">in</span> grid]</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>best <span class="op">=</span> results.loc[results[<span class="st">"cv_acc"</span>].idxmin()]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Snippet D</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> accuracy_score(y_train, svm.predict(X_train_s))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Snippet E</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>beta_corrected <span class="op">=</span> ols.params[<span class="st">"x_hat"</span>] <span class="op">*</span> M(a, b)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Snippet F</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"voted"</span>] <span class="op">=</span> df[<span class="st">"voted"</span>].<span class="bu">map</span>({<span class="st">"Voted"</span>: <span class="dv">1</span>, <span class="st">"Did Not Vote"</span>: <span class="dv">0</span>})</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># the raw values are "voted" and "did not vote"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="practice-quiz" class="level2">
+<h2 class="anchored" data-anchor-id="practice-quiz">10. Practice quiz</h2>
+<p>Try each question on paper before opening the answer.</p>
+<p><strong>1.</strong> You are using sklearn’s <code>SVC</code>. You raise <code>C</code> from 1 to 100. What happens to the width of the margin, the number of support vectors, and the variance of the classifier?</p>
+<details>
+<summary>
+Answer
+</summary>
+The margin gets narrower, there are fewer support vectors, and variance goes up. In sklearn, C is the cost of each violation, so a larger C allows fewer violations. In ISL’s notation the direction is the reverse.
+</details>
+<p><strong>2.</strong> An observation has εᵢ = 0.4. Where is it, and is it a support vector?</p>
+<details>
+<summary>
+Answer
+</summary>
+It is on the wrong side of the margin but on the correct side of the hyperplane, so it is classified correctly. It is a support vector, because any observation on or past the margin is one.
+</details>
+<p><strong>3.</strong> A grid search tries 3 kernels and 5 values of C with 10-fold CV, then refits the best model on the full data. How many SVMs are fit?</p>
+<details>
+<summary>
+Answer
+</summary>
+3 × 5 = 15 models, each fit 10 times, gives 150. The refit adds 1, for 151.
+</details>
+<p><strong>4.</strong> Training ages range from 25 to 75. What is the scaled value of a 40-year-old? Of an 80-year-old in the new data? Is the second one a problem?</p>
+<details>
+<summary>
+Answer
+</summary>
+(40 − 25) / 50 = 0.30. (80 − 25) / 50 = 1.10. It isn’t a problem: the scaler uses the training min and max, so new data can fall outside [0, 1].
+</details>
+<p><strong>5.</strong> Why must you scale the predictors before fitting an SVM, but not before fitting a decision tree?</p>
+<details>
+<summary>
+Answer
+</summary>
+The SVM uses distances between observations and the constraint Σβⱼ² = 1, so a predictor with a large range would dominate the margin. A tree splits one variable at a time at a threshold, and rescaling a variable doesn’t change which observations fall on each side of a split.
+</details>
+<p><strong>6.</strong> For x = (2, 1) and x’ = (1, 1), compute the linear kernel, the polynomial kernel with d = 2, and the radial kernel with γ = 0.5.</p>
+<details>
+<summary>
+Answer
+</summary>
+Linear: 2(1) + 1(1) = 3. Polynomial: (1 + 3)² = 16. The squared distance is (2 − 1)² + (1 − 1)² = 1, so radial: e^(−0.5) ≈ 0.61.
+</details>
+<p><strong>7.</strong> A classifier has 5 classes. How many binary SVMs do one-vs-all and one-vs-one fit?</p>
+<details>
+<summary>
+Answer
+</summary>
+One-vs-all fits 5. One-vs-one fits 5 × 4 / 2 = 10.
+</details>
+<p><strong>8.</strong> In a training sample, 70% of people have the outcome. A classifier has a CV error of 0.25. Is that good?</p>
+<details>
+<summary>
+Answer
+</summary>
+Only somewhat. Predicting the majority class for everyone gives an error of 1 − 0.70 = 0.30, so the classifier improves on the naive baseline by only 5 percentage points.
+</details>
+<p><strong>9.</strong> OLS of voting (0/1) on a flexible-work dummy gives a coefficient of 0.12 with p &lt; 0.01. Write the interpretation in one sentence.</p>
+<details>
+<summary>
+Answer
+</summary>
+Holding the other controls fixed, people with flexible work are 12 percentage points more likely to vote, and the association is statistically significant at the 1% level. (It’s an association, not a causal effect.)
+</details>
+<p><strong>10.</strong> The age coefficients are β₁ = −0.04 and β₂ = 0.0005. At what age does the effect of age on voting change sign?</p>
+<details>
+<summary>
+Answer
+</summary>
+age* = 0.04 / (2 × 0.0005) = 0.04 / 0.001 = 40. Below 40 the probability of voting falls with age; above 40 it rises.
+</details>
+<p><strong>11.</strong> Compute M(a, b) for a = 0.5 and b = 0.15. If β̂ = 0.21, what is the corrected estimate? Is it larger or smaller, and why?</p>
+<details>
+<summary>
+Answer
+</summary>
+With a = 0.5, M = 1 − 2b = 1 − 0.30 = 0.70. The corrected estimate is 0.21 / 0.70 = 0.30. It’s larger, because misclassification in a binary regressor biases the OLS coefficient toward zero (attenuation bias), and dividing by M &lt; 1 undoes that.
+</details>
+<p><strong>12.</strong> A classmate sets b equal to the training error instead of the CV error. Which way does that push the corrected estimate?</p>
+<details>
+<summary>
+Answer
+</summary>
+Training error is lower than the true error rate, so b is too small, M is too close to 1, and the corrected estimate is too small (closer to the uncorrected one). It under-corrects.
+</details>
+<p><strong>13.</strong> In sklearn, C = 5 and C = 10 give the same CV error for the linear kernel. Which do you pick and why?</p>
+<details>
+<summary>
+Answer
+</summary>
+C = 5. In sklearn, a smaller C means more regularization (a wider margin and lower variance), so with equal CV error you choose the simpler model.
+</details>
+<p><strong>14.</strong> Can you put dummies for every category plus an intercept into the SVM? Into OLS?</p>
+<details>
+<summary>
+Answer
+</summary>
+Into the SVM, yes, since it doesn’t invert X’X. Into OLS, no: the dummies always sum to 1, the same as the intercept, so the design matrix has perfect multicollinearity (the dummy variable trap). Drop one category in OLS.
+</details>
+<p><strong>15.</strong> When should you pick logistic regression over an SVM?</p>
+<details>
+<summary>
+Answer
+</summary>
+When you need predicted probabilities, since an SVM gives classes, not probabilities. When the classes aren’t close to separable, the two perform about the same, so cross-validation should decide.
+</details>
+<p><strong>16.</strong> Bug hunt answers.</p>
+<details>
+<summary>
+Answer
+</summary>
+<p>A: The third line refits the scaler on <code>X_new</code>, so the same raw value maps to a different scaled value than in training. Use <code>scaler.transform(X_new)</code>.</p>
+<p>B: The two datasets were encoded separately and never aligned, so their columns differ and <code>predict</code> raises a feature mismatch error. Reindex both to the same column list, with <code>fill_value=0</code>. (<code>new</code> also has no <code>y</code> column to drop, but the column mismatch is what breaks it.)</p>
+<p>C: <code>cv_acc</code> holds accuracy, so <code>idxmin</code> picks the worst model. Use <code>idxmax</code> on accuracy, or compute error as 1 − accuracy and use <code>idxmin</code>.</p>
+<p>D: That’s the training error, which is too optimistic for b. Use the CV error from the grid search.</p>
+<p>E: The correction multiplies by M instead of dividing, which shrinks the estimate further toward zero. Use <code>ols.params["x_hat"] / M(a, b)</code>.</p>
+F: The keys don’t match the raw strings (“Voted” vs.&nbsp;“voted”), so every value maps to NaN. Use the exact strings, and check with an assert that nothing is missing.
+</details>
+</section>
+<section id="last-check-before-you-walk-in" class="level2">
+<h2 class="anchored" data-anchor-id="last-check-before-you-walk-in">Last check before you walk in</h2>
+<ul>
+<li>sklearn C and ISL C point in opposite directions.</li>
+<li>Support vectors are the points on or past the margin, and only they set the boundary.</li>
+<li>Fit the scaler on the training data, then only transform new data.</li>
+<li>Error is 1 − accuracy. Pick the minimum error, and compare it with the naive baseline.</li>
+<li>A 0/1 outcome means the coefficient is in percentage points.</li>
+<li>Misclassification pulls β toward zero. Divide by M to correct it, and use the CV error for b.</li>
+<li>Lead every answer with the thing that was asked, followed by “because” and the mechanism.</li>
+</ul>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
